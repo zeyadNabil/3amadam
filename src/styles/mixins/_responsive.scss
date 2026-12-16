@@ -1,0 +1,21 @@
+@use '../tokens/breakpoints' as bp;
+
+@mixin up($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: bp.$bp-sm) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: bp.$bp-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: bp.$bp-lg) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: bp.$bp-xl) {
+      @content;
+    }
+  }
+}

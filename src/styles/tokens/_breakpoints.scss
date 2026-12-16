@@ -1,0 +1,13 @@
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+:root {
+  --container-sm: 100%;
+  --container-md: 720px;
+  --container-lg: 960px;
+  --container-xl: 1120px;
+  --header-height: 64px;
+  --bottom-nav-height: 64px;
+}

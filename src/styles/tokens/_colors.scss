@@ -1,0 +1,50 @@
+:root {
+  --color-black-900: #080604;
+  --color-black-800: #0f0c09;
+  --color-black-700: #17130e;
+  --color-black-600: #211b14;
+  --color-black-500: #2e261c;
+
+  --color-gold-200: #f9d74b;
+  --color-gold-300: #f9bc13;
+  --color-gold-400: #f0a71b;
+  --color-gold-500: #ea920a;
+  --color-gold-600: #daa436;
+  --color-gold-700: #af6e18;
+
+  --color-silver-100: #f4f3f1;
+  --color-silver-300: #cdccce;
+  --color-silver-500: #a7a6aa;
+
+  --color-wood-500: #b9440e;
+
+  --color-bg: var(--color-black-900);
+  --color-surface: var(--color-black-700);
+  --color-surface-raised: var(--color-black-600);
+  --color-border: var(--color-black-500);
+  --color-text: var(--color-silver-100);
+  --color-text-muted: var(--color-silver-300);
+  --color-text-disabled: var(--color-silver-500);
+  --color-primary: var(--color-gold-400);
+  --color-primary-hover: var(--color-gold-300);
+  --color-primary-pressed: var(--color-gold-500);
+  --color-on-primary: var(--color-black-900);
+  --color-focus-ring: var(--color-gold-400);
+
+  --color-success: #3d9b5f;
+  --color-warning: var(--color-gold-300);
+  --color-danger: #e05a4a;
+
+  --gradient-gold: linear-gradient(
+    135deg,
+    #f9d74b 0%,
+    #f0a71b 50%,
+    #af6e18 100%
+  );
+  --gradient-silver: linear-gradient(135deg, #f4f3f1, #cdccce, #a7a6aa);
+  --gradient-bg: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+  rgba(240, 167, 27, 0.12) 0%,
+    transparent 70%
+  );
+}

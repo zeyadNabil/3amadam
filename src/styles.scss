@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/tokens/colors';
+@use './styles/tokens/spacing';
+@use './styles/tokens/typography';
+@use './styles/tokens/radius';
+@use './styles/tokens/shadows';
+@use './styles/tokens/motion';
+@use './styles/tokens/z-index';
+@use './styles/tokens/breakpoints';
+@use './styles/tokens/decor';
+
+@use './styles/base/reset';
+@use './styles/base/rtl';
+@use './styles/base/type-elements';
+@use './styles/base/focus';
+
+@import '@fontsource/cairo/400.css';
+@import '@fontsource/cairo/600.css';
+@import '@fontsource/cairo/700.css';
+@import '@fontsource/tajawal/400.css';
+
+.container {
+  width: min(var(--container-xl), 100% - var(--space-4) * 2);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
