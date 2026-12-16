@@ -84,6 +84,15 @@ export class QuantityStepperComponent {
   valueChange = output<number>();
 
   change(delta: number): void {
-    this.valueChange.emit(this.value() + delta);
+    const next = this.value() + delta;
+    if (next < this.min() && !(this.allowRemove() && next <= 0)) {
+      return;
+    }
+    // Cart lines: stepping below min with allowRemove emits 0 so the parent can delete.
+    if (this.allowRemove() && next < this.min()) {
+      this.valueChange.emit(0);
+      return;
+    }
+    this.valueChange.emit(Math.min(next, this.max()));
   }
 }

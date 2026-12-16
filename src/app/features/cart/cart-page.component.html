@@ -1,7 +1,20 @@
 ﻿<section class="cart-page page container">
   <app-decor-scene variant="pattern" strength="low" />
   <div class="cart-page__content">
-    <h1>{{ ui.cart.title }}</h1>
+    <div class="cart-page__head">
+      <h1>{{ ui.cart.title }}</h1>
+      @if (cart.items().length > 0) {
+        <button
+          type="button"
+          class="cart-page__clear"
+          [attr.aria-label]="ui.cart.clearAll"
+          (click)="cart.clear()"
+        >
+          <app-icon name="trash" [size]="18" />
+          <span>{{ ui.cart.clearAll }}</span>
+        </button>
+      }
+    </div>
     @if (cart.items().length === 0) {
       <app-empty-state [title]="ui.cart.empty" [hint]="ui.cart.emptyHint">
         <app-decor-scene emptyDecor variant="empty" strength="full" />
@@ -22,6 +35,7 @@
             <div class="cart-row__qty">
               <app-quantity-stepper
                 [value]="item.quantity"
+                [allowRemove]="true"
                 (valueChange)="cart.updateQuantity(item.key, $event)"
               />
             </div>

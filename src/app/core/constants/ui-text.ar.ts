@@ -86,6 +86,7 @@ export const UI_TEXT = {
     checkout: 'إتمام الطلب',
     minOrderWarning: 'الحد الأدنى للطلب',
     remove: 'حذف',
+    clearAll: 'إفراغ السلة',
     items: 'صنف',
   },
   checkout: {
