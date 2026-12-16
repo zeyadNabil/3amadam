@@ -1,0 +1,48 @@
+import { Injectable, inject } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
+
+import { APP_SETTINGS } from '@core/config/app-settings';
+
+@Injectable({ providedIn: 'root' })
+export class SeoService {
+  private readonly title = inject(Title);
+  private readonly meta = inject(Meta);
+
+  setPage(options: {
+    title: string;
+    description: string;
+    path?: string;
+  }): void {
+    const fullTitle = `${options.title} | ${APP_SETTINGS.branchName}`;
+    this.title.setTitle(fullTitle);
+    this.meta.updateTag({ name: 'description', content: options.description });
+    this.meta.updateTag({ property: 'og:title', content: fullTitle });
+    this.meta.updateTag({
+      property: 'og:description',
+      content: options.description,
+    });
+    if (options.path) {
+      this.meta.updateTag({ property: 'og:url', content: options.path });
+    }
+  }
+
+  setRestaurantJsonLd(): void {
+    const scriptId = 'restaurant-jsonld';
+    if (document.getElementById(scriptId)) {
+      return;
+    }
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'Restaurant',
+      name: 'عم آدم',
+      telephone: `+20${APP_SETTINGS.phone.replace(/^0/, '')}`,
+      address: APP_SETTINGS.address,
+      servesCuisine: 'Egyptian',
+    };
+    const el = document.createElement('script');
+    el.id = scriptId;
+    el.type = 'application/ld+json';
+    el.text = JSON.stringify(data);
+    document.head.appendChild(el);
+  }
+}

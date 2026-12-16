@@ -6,6 +6,10 @@ import {
 import { provideRouter } from '@angular/router';
 
 import { APP_FEATURE_FLAGS } from '@core/config/injection-tokens';
+import { MENU_REPOSITORY } from '@core/repositories/menu.repository';
+import { MockMenuRepository } from '@core/repositories/mock-menu.repository';
+import { MockOrderRepository } from '@core/repositories/mock-order.repository';
+import { ORDER_REPOSITORY } from '@core/repositories/order.repository';
 import { environment } from '@env/environment';
 
 import { routes } from './app.routes';
@@ -22,5 +26,7 @@ export const appConfig: ApplicationConfig = {
         styleGuideEnabled: environment.styleGuideEnabled,
       },
     },
+    { provide: MENU_REPOSITORY, useClass: MockMenuRepository },
+    { provide: ORDER_REPOSITORY, useClass: MockOrderRepository },
   ],
 };
