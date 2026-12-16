@@ -1,0 +1,44 @@
+<section class="faq-page page">
+  <app-decor-scene variant="page" strength="low" />
+  <div class="faq-page__inner container">
+    <header class="page-hero" appReveal>
+      <h1>{{ ui.faq.title }}</h1>
+      <p>{{ ui.faq.subtitle }}</p>
+    </header>
+
+    <div class="faq-list" appReveal="1" role="list">
+      @for (item of ui.faq.items; track item.q; let i = $index) {
+        <div class="faq-item surface" role="listitem" [appReveal]="i + 2">
+          <button
+            type="button"
+            class="faq-item__trigger"
+            [attr.aria-expanded]="isOpen(i)"
+            [attr.aria-controls]="'faq-panel-' + i"
+            [id]="'faq-btn-' + i"
+            (click)="toggle(i)"
+          >
+            <span>{{ item.q }}</span>
+            <app-icon
+              name="chevron-down"
+              [size]="20"
+              class="faq-item__chevron"
+              [class.is-open]="isOpen(i)"
+            />
+          </button>
+          @if (isOpen(i)) {
+            <div
+              class="faq-item__panel"
+              [id]="'faq-panel-' + i"
+              role="region"
+              [attr.aria-labelledby]="'faq-btn-' + i"
+              animate.enter="faq-panel-enter"
+              animate.leave="faq-panel-leave"
+            >
+              <p>{{ item.a }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

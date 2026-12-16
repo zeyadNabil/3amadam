@@ -13,7 +13,11 @@ export class SeoService {
     description: string;
     path?: string;
   }): void {
-    const fullTitle = `${options.title} | ${APP_SETTINGS.branchName}`;
+    const brand = APP_SETTINGS.branchName;
+    const fullTitle =
+      !options.title || options.title === brand
+        ? brand
+        : `${options.title} | ${brand}`;
     this.title.setTitle(fullTitle);
     this.meta.updateTag({ name: 'description', content: options.description });
     this.meta.updateTag({ property: 'og:title', content: fullTitle });
@@ -34,7 +38,7 @@ export class SeoService {
     const data = {
       '@context': 'https://schema.org',
       '@type': 'Restaurant',
-      name: 'عم آدم',
+      name: APP_SETTINGS.branchName,
       telephone: `+20${APP_SETTINGS.phone.replace(/^0/, '')}`,
       address: APP_SETTINGS.address,
       servesCuisine: 'Egyptian',

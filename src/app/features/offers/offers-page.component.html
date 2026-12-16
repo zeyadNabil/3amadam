@@ -1,0 +1,52 @@
+<section class="offers-page page">
+  <app-decor-scene variant="page" strength="low" />
+  <div class="offers-page__inner container">
+    <header class="page-hero" appReveal>
+      <span class="eyebrow">{{ ui.nav.offers }}</span>
+      <h1 class="shimmer-gold">{{ ui.offers.title }}</h1>
+      <p>{{ ui.offers.subtitle }}</p>
+    </header>
+
+    <div class="offers-grid gold-frame" appReveal="1">
+      <app-decor class="offers-grid__crescent" motif="crescent-star" anim="float" />
+      <app-decor class="offers-grid__lantern" motif="lantern-fanous" anim="sway" />
+      <div class="offers-grid__items">
+        @for (m of meals(); track m.product.id; let i = $index) {
+          <article class="meal-card" [appReveal]="i + 2">
+            <span class="meal-card__num">{{ i + 1 }}</span>
+            <h2>{{ m.product.name }}</h2>
+            <p class="meal-card__label">{{ ui.offers.ingredients }}</p>
+            <ul class="meal-card__parts">
+              @for (part of m.parts; track part) {
+                <li><app-icon name="check-lg" [size]="14" />{{ part }}</li>
+              }
+            </ul>
+            <div class="meal-card__foot">
+              <strong class="meal-card__price">{{ m.product.price ?? 0 | egpCurrency }}</strong>
+              @if (m.product.isHallOnly) {
+                <span class="meal-card__tag">{{ ui.menu.hallOnlyShort }}</span>
+              }
+            </div>
+            <div class="meal-card__actions">
+              <button
+                type="button"
+                class="ui-link-btn ui-link-btn--gold"
+                [disabled]="!m.product.isAvailable"
+                (click)="openMeal(m.product)"
+              >
+                {{ ui.offers.cta }}
+                <app-icon name="bag" [size]="16" />
+              </button>
+              <a routerLink="/menu/adam-meals" class="ui-link-btn ui-link-btn--outline ui-link-btn--sm">
+                {{ ui.nav.menu }}
+              </a>
+            </div>
+            @if (m.product.isHallOnly) {
+              <p class="meal-card__hall muted">{{ ui.offers.hallNote }}</p>
+            }
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+// Bootstrap reads its --bs-* variables; point them at our tokens so gold/black/silver
+// stay the single source of truth and no default Bootstrap blue ever shows.
+:root,
+[data-bs-theme='dark'] {
+  --bs-body-bg: var(--color-bg);
+  --bs-body-bg-rgb: 8, 6, 4;
+  --bs-body-color: var(--color-text);
+  --bs-body-color-rgb: 244, 243, 241;
+  --bs-body-font-family: var(--font-family);
+  --bs-font-sans-serif: var(--font-family);
+  --bs-body-line-height: var(--line-height-normal);
+  --bs-emphasis-color: var(--color-silver-100);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-tertiary-color: var(--color-text-disabled);
+  --bs-secondary-bg: var(--color-surface);
+  --bs-tertiary-bg: var(--color-surface-raised);
+  --bs-heading-color: var(--color-text);
+
+  --bs-primary: var(--color-gold-400);
+  --bs-primary-rgb: 240, 167, 27;
+  --bs-primary-text-emphasis: var(--color-gold-200);
+  --bs-primary-bg-subtle: var(--color-black-600);
+  --bs-primary-border-subtle: var(--color-gold-700);
+  --bs-secondary: var(--color-silver-300);
+  --bs-secondary-rgb: 205, 204, 206;
+  --bs-success: var(--color-success);
+  --bs-success-rgb: 61, 155, 95;
+  --bs-warning: var(--color-gold-300);
+  --bs-warning-rgb: 249, 188, 19;
+  --bs-danger: var(--color-danger);
+  --bs-danger-rgb: 224, 90, 74;
+  --bs-info: var(--color-silver-300);
+  --bs-info-rgb: 205, 204, 206;
+  --bs-light: var(--color-silver-100);
+  --bs-dark: var(--color-black-800);
+
+  --bs-link-color: var(--color-primary);
+  --bs-link-color-rgb: 240, 167, 27;
+  --bs-link-hover-color: var(--color-primary-hover);
+  --bs-link-hover-color-rgb: 249, 188, 19;
+  --bs-link-decoration: none;
+
+  --bs-border-color: var(--color-border);
+  --bs-border-color-translucent: rgba(218, 164, 54, 0.18);
+  --bs-border-radius: var(--radius-md);
+  --bs-border-radius-lg: var(--radius-lg);
+  --bs-border-radius-pill: var(--radius-pill);
+
+  --bs-focus-ring-color: rgba(240, 167, 27, 0.35);
+  --bs-highlight-bg: var(--color-gold-700);
+  --bs-code-color: var(--color-gold-300);
+}

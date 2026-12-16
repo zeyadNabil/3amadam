@@ -1,0 +1,160 @@
+:host {
+  display: block;
+}
+
+.offers-page {
+  position: relative;
+  padding-block-end: var(--space-8);
+}
+
+.offers-page__inner {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.offers-grid {
+  position: relative;
+  overflow: hidden;
+  margin-block-start: var(--space-6);
+  padding: var(--space-6) var(--space-4);
+
+  @media (min-width: 768px) {
+    padding: var(--space-8);
+  }
+}
+
+.offers-grid__crescent,
+.offers-grid__lantern {
+  position: absolute;
+  color: var(--color-gold-600);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.offers-grid__crescent {
+  top: var(--space-4);
+  inset-inline-start: var(--space-4);
+  width: 56px;
+}
+
+.offers-grid__lantern {
+  top: 0;
+  inset-inline-end: var(--space-6);
+  width: 44px;
+}
+
+.offers-grid__items {
+  display: grid;
+  gap: var(--space-6) var(--space-4);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.meal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-gold-700);
+  background: var(--color-black-900);
+  text-align: start;
+  transition:
+    transform var(--duration-md) var(--ease-out),
+    box-shadow var(--duration-md) var(--ease-standard);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-gold-glow);
+  }
+
+  h2 {
+    color: var(--color-gold-200);
+    font-size: var(--font-size-lg);
+  }
+}
+
+.meal-card__num {
+  position: absolute;
+  top: -16px;
+  inset-inline-start: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gradient-gold);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.meal-card__label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.meal-card__parts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  app-icon {
+    color: var(--color-gold-400);
+  }
+}
+
+.meal-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+}
+
+.meal-card__price {
+  color: var(--color-gold-300);
+  font-size: var(--font-size-xl);
+}
+
+.meal-card__tag {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.meal-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.meal-card__hall {
+  margin: 0;
+  font-size: var(--font-size-xs);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}

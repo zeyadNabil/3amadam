@@ -1,42 +1,53 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
+export type DecorStrength = 'low' | 'mid' | 'high' | 'full';
+
+/** Positions decor behind content and applies the decor opacity tokens. */
 @Component({
   selector: 'app-decor-layer',
+  host: { 'aria-hidden': 'true' },
   template: `
     <div
-      class="decor"
-      [class.decor--mid]="strength() === 'mid'"
-      [class.decor--high]="strength() === 'high'"
-      aria-hidden="true"
+      class="decor-layer"
+      [class.decor-layer--fade]="fade()"
+      [class]="'decor-layer--' + strength()"
     >
       <ng-content />
     </div>
   `,
   styles: `
-    .decor {
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
-      z-index: var(--z-decor);
-      color: var(--decor-color);
-      opacity: var(--decor-opacity-low);
-      mask-image: linear-gradient(to top, transparent, black 20%, black 80%, transparent);
-    }
-    .decor--mid {
-      opacity: var(--decor-opacity-mid);
-    }
-    .decor--high {
-      opacity: var(--decor-opacity-high);
-    }
     :host {
       display: block;
       position: absolute;
       inset: 0;
       overflow: hidden;
+      pointer-events: none;
+      z-index: var(--z-decor);
+    }
+    .decor-layer {
+      position: absolute;
+      inset: 0;
+      color: var(--decor-color);
+    }
+    .decor-layer--fade {
+      mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 100%);
+    }
+    .decor-layer--low {
+      opacity: var(--decor-opacity-low);
+    }
+    .decor-layer--mid {
+      opacity: var(--decor-opacity-mid);
+    }
+    .decor-layer--high {
+      opacity: var(--decor-opacity-high);
+    }
+    .decor-layer--full {
+      opacity: 1;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DecorLayerComponent {
-  strength = input<'low' | 'mid' | 'high'>('low');
+  strength = input<DecorStrength>('low');
+  fade = input(true);
 }

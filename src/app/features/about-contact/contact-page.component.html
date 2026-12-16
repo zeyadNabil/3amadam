@@ -1,12 +1,12 @@
-<section class="contact container">
-  <app-section-title [title]="ui.contact.title" />
-  <dl class="contact__list">
-    <dt>{{ ui.contact.address }}</dt>
-    <dd>{{ settings.address }}</dd>
-    <dt>{{ ui.contact.phone }}</dt>
-    <dd><a [href]="'tel:' + settings.phone">{{ settings.phone }}</a></dd>
-    <dt>{{ ui.contact.hours }}</dt>
-    <dd>{{ settings.workingHours }}</dd>
-  </dl>
-  <p class="map">{{ ui.contact.mapPlaceholder }}</p>
+<section class="contact-page page">
+  <app-decor-scene variant="page" strength="low" />
+  <div class="contact-page__inner container">
+    <header class="page-hero" appReveal>
+      <h1>{{ ui.contact.title }}</h1>
+      <p>{{ ui.contact.subtitle }}</p>
+    </header>
+    <div appReveal="1">
+      <app-visit-card [title]="ui.contact.title" />
+    </div>
+  </div>
 </section>

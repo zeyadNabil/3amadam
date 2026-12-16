@@ -1,10 +1,29 @@
 <section class="success page container">
-  <app-decor-scene variant="oasis" strength="mid" />
+  <app-decor-scene variant="success" strength="full" />
+  <div class="success__confetti" aria-hidden="true">
+    @for (n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; track n) {
+      <span class="success__spark" [style.--i]="n"></span>
+    }
+  </div>
   <div class="success__card">
+    <div class="success__check" aria-hidden="true">
+      <svg viewBox="0 0 80 80" width="80" height="80">
+        <circle class="success__ring" cx="40" cy="40" r="36" fill="none" stroke-width="3" />
+        <path class="success__tick" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M24 42 L36 54 L58 28" />
+      </svg>
+    </div>
     <h1>{{ ui.orderSuccess.title }}</h1>
+    <p class="success__subtitle">{{ ui.orderSuccess.subtitle }}</p>
     @if (order(); as o) {
-      <p>{{ ui.orderSuccess.orderNumber }}: <strong>{{ o.id }}</strong></p>
+      <p>{{ ui.orderSuccess.orderNumber }}: <strong dir="ltr">{{ o.id }}</strong></p>
       <p><app-price [amount]="o.totalEgp" /></p>
+      <a
+        class="ui-link-btn ui-link-btn--outline"
+        [routerLink]="['/track-order']"
+        [queryParams]="{ orderId: o.id }"
+      >
+        {{ ui.orderSuccess.track }}
+      </a>
     }
     <app-button (pressed)="back()">{{ ui.orderSuccess.backToMenu }}</app-button>
   </div>

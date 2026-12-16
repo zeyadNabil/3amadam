@@ -1,0 +1,168 @@
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-header) + 20);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: rgba(6, 5, 4, 0.96);
+  backdrop-filter: blur(8px);
+  color: var(--color-text);
+}
+
+.lb-enter {
+  animation: fade-in var(--duration-md) var(--ease-out);
+}
+.lb-leave {
+  animation: fade-out var(--duration-sm) var(--ease-in) forwards;
+}
+
+.lb__bar,
+.lb__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.lb__foot {
+  padding-block-end: calc(var(--space-3) + env(safe-area-inset-bottom));
+}
+
+.lb__count {
+  color: var(--color-gold-200);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb__tools {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.lb__btn,
+.lb__nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold-700);
+  background: rgba(20, 16, 12, 0.85);
+  color: var(--color-gold-200);
+  cursor: pointer;
+  transition:
+    transform var(--duration-xs) var(--ease-spring),
+    opacity var(--duration-sm);
+
+  &:active:not(:disabled) {
+    transform: scale(0.9);
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.lb__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
+}
+
+.lb__img {
+  max-width: min(100vw - 24px, 900px);
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7));
+  transition: transform var(--duration-md) var(--ease-out);
+  animation: lb-in-next var(--duration-md) var(--ease-out);
+  will-change: transform;
+
+  &.from-prev {
+    animation-name: lb-in-prev;
+  }
+}
+
+.is-dragging .lb__img {
+  transition: none;
+}
+
+.lb__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  margin-block-start: -26px;
+}
+
+.lb__nav--prev {
+  inset-inline-start: var(--space-4);
+}
+.lb__nav--next {
+  inset-inline-end: var(--space-4);
+}
+
+.lb__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.lb__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition:
+    transform var(--duration-sm) var(--ease-spring),
+    background-color var(--duration-sm);
+
+  &.is-active {
+    background: var(--color-gold-400);
+    transform: scale(1.3);
+  }
+}
+
+@keyframes lb-in-next {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+
+@keyframes lb-in-prev {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .lb__nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb__img,
+  .lb-enter,
+  .lb-leave {
+    animation: none;
+    transition: none;
+  }
+}

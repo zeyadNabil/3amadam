@@ -1,58 +1,133 @@
 <section class="menu-page page">
-  <app-decor-scene variant="pattern" strength="low" />
+  <app-decor-scene variant="menu-sides" strength="low" />
   <div class="menu-page__inner container">
     <header class="menu-header">
-      <h1>{{ ui.nav.menu }}</h1>
-      <input
-        type="search"
-        class="search"
-        [placeholder]="ui.menu.searchPlaceholder"
-        (input)="onSearch($event)"
-      />
-    </header>
-
-    @if (!menu.loaded()) {
-      <app-skeleton height="48px" />
-      <app-skeleton height="120px" />
-    } @else {
-      <div class="tabs-wrap">
-        <app-tabs-scroller
-          [tabs]="tabs()"
-          [activeId]="activeCategoryId()"
-          (tabChange)="scrollToCategory($event)"
-        />
+      <div class="menu-header__top">
+        <h1>{{ ui.nav.menu }}</h1>
+        <div class="view-switch" role="tablist" [attr.aria-label]="ui.nav.menu">
+          <button
+            type="button"
+            role="tab"
+            class="view-switch__btn"
+            [class.is-active]="view() === 'cards'"
+            [attr.aria-selected]="view() === 'cards'"
+            (click)="setView('cards')"
+          >
+            <app-icon name="grid" [size]="16" />
+            {{ ui.menu.viewCards }}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="view-switch__btn"
+            [class.is-active]="view() === 'original'"
+            [attr.aria-selected]="view() === 'original'"
+            (click)="setView('original')"
+          >
+            <app-icon name="card-image" [size]="16" />
+            {{ ui.menu.viewOriginal }}
+          </button>
+        </div>
       </div>
 
-      @if (grouped().length === 0) {
-        <app-empty-state [title]="ui.common.searchEmpty" />
+      @if (view() === 'cards') {
+        <label class="search">
+          <app-icon name="search" [size]="18" />
+          <input
+            type="search"
+            [placeholder]="ui.menu.searchPlaceholder"
+            [value]="search()"
+            (input)="onSearch($event)"
+          />
+        </label>
+      } @else {
+        <p class="menu-hint muted">{{ ui.menu.originalHint }}</p>
       }
+    </header>
 
-      @for (group of grouped(); track group.category.id) {
-        <section class="cat-section" [id]="'cat-' + group.category.id">
-          <h2>{{ group.category.name }}</h2>
-          <div class="product-grid">
-            @for (product of group.products; track product.id) {
-              <app-card [interactive]="true">
-                <button type="button" class="product-card" (click)="openProduct(product)">
-                  @if (product.isHallOnly) {
-                    <app-badge tone="wood">{{ ui.menu.hallOnly }}</app-badge>
-                  }
-                  <h3>{{ product.name }}</h3>
-                  @if (product.description) {
-                    <p class="muted">{{ product.description }}</p>
-                  }
-                  <app-price [amount]="minPrice(product)" />
-                  @if (!product.isAvailable) {
-                    <p class="unavailable">{{ ui.menu.unavailable }}</p>
-                  }
-                </button>
-              </app-card>
-            }
-          </div>
-        </section>
+    @if (view() === 'cards') {
+      @if (!menu.loaded()) {
+        <app-skeleton height="48px" />
+        <div class="product-grid">
+          @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+            <app-skeleton height="280px" radius="16px" />
+          }
+        </div>
+      } @else {
+        <div class="tabs-wrap">
+          <app-tabs-scroller
+            [tabs]="tabs()"
+            [activeId]="activeCategoryId()"
+            (tabChange)="scrollToCategory($event)"
+          />
+        </div>
+
+        @if (grouped().length === 0) {
+          <app-empty-state [title]="ui.common.searchEmpty">
+            <app-decor-scene emptyDecor variant="empty" strength="full" />
+          </app-empty-state>
+        }
+
+        @for (group of grouped(); track group.category.id) {
+          <section class="cat-section" [id]="'cat-' + group.category.id">
+            <header class="cat-section__head">
+              <app-icon [name]="group.icon" [size]="22" />
+              <h2>{{ group.category.name }}</h2>
+            </header>
+            <div class="product-grid">
+              @for (product of group.products; track product.id; let i = $index) {
+                <app-product-card
+                  [product]="product"
+                  [featured]="!!product.isFeatured"
+                  [appReveal]="i"
+                />
+              }
+            </div>
+          </section>
+        }
       }
+    } @else {
+      <div class="orig-gallery">
+        @for (page of pages; track page.n; let i = $index) {
+          <button
+            type="button"
+            class="orig-page"
+            [appReveal]="i"
+            (click)="openLightbox(i)"
+            [attr.aria-label]="ui.menu.menuPage + ' ' + page.n"
+          >
+            <img
+              [src]="page.src"
+              [attr.srcset]="page.srcset"
+              sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px"
+              width="960"
+              height="1156"
+              loading="lazy"
+              decoding="async"
+              [alt]="ui.menu.menuPage + ' ' + page.n"
+            />
+            <span class="orig-page__zoom" aria-hidden="true">
+              <app-icon name="zoom-in" [size]="20" />
+            </span>
+            <span class="orig-page__label">{{ ui.menu.menuPage }} {{ page.n }}</span>
+          </button>
+        }
+      </div>
+      <div class="orig-cta">
+        <button type="button" class="ui-link-btn ui-link-btn--gold" (click)="orderFromCards()">
+          <app-icon name="bag" [size]="18" />
+          {{ ui.menu.orderFromCards }}
+        </button>
+      </div>
     }
   </div>
 </section>
 
-<app-product-sheet />
+@if (lightboxOpen()) {
+  <app-menu-lightbox
+    [pages]="pages"
+    [(index)]="lightboxIndex"
+    (closed)="closeLightbox()"
+    (orderFromCards)="orderFromCards()"
+  />
+}

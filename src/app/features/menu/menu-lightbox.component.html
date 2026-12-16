@@ -1,0 +1,84 @@
+<div
+  class="lb"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="ui.menu.viewOriginal"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
+  animate.enter="lb-enter"
+  animate.leave="lb-leave"
+>
+  <header class="lb__bar">
+    <span class="lb__count" aria-live="polite">
+      {{ ui.menu.menuPage }} {{ index() + 1 }} / {{ pages().length }}
+    </span>
+    <div class="lb__tools">
+      <button type="button" class="lb__btn" aria-label="تكبير" (click)="zoomBy(1.5)">
+        <app-icon name="zoom-in" [size]="20" />
+      </button>
+      <button
+        type="button"
+        class="lb__btn"
+        aria-label="تصغير"
+        [disabled]="scale() <= 1"
+        (click)="zoomBy(1 / 1.5)"
+      >
+        <app-icon name="zoom-out" [size]="20" />
+      </button>
+      <button type="button" class="lb__btn" [attr.aria-label]="ui.common.close" (click)="closed.emit()">
+        <app-icon name="x-lg" [size]="20" />
+      </button>
+    </div>
+  </header>
+
+  <div
+    class="lb__stage"
+    [class.is-dragging]="dragging()"
+    [class.is-zoomed]="scale() > 1"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+    (wheel)="onWheel($event)"
+  >
+    @for (p of [page()]; track p.n) {
+      <img
+        class="lb__img"
+        [class.from-prev]="dir() === 'prev'"
+        [src]="p.src"
+        [attr.srcset]="p.srcset"
+        sizes="(max-width: 767px) 100vw, 80vh"
+        width="640"
+        height="771"
+        draggable="false"
+        [alt]="ui.menu.menuPage + ' ' + p.n"
+        [style.transform]="transform()"
+      />
+    }
+  </div>
+
+  <button type="button" class="lb__nav lb__nav--prev" [attr.aria-label]="ui.common.previous" [disabled]="index() === 0" (click)="prev()">
+    <app-icon name="chevron-right" [size]="26" />
+  </button>
+  <button
+    type="button"
+    class="lb__nav lb__nav--next"
+    [attr.aria-label]="ui.common.next"
+    [disabled]="index() === pages().length - 1"
+    (click)="next()"
+  >
+    <app-icon name="chevron-left" [size]="26" />
+  </button>
+
+  <footer class="lb__foot">
+    <div class="lb__dots" aria-hidden="true">
+      @for (p of pages(); track p.n; let i = $index) {
+        <span class="lb__dot" [class.is-active]="i === index()"></span>
+      }
+    </div>
+    <button type="button" class="ui-link-btn ui-link-btn--gold ui-link-btn--sm" (click)="orderFromCards.emit()">
+      <app-icon name="bag" [size]="16" />
+      {{ ui.menu.orderFromCards }}
+    </button>
+  </footer>
+</div>

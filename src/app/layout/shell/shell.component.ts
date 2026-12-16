@@ -1,14 +1,20 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 
 import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { StorageService } from '@core/services/storage.service';
+import { ProductSheetComponent } from '@features/menu/product-sheet.component';
 import { ToastHostComponent } from '@shared/ui/toast/toast-host.component';
 
 import { CartDrawerComponent } from '../cart-drawer/cart-drawer.component';
 import { FooterComponent } from '../footer/footer.component';
 import { HeaderComponent } from '../header/header.component';
 import { MobileBottomNavComponent } from '../mobile-bottom-nav/mobile-bottom-nav.component';
-import { StorageService } from '@core/services/storage.service';
+
+/** Routes whose first section is a full hero that the header floats over. */
+const OVERLAY_ROUTES = new Set(['/']);
 
 @Component({
   selector: 'app-shell',
@@ -19,19 +25,21 @@ import { StorageService } from '@core/services/storage.service';
     MobileBottomNavComponent,
     CartDrawerComponent,
     ToastHostComponent,
+    ProductSheetComponent,
   ],
   template: `
-    <div class="shell">
+    <div class="shell" [class.shell--overlay]="overlay()">
       @if (offline()) {
         <p class="offline" role="status">{{ ui.common.offline }}</p>
       }
-      <app-header />
-      <main class="shell__main">
+      <app-header [overlay]="overlay()" />
+      <main id="main" class="shell__main">
         <router-outlet />
       </main>
       <app-footer />
       <app-mobile-bottom-nav />
       <app-cart-drawer />
+      <app-product-sheet />
       <app-toast-host />
     </div>
   `,
@@ -42,6 +50,10 @@ import { StorageService } from '@core/services/storage.service';
       flex-direction: column;
     }
     .offline {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: var(--z-toast);
       margin: 0;
       padding: var(--space-2) var(--space-4);
       text-align: center;
@@ -52,11 +64,16 @@ import { StorageService } from '@core/services/storage.service';
     .shell__main {
       flex: 1;
       position: relative;
+      overflow-x: clip;
+      padding-block-start: var(--header-height);
       padding-block-end: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+    }
+    .shell--overlay .shell__main {
+      padding-block-start: 0;
     }
     @media (min-width: 768px) {
       .shell__main {
-        padding-block-end: var(--space-5);
+        padding-block-end: 0;
       }
     }
   `,
@@ -66,6 +83,15 @@ export class ShellComponent {
   readonly ui = UI_TEXT;
   readonly offline = signal(false);
   private readonly storage = inject(StorageService);
+  private readonly router = inject(Router);
+
+  readonly overlay = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => OVERLAY_ROUTES.has(e.urlAfterRedirects.split(/[?#]/)[0])),
+    ),
+    { initialValue: OVERLAY_ROUTES.has(this.router.url.split(/[?#]/)[0]) },
+  );
 
   constructor() {
     if (this.storage.isBrowser) {

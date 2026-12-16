@@ -1,11 +1,41 @@
 .sg {
-  padding-block: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.sg-h {
+  margin-block: var(--space-7) var(--space-4);
+  font-size: var(--font-size-xl);
+  color: var(--color-gold-300);
+}
+
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.sg-wordmark {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.sg-icons {
+  color: var(--color-gold-300);
+  margin-block-start: var(--space-4);
+}
+
+.sg-skel {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 280px;
+  margin-block-start: var(--space-4);
 }
 
 .swatches {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  margin-block-end: var(--space-5);
 }
 
 .swatch {
@@ -23,28 +53,94 @@
   border: 1px solid var(--color-border);
 }
 
+.swatch--raised {
+  background: var(--color-surface-raised);
+}
+
 .swatch--text {
   background: var(--color-text);
   color: var(--color-bg);
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
+.motif-grid {
+  display: grid;
   gap: var(--space-3);
-  align-items: center;
-  margin-block-end: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
 }
 
-.decor-demos {
+.motif {
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-black-800);
+  overflow: hidden;
+}
+
+.motif__art {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  padding: var(--space-4);
+  color: var(--color-gold-400);
+
+  app-decor {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto !important;
+  }
+}
+
+.motif figcaption {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+
+  small {
+    color: var(--color-text-muted);
+  }
+}
+
+.sg-skyline {
+  height: 260px;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-gold-400);
+  --decor-color: var(--color-gold-400);
+}
+
+.scene-list {
   display: grid;
   gap: var(--space-4);
 }
 
-.decor-demos app-decor-scene {
+.scene-demo {
   position: relative;
-  min-height: 120px;
+  margin: 0;
+  height: 320px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, rgba(240, 167, 27, 0.08), transparent 70%),
+    var(--color-black-800);
+
+  figcaption {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-3);
+    z-index: 2;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+}
+
+.scene-demo--tall {
+  height: 560px;
+}
+
+.scene-demo--inline {
+  height: auto;
+  padding-block: var(--space-6) var(--space-3);
 }

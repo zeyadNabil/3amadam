@@ -1,0 +1,92 @@
+:host {
+  display: block;
+}
+
+.faq-page {
+  position: relative;
+  padding-block-end: var(--space-8);
+}
+
+.faq-page__inner {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.faq-item {
+  overflow: hidden;
+}
+
+.faq-item__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  text-align: start;
+  cursor: pointer;
+}
+
+.faq-item__chevron {
+  flex: none;
+  color: var(--color-gold-400);
+  transition: transform var(--duration-sm) var(--ease-standard);
+
+  &.is-open {
+    transform: rotate(180deg);
+  }
+}
+
+.faq-item__panel {
+  padding: 0 var(--space-5) var(--space-4);
+
+  p {
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+}
+
+@keyframes faq-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes faq-panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.faq-panel-enter {
+  animation: faq-panel-in var(--duration-sm) var(--ease-out);
+}
+
+.faq-panel-leave {
+  animation: faq-panel-out var(--duration-xs) var(--ease-in) forwards;
+}

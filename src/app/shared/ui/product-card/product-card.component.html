@@ -1,0 +1,90 @@
+<article class="pcard">
+  <button
+    #media
+    type="button"
+    class="pcard__media"
+    [attr.aria-label]="product().name"
+    [disabled]="!product().isAvailable"
+    (click)="openDetails()"
+  >
+    @if (image() && !imageFailed()) {
+      @if (!imageLoaded()) {
+        <span class="pcard__skeleton" aria-hidden="true"></span>
+      }
+      <img
+        class="pcard__img"
+        [class.is-loaded]="imageLoaded()"
+        [src]="image()!.src"
+        [attr.srcset]="image()!.srcset"
+        sizes="(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 280px"
+        width="480"
+        height="360"
+        [attr.loading]="eager() ? 'eager' : 'lazy'"
+        decoding="async"
+        [alt]="product().name"
+        (load)="imageLoaded.set(true)"
+        (error)="imageFailed.set(true)"
+      />
+    } @else {
+      <span class="pcard__placeholder" aria-hidden="true">
+        <span class="pcard__pattern pattern-mashrabiya"></span>
+        <span class="pcard__ph-icon"><app-icon [name]="icon()" [size]="30" /></span>
+      </span>
+    }
+    <span class="pcard__shade" aria-hidden="true"></span>
+
+    <span class="pcard__badges">
+      @if (featured()) {
+        <app-badge tone="solid"><app-icon name="star-fill" [size]="11" />{{ ui.menu.bestSeller }}</app-badge>
+      }
+      @if (product().isHallOnly) {
+        <app-badge tone="wood">{{ ui.menu.hallOnlyShort }}</app-badge>
+      }
+      @if (!product().isAvailable) {
+        <app-badge tone="muted">{{ ui.menu.unavailableShort }}</app-badge>
+      }
+    </span>
+  </button>
+
+  <div class="pcard__body">
+    <h3 class="pcard__name">{{ product().name }}</h3>
+    @if (product().description) {
+      <p class="pcard__desc">{{ product().description }}</p>
+    }
+
+    <div class="pcard__foot">
+      <p class="pcard__price">
+        @if (!single()) {
+          <small>{{ ui.menu.startsFrom }}</small>
+        }
+        <strong>{{ price() | egpCurrency }}</strong>
+      </p>
+
+      @if (single() && simpleLine(); as line) {
+        <app-quantity-stepper
+          class="pcard__stepper"
+          [compact]="true"
+          [allowRemove]="true"
+          [min]="1"
+          [value]="line.quantity"
+          [label]="ui.menu.quantity + ' — ' + product().name"
+          (valueChange)="setQuantity($event)"
+        />
+      } @else {
+        <button
+          type="button"
+          class="pcard__add"
+          [disabled]="!product().isAvailable"
+          [attr.aria-label]="(hasVariants() ? ui.menu.choose : ui.menu.add) + ' ' + product().name"
+          (click)="add($event)"
+        >
+          <app-icon name="plus-lg" [size]="16" />
+          <span>{{ hasVariants() ? ui.menu.choose : ui.menu.add }}</span>
+          @if (inCartCount() > 0) {
+            <span class="pcard__count">{{ inCartCount() }}</span>
+          }
+        </button>
+      }
+    </div>
+  </div>
+</article>

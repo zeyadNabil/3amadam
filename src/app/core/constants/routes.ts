@@ -5,7 +5,13 @@ export const APP_ROUTES = {
   cart: '/cart',
   checkout: '/checkout',
   orderSuccess: '/order-success',
+  offers: '/offers',
+  about: '/about',
   contact: '/contact',
+  faq: '/faq',
+  trackOrder: '/track-order',
+  terms: '/terms',
+  privacy: '/privacy',
   styleGuide: '/style-guide',
   notFound: '/404',
 } as const;

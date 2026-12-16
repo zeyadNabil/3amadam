@@ -1,0 +1,336 @@
+// Shared keyframes and motion utilities. Only transform and opacity are animated.
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+@keyframes slide-in-end {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-out-end {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-in-start {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-out-start {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.35);
+  }
+  65% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shine-sweep {
+  from {
+    transform: translateX(120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(-220%) skewX(-20deg);
+  }
+}
+
+@keyframes shimmer-pan {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scaleY(0.7);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(1.15);
+  }
+}
+
+@keyframes pot-shake {
+  0%,
+  82%,
+  100% {
+    transform: none;
+  }
+  84% {
+    transform: rotate(-2deg);
+  }
+  88% {
+    transform: rotate(2deg) translateY(-1px);
+  }
+  92% {
+    transform: rotate(-1.5deg);
+  }
+  96% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes pot-shake-strong {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+  40% {
+    transform: rotate(4deg) translateY(-2px);
+  }
+  60% {
+    transform: rotate(-3deg);
+  }
+  80% {
+    transform: rotate(2deg) translateY(-1px);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-24px) translateY(-6px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx, 0), var(--sy, -60px)) scale(1);
+  }
+}
+
+// Scroll reveal (driven by appReveal)
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity var(--duration-lg) var(--ease-out),
+    transform var(--duration-lg) var(--ease-out);
+  transition-delay: calc(var(--reveal-index, 0) * var(--stagger));
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+// Gold text and heading shimmer
+.text-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shimmer-gold {
+  background: linear-gradient(
+    100deg,
+    var(--color-gold-700) 0%,
+    var(--color-gold-300) 35%,
+    #fff3c4 50%,
+    var(--color-gold-300) 65%,
+    var(--color-gold-700) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-pan 6s linear infinite;
+}
+
+// Route transitions (Router withViewTransitions)
+::view-transition-old(root) {
+  animation: var(--duration-sm) var(--ease-in) both fade-out;
+}
+
+::view-transition-new(root) {
+  animation: var(--duration-md) var(--ease-out) both page-in;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+// Shared enter/leave classes used with animate.enter / animate.leave
+.anim-fade-in {
+  animation: fade-in var(--duration-sm) var(--ease-out);
+}
+
+.anim-fade-out {
+  animation: fade-out var(--duration-xs) var(--ease-in) forwards;
+}
+
+.anim-toast-in {
+  animation: toast-in var(--duration-md) var(--ease-spring);
+}
+
+.anim-toast-out {
+  animation: toast-out var(--duration-sm) var(--ease-in) forwards;
+}
+
+// Global reduced-motion switch: disables all non-essential motion.
+@mixin reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @include reduced-motion;
+}
+
+html.reduce-motion {
+  @include reduced-motion;
+}

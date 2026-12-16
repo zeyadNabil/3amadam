@@ -1,0 +1,104 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+
+export type IconName =
+  | 'arrow-left'
+  | 'arrow-right'
+  | 'award'
+  | 'bag'
+  | 'bag-check'
+  | 'basket'
+  | 'box-seam'
+  | 'card-image'
+  | 'cart3'
+  | 'cash-coin'
+  | 'check-circle'
+  | 'check-circle-fill'
+  | 'check-lg'
+  | 'chevron-down'
+  | 'chevron-left'
+  | 'chevron-right'
+  | 'clock'
+  | 'clock-history'
+  | 'cup-hot'
+  | 'cup-straw'
+  | 'dash-lg'
+  | 'egg'
+  | 'egg-fried'
+  | 'envelope'
+  | 'file-text'
+  | 'fire'
+  | 'flower1'
+  | 'geo-alt'
+  | 'geo-alt-fill'
+  | 'gift'
+  | 'grid'
+  | 'grid-3x3-gap'
+  | 'hand-index-thumb'
+  | 'heart'
+  | 'hourglass-split'
+  | 'house'
+  | 'house-fill'
+  | 'image'
+  | 'info-circle'
+  | 'journal-text'
+  | 'lightning-charge'
+  | 'list'
+  | 'map'
+  | 'patch-check'
+  | 'people'
+  | 'plus-lg'
+  | 'question-circle'
+  | 'quote'
+  | 'receipt'
+  | 'search'
+  | 'shield-check'
+  | 'shop'
+  | 'star-fill'
+  | 'stars'
+  | 'tag'
+  | 'tag-fill'
+  | 'telephone'
+  | 'telephone-fill'
+  | 'trash'
+  | 'truck'
+  | 'whatsapp'
+  | 'x-lg'
+  | 'zoom-in'
+  | 'zoom-out';
+
+const SPRITE_URL = '/assets/icons/sprite.svg';
+
+@Component({
+  selector: 'app-icon',
+  template: `
+    <svg
+      class="icon"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      [attr.aria-hidden]="label() ? null : 'true'"
+      [attr.aria-label]="label()"
+      [attr.role]="label() ? 'img' : null"
+      focusable="false"
+    >
+      <use [attr.href]="href()" />
+    </svg>
+  `,
+  styles: `
+    :host {
+      display: inline-flex;
+      line-height: 0;
+    }
+    .icon {
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class IconComponent {
+  name = input.required<IconName>();
+  size = input<number | string>(20);
+  label = input<string | null>(null);
+
+  readonly href = computed(() => `${SPRITE_URL}#${this.name()}`);
+}

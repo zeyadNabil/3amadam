@@ -1,19 +1,85 @@
 <section class="sg container">
-  <app-section-title title="دليل الأسلوب" subtitle="عم آدم — tokens ومكونات" />
+  <app-section-title title="دليل الأسلوب" subtitle="عم آدم — tokens, components, decor kit" />
+
+  <h2 class="sg-h">Brand</h2>
+  <div class="sg-row">
+    <app-logo-mark [size]="96" [animated]="true" />
+    <app-logo-mark [size]="48" [animated]="true" />
+    <app-logo-mark [size]="36" />
+    <app-logo variant="full" [size]="180" />
+    <span class="sg-wordmark text-gold">عم آدم</span>
+    <span class="shimmer-gold sg-wordmark">عم آدم</span>
+  </div>
+
+  <h2 class="sg-h">Colors</h2>
   <div class="swatches">
     <span class="swatch swatch--gold">ذهبي</span>
     <span class="swatch swatch--surface">سطح</span>
+    <span class="swatch swatch--raised">مرتفع</span>
     <span class="swatch swatch--text">نص</span>
   </div>
-  <div class="row">
+
+  <h2 class="sg-h">Controls</h2>
+  <div class="sg-row">
     <app-button>أساسي</app-button>
     <app-button variant="secondary">ثانوي</app-button>
-    <app-badge tone="wood">تاج</app-badge>
+    <app-button variant="ghost">شبح</app-button>
+    <app-button [loading]="true">تحميل</app-button>
+    <app-badge>الأكثر طلباً</app-badge>
+    <app-badge tone="solid">جديد</app-badge>
+    <app-badge tone="wood">صالة فقط</app-badge>
+    <app-badge tone="muted">غير متاح</app-badge>
     <app-price [amount]="40" />
+    <app-quantity-stepper [value]="qty()" (valueChange)="qty.set($event)" />
   </div>
-  <div class="decor-demos">
-    <app-decor-scene variant="skyline" strength="mid" />
-    <app-decor-scene variant="caravan" strength="mid" />
-    <app-decor-scene variant="pattern" strength="low" />
+  <div class="sg-row sg-icons">
+    @for (
+      i of [
+        'bag', 'list', 'x-lg', 'telephone', 'geo-alt', 'plus-lg', 'dash-lg', 'clock', 'star-fill',
+        'truck', 'fire', 'cash-coin', 'search', 'gift', 'whatsapp', 'card-image', 'grid',
+      ];
+      track i
+    ) {
+      <app-icon [name]="$any(i)" [size]="24" />
+    }
+  </div>
+  <div class="sg-skel">
+    <app-skeleton height="120px" />
+    <app-skeleton height="16px" />
+    <app-skeleton height="16px" />
+  </div>
+
+  <h2 class="sg-h">Decor kit — every motif ({{ motifs.length }})</h2>
+  <div class="motif-grid">
+    @for (m of motifs; track m.name; let i = $index) {
+      <figure class="motif" [appReveal]="i">
+        <div class="motif__art">
+          <app-decor [motif]="m.name" />
+        </div>
+        <figcaption>
+          <strong dir="ltr">{{ m.name }}</strong>
+          <small dir="ltr">{{ m.group }} · {{ m.kind }}</small>
+        </figcaption>
+      </figure>
+    }
+  </div>
+
+  <h2 class="sg-h">Skyline panorama (1600×360)</h2>
+  <div class="sg-skyline">
+    <app-decor-skyline fit="xMidYMax meet" />
+  </div>
+
+  <h2 class="sg-h">Scenes</h2>
+  <div class="scene-list">
+    @for (s of scenes; track s.variant) {
+      <figure class="scene-demo" [class.scene-demo--tall]="s.variant === 'hero'">
+        <app-decor-scene [variant]="s.variant" [strength]="s.strength" />
+        <figcaption dir="ltr">{{ s.label }}</figcaption>
+      </figure>
+    }
+    <figure class="scene-demo scene-demo--inline">
+      <app-decor-scene variant="empty" strength="full" />
+      <figcaption dir="ltr">empty — camel + palm</figcaption>
+    </figure>
   </div>
 </section>

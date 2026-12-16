@@ -2,6 +2,18 @@
   <app-decor-scene variant="pattern" strength="low" />
   <div class="checkout__grid">
     <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <ol class="checkout-steps" [attr.aria-label]="ui.checkout.title">
+        @for (step of ui.checkout.steps; track step; let i = $index) {
+          <li
+            class="checkout-steps__item"
+            [class.checkout-steps__item--done]="i < 1"
+            [class.checkout-steps__item--active]="i === 1"
+          >
+            <span class="checkout-steps__num">{{ i + 1 }}</span>
+            <span class="checkout-steps__label">{{ step }}</span>
+          </li>
+        }
+      </ol>
       <h1>{{ ui.checkout.title }}</h1>
       <div class="type-picker">
         <button type="button" class="type" [class.type--on]="orderType() === 'delivery'" (click)="setType('delivery')">

@@ -1,6 +1,27 @@
 .success {
   position: relative;
   padding-block: var(--space-7);
+  overflow: hidden;
+}
+
+.success__confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-content) - 1);
+}
+
+.success__spark {
+  position: absolute;
+  top: 20%;
+  left: calc(8% + (var(--i) * 7%));
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--color-gold-400);
+  opacity: 0;
+  animation: spark-fall 2.8s calc(var(--i) * 0.15s) ease-in infinite;
+  transform: rotate(calc(var(--i) * 30deg));
 }
 
 .success__card {
@@ -15,4 +36,69 @@
   flex-direction: column;
   gap: var(--space-4);
   align-items: center;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.success__check {
+  color: var(--color-gold-400);
+}
+
+.success__ring {
+  stroke: var(--color-gold-700);
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+  animation: ring-draw 0.8s var(--ease-out) forwards;
+}
+
+.success__tick {
+  stroke: var(--color-gold-300);
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: tick-draw 0.5s 0.45s var(--ease-out) forwards;
+}
+
+.success__subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@keyframes ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tick-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spark-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(120px) rotate(180deg) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success__ring,
+  .success__tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .success__spark {
+    animation: none;
+    display: none;
+  }
 }

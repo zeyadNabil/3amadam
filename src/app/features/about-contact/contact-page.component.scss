@@ -1,28 +1,16 @@
-.contact {
-  padding-block: var(--space-6);
+:host {
+  display: block;
 }
 
-.contact__list {
-  display: grid;
-  gap: var(--space-3);
-  margin-block: var(--space-5);
+.contact-page {
+  position: relative;
+  padding-block: var(--space-5) var(--space-8);
 }
 
-dt {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
-dd {
-  margin: 0;
-  font-size: var(--font-size-lg);
-}
-
-.map {
-  margin-block-start: var(--space-5);
-  padding: var(--space-6);
-  border-radius: var(--radius-lg);
-  border: 1px dashed var(--color-border);
-  color: var(--color-text-muted);
-  text-align: center;
+.contact-page__inner {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }

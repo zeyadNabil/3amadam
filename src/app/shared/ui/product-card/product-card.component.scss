@@ -1,0 +1,261 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-md) var(--ease-out),
+    box-shadow var(--duration-md) var(--ease-standard),
+    border-color var(--duration-md) var(--ease-standard);
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-gold-700);
+    box-shadow:
+      0 0 0 1px rgba(218, 164, 54, 0.25),
+      0 14px 30px rgba(0, 0, 0, 0.5),
+      var(--shadow-gold-glow);
+  }
+}
+
+.pcard__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-black-800);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.pcard__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.02);
+  transition:
+    opacity var(--duration-lg) var(--ease-out),
+    transform 700ms var(--ease-out);
+
+  &.is-loaded {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pcard:hover .pcard__img.is-loaded,
+.pcard:hover .pcard__ph-icon {
+  transform: scale(1.08);
+}
+
+.pcard__skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    var(--color-surface) 20%,
+    color-mix(in srgb, var(--color-gold-700) 18%, var(--color-surface-raised)) 50%,
+    var(--color-surface) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-pan 1.4s linear infinite;
+}
+
+.pcard__placeholder {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--radius-lg) - 6px);
+  border: 1px solid color-mix(in srgb, var(--color-gold-600) 55%, transparent);
+  background: radial-gradient(circle at 50% 40%, rgba(240, 167, 27, 0.14), transparent 65%);
+  overflow: hidden;
+}
+
+.pcard__pattern {
+  position: absolute;
+  inset: 0;
+  color: var(--color-gold-600);
+  opacity: 0.12;
+}
+
+.pcard__ph-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold-600);
+  background: var(--color-black-900);
+  color: var(--color-gold-300);
+  box-shadow: 0 0 0 6px rgba(240, 167, 27, 0.06);
+  transition: transform 700ms var(--ease-out);
+}
+
+.pcard__shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(8, 6, 4, 0.75), transparent);
+  pointer-events: none;
+}
+
+.pcard__badges {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-start: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.pcard__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.pcard__name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+}
+
+.pcard__desc {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.pcard__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-2);
+}
+
+.pcard__price {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+
+  small {
+    color: var(--color-text-muted);
+    font-size: 11px;
+  }
+
+  strong {
+    color: var(--color-gold-300);
+    font-size: var(--font-size-md);
+  }
+}
+
+.pcard__add {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-gold);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: transform var(--duration-xs) var(--ease-spring);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 40%;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: translateX(120%) skewX(-20deg);
+  }
+
+  &:hover::after,
+  .pcard:hover &::after {
+    animation: shine-sweep 700ms var(--ease-out);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  &:disabled {
+    background: var(--color-surface-raised);
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.pcard__count {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-black-900);
+  color: var(--color-gold-200);
+  font-size: 11px;
+}
+
+.pcard__stepper {
+  animation: pop-in var(--duration-md) var(--ease-spring);
+}
+
+:host(.is-unavailable) .pcard {
+  opacity: 0.6;
+}
+
+@media (max-width: 420px) {
+  .pcard__body {
+    padding: var(--space-2);
+  }
+  .pcard__add span:not(.pcard__count) {
+    display: none;
+  }
+  .pcard__add {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}

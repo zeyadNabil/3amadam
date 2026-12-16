@@ -1,0 +1,60 @@
+<section class="section container">
+  <div class="meals gold-frame" appReveal>
+    <app-decor class="meals__crescent" motif="crescent-star" anim="float" />
+    <app-decor class="meals__lantern" motif="lantern-fanous" anim="sway" />
+    <header class="meals__head">
+      <span class="eyebrow">{{ ui.home.mealsHint }}</span>
+      <h2 class="shimmer-gold">{{ ui.home.mealsHighlight }}</h2>
+    </header>
+    <div class="meals__grid">
+      @for (m of meals(); track m.product.id; let i = $index) {
+        <article class="meal" [appReveal]="i + 1">
+          <span class="meal__num">{{ i + 1 }}</span>
+          <h3>{{ m.product.name }}</h3>
+          <ul class="meal__parts">
+            @for (part of m.parts; track part) {
+              <li><app-icon name="check-lg" [size]="14" />{{ part }}</li>
+            }
+          </ul>
+          <div class="meal__foot">
+            <strong class="meal__price">{{ m.product.price ?? 0 | egpCurrency }}</strong>
+            @if (m.product.isHallOnly) {
+              <span class="meal__tag">{{ ui.menu.hallOnlyShort }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+    <a routerLink="/offers" class="ui-link-btn ui-link-btn--gold">
+      {{ ui.nav.offers }} <app-icon name="arrow-left" [size]="16" />
+    </a>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="orig" appReveal>
+    <div class="orig__text">
+      <span class="eyebrow">{{ ui.home.originalMenuHint }}</span>
+      <h2>{{ ui.home.originalMenu }}</h2>
+      <p class="muted">{{ ui.menu.originalHint }}</p>
+      <a routerLink="/menu" [queryParams]="{ view: 'original' }" class="ui-link-btn ui-link-btn--outline">
+        <app-icon name="card-image" [size]="18" />
+        {{ ui.home.originalMenuCta }}
+      </a>
+    </div>
+    <a class="orig__stack" routerLink="/menu" [queryParams]="{ view: 'original' }" [attr.aria-label]="ui.home.originalMenuCta">
+      @for (n of [3, 2, 1]; track n; let i = $index) {
+        <img
+          class="orig__page"
+          [style.--i]="i"
+          [src]="'/assets/images/3amadamMenu' + n + '-640.webp'"
+          width="640"
+          height="771"
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      }
+    </a>
+  </div>
+</section>

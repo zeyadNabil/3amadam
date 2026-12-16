@@ -1,103 +1,97 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  inject,
+  input,
+} from '@angular/core';
 
-import { DecorCamelComponent } from './decor-camel.component';
-import { DecorLayerComponent } from './decor-layer.component';
-import { DecorMosqueComponent } from './decor-mosque.component';
-import { DecorPalmComponent } from './decor-palm.component';
+import { MotionService } from '@shared/motion/motion.service';
+
+import { DecorLayerComponent, DecorStrength } from './decor-layer.component';
 import { DecorSkylineComponent } from './decor-skyline.component';
+import { DecorComponent } from './decor.component';
 
 export type DecorSceneVariant =
-  | 'skyline'
-  | 'oasis'
-  | 'caravan'
-  | 'pattern'
-  | 'ornament';
+  | 'hero'
+  | 'menu-sides'
+  | 'page'
+  | 'empty'
+  | 'footer'
+  | 'success'
+  | 'lost'
+  | 'pattern';
+
+const STARS = [
+  [8, 12, 0],
+  [18, 28, 1.2],
+  [27, 8, 0.6],
+  [38, 20, 2],
+  [46, 6, 1.6],
+  [58, 16, 0.3],
+  [66, 30, 2.4],
+  [74, 10, 1],
+  [83, 24, 1.8],
+  [92, 14, 0.9],
+  [13, 40, 2.2],
+  [88, 38, 0.4],
+] as const;
 
 @Component({
   selector: 'app-decor-scene',
-  imports: [
-    DecorLayerComponent,
-    DecorPalmComponent,
-    DecorMosqueComponent,
-    DecorSkylineComponent,
-    DecorCamelComponent,
-  ],
-  template: `
-    <app-decor-layer [strength]="strength()">
-      @switch (variant()) {
-        @case ('skyline') {
-          <div class="scene scene--skyline">
-            <app-decor-palm class="scene__palm-start" />
-            <app-decor-mosque />
-            <app-decor-skyline class="scene__skyline" />
-          </div>
-        }
-        @case ('oasis') {
-          <div class="scene scene--oasis">
-            <app-decor-palm variant="short" />
-            <app-decor-mosque />
-          </div>
-        }
-        @case ('caravan') {
-          <div class="scene scene--caravan flip-rtl">
-            <app-decor-camel />
-            <app-decor-palm variant="short" />
-          </div>
-        }
-        @case ('pattern') {
-          <svg class="pattern" aria-hidden="true">
-            <defs>
-              <pattern id="arabesque" width="24" height="24" patternUnits="userSpaceOnUse">
-                <path
-                  d="M0 12h24M12 0v24M6 6l12 12M18 6L6 18"
-                  stroke="currentColor"
-                  stroke-width="0.75"
-                />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#arabesque)" />
-          </svg>
-        }
-        @case ('ornament') {
-          <div class="scene scene--ornament">
-            <app-decor-palm variant="short" />
-            <app-decor-mosque />
-          </div>
-        }
-      }
-    </app-decor-layer>
-  `,
-  styles: `
-    .scene {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: var(--space-4);
-      padding-inline: var(--space-4);
-    }
-    .scene__skyline {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-    }
-    .scene--caravan {
-      justify-content: space-between;
-    }
-    .pattern {
-      width: 100%;
-      height: 100%;
-      color: var(--decor-color);
-    }
-    .scene__palm-start {
-      align-self: flex-end;
-    }
-  `,
+  imports: [DecorLayerComponent, DecorComponent, DecorSkylineComponent],
+  host: { '[class.is-inline]': "variant() === 'empty'" },
+  templateUrl: './decor-scene.component.html',
+  styleUrl: './decor-scene.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DecorSceneComponent {
-  variant = input<DecorSceneVariant>('skyline');
-  strength = input<'low' | 'mid' | 'high'>('low');
+  variant = input<DecorSceneVariant>('page');
+  strength = input<DecorStrength>('mid');
+  /** Light GSAP parallax on elements marked data-depth (hero only by default). */
+  parallax = input(false);
+
+  readonly stars = STARS;
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly motion = inject(MotionService);
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (!this.parallax() || !this.motion.enabled) {
+        return;
+      }
+      let killed = false;
+      let cleanup: (() => void) | null = null;
+      void this.motion.loadGsap().then(({ gsap }) => {
+        if (killed) {
+          return;
+        }
+        const root = this.host.nativeElement;
+        const ctx = gsap.context(() => {
+          root.querySelectorAll<HTMLElement>('[data-depth]').forEach((el) => {
+            const depth = Number(el.dataset['depth'] ?? 0);
+            gsap.to(el, {
+              yPercent: depth * 30,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: root,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.6,
+              },
+            });
+          });
+        }, root);
+        cleanup = () => ctx.revert();
+      });
+      destroyRef.onDestroy(() => {
+        killed = true;
+        cleanup?.();
+      });
+    });
+  }
 }

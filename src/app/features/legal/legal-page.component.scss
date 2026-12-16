@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.legal-page {
+  position: relative;
+  padding-block-end: var(--space-8);
+}
+
+.legal-page__inner {
+  position: relative;
+  z-index: var(--z-content);
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.legal-page__updated {
+  font-size: var(--font-size-sm);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.legal-body {
+  padding: var(--space-6);
+  margin-block-start: var(--space-6);
+
+  p {
+    margin-block: var(--space-4);
+
+    &:first-child {
+      margin-block-start: 0;
+    }
+
+    &:last-child {
+      margin-block-end: 0;
+    }
+  }
+}

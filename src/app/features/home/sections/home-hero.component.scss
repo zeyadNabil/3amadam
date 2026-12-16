@@ -1,0 +1,162 @@
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--header-height) + var(--space-6)) calc(var(--space-8) * 1.5);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 38%, rgba(240, 167, 27, 0.12), transparent 70%),
+    linear-gradient(to bottom, #050403, var(--color-bg) 70%);
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 20% 25% auto;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 167, 27, 0.18), transparent 70%);
+  filter: blur(30px);
+  z-index: -1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.hero__logo {
+  position: relative;
+  width: min(58vw, 32svh, 280px);
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6));
+
+  ::ng-deep app-logo,
+  ::ng-deep img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.hero__shimmer {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url('/assets/brand/3amadamLogo-640.webp') center / contain no-repeat;
+  mask: url('/assets/brand/3amadamLogo-640.webp') center / contain no-repeat;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 240, 200, 0.55) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: hero-shimmer 5s var(--ease-standard) 1.2s infinite;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.hero__steam {
+  position: absolute;
+  top: -6%;
+  left: 50%;
+  width: 34%;
+  transform: translateX(-50%);
+  fill: none;
+  stroke: var(--color-silver-100);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  overflow: visible;
+
+  path {
+    opacity: 0;
+    animation: steam-rise 2.6s var(--ease-out) infinite;
+  }
+  path:nth-child(2) {
+    animation-delay: 0.85s;
+  }
+  path:nth-child(3) {
+    animation-delay: 1.7s;
+  }
+}
+
+.hero__title {
+  max-width: 18ch;
+  font-size: clamp(1.75rem, 1.2rem + 3vw, 3.25rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.35;
+}
+
+.hero__line {
+  max-width: 40ch;
+  color: var(--color-text-muted);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+
+.hero-in {
+  animation: rise-in var(--duration-lg) var(--ease-out) both;
+  animation-delay: calc(200ms + var(--d) * 120ms);
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: calc(var(--space-8) * 1.6 + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: -22px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold-700);
+  color: var(--color-gold-300);
+  animation: float-y 2.4s var(--ease-standard) infinite;
+
+  @media (max-height: 820px) {
+    display: none;
+  }
+}
+
+@keyframes hero-shimmer {
+  0%,
+  55% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero__shimmer,
+  .hero__steam path,
+  .hero__scroll {
+    animation: none;
+  }
+  .hero__steam path {
+    opacity: 0.3;
+  }
+}
+
+:host-context(html.reduce-motion) {
+  .hero-in,
+  .hero__shimmer,
+  .hero__steam path,
+  .hero__scroll {
+    animation: none;
+  }
+}

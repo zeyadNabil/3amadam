@@ -1,0 +1,130 @@
+<header class="header">
+  <div class="header__inner container">
+    <a routerLink="/" class="header__brand logo-hover-scope" [attr.aria-label]="ui.brand">
+      <app-logo-mark class="header__mark" [size]="46" [animated]="true" [eager]="true" alt="" />
+      <span class="header__wordmark">{{ ui.brand }}</span>
+    </a>
+
+    <nav #nav class="header__nav" [attr.aria-label]="ui.nav.mainNav" (mouseleave)="moveUnderlineToActive()">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: !!link.exact }"
+          (mouseenter)="previewUnderline($event)"
+          (focus)="previewUnderline($event)"
+          (blur)="moveUnderlineToActive()"
+          >{{ link.label }}</a
+        >
+      }
+      <span
+        class="header__underline"
+        aria-hidden="true"
+        [class.is-visible]="!!underline()"
+        [style.transform]="
+          underline() ? 'translateX(' + underline()!.x + 'px) scaleX(' + underline()!.w + ')' : null
+        "
+      ></span>
+    </nav>
+
+    <div class="header__actions">
+      <a routerLink="/menu" class="ui-link-btn ui-link-btn--gold ui-link-btn--sm header__order">
+        {{ ui.nav.orderNow }}
+      </a>
+
+      <button
+        #cartBtn
+        type="button"
+        class="header__icon-btn header__cart"
+        [attr.aria-label]="ui.nav.cart + (cart.count() ? ' (' + cart.count() + ')' : '')"
+        (click)="drawer.toggle()"
+      >
+        <app-icon name="bag" [size]="22" />
+        @if (cart.count() > 0) {
+          <span #badge class="header__badge" aria-hidden="true">{{ cart.count() }}</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="header__icon-btn header__burger"
+        [attr.aria-label]="ui.nav.openMenu"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        (click)="toggleMenu()"
+      >
+        <app-icon name="list" [size]="24" />
+      </button>
+    </div>
+  </div>
+</header>
+
+@if (menuOpen()) {
+  <div
+    class="offcanvas-backdrop-x"
+    role="presentation"
+    tabindex="-1"
+    animate.enter="anim-fade-in"
+    animate.leave="anim-fade-out"
+    (click)="closeMenu()"
+    (keydown.escape)="closeMenu()"
+  ></div>
+  <aside
+    id="mobile-menu"
+    class="drawer-menu"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="ui.nav.mainNav"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+    animate.enter="drawer-menu--enter"
+    animate.leave="drawer-menu--leave"
+    (keydown.escape)="closeMenu()"
+  >
+    <div class="drawer-menu__head">
+      <a routerLink="/" class="drawer-menu__brand" (click)="closeMenu()">
+        <app-logo-mark [size]="52" [animated]="true" alt="" />
+        <span class="header__wordmark">{{ ui.brand }}</span>
+      </a>
+      <button
+        type="button"
+        class="header__icon-btn"
+        [attr.aria-label]="ui.nav.closeMenu"
+        (click)="closeMenu()"
+      >
+        <app-icon name="x-lg" [size]="20" />
+      </button>
+    </div>
+
+    <nav class="drawer-menu__nav" [attr.aria-label]="ui.nav.mainNav">
+      @for (link of links.concat(extraLinks); track link.path; let i = $index) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: !!link.exact }"
+          [style.--i]="i"
+        >
+          <app-icon [name]="link.icon" [size]="20" />
+          <span>{{ link.label }}</span>
+          <app-icon class="drawer-menu__chev" name="chevron-left" [size]="14" />
+        </a>
+      }
+    </nav>
+
+    <div class="drawer-menu__info">
+      <a class="drawer-menu__call" [href]="'tel:' + settings.phone">
+        <app-icon name="telephone-fill" [size]="18" />
+        <span dir="ltr">{{ settings.phone }}</span>
+      </a>
+      <p class="drawer-menu__addr">
+        <app-icon name="geo-alt" [size]="18" />
+        <span>{{ settings.address }}</span>
+      </p>
+      <a routerLink="/menu" class="ui-link-btn ui-link-btn--gold" (click)="closeMenu()">
+        {{ ui.nav.orderNow }}
+      </a>
+    </div>
+  </aside>
+}

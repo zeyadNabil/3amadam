@@ -1,102 +1,184 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { CdkTrapFocus } from '@angular/cdk/a11y';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter } from 'rxjs';
 
-import { APP_ROUTES } from '@core/constants/routes';
+import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { CartService } from '@core/services/cart.service';
-import { BadgeComponent } from '@shared/ui/badge/badge.component';
-import { IconButtonComponent } from '@shared/ui/icon-button/icon-button.component';
-import { LogoComponent } from '@shared/ui/logo/logo.component';
+import { CartAnchorService } from '@shared/motion/cart-anchor.service';
+import { IconComponent, IconName } from '@shared/ui/icon/icon.component';
+import { LogoMarkComponent } from '@shared/ui/logo-mark/logo-mark.component';
 
 import { CartDrawerService } from '../cart-drawer.service';
 
+interface NavLink {
+  path: string;
+  label: string;
+  icon: IconName;
+  exact?: boolean;
+}
+
 @Component({
   selector: 'app-header',
-  imports: [
-    RouterLink,
-    RouterLinkActive,
-    LogoComponent,
-    IconButtonComponent,
-    BadgeComponent,
-  ],
-  template: `
-    <header class="header">
-      <div class="header__inner container">
-        <a routerLink="/" class="header__brand" [attr.aria-label]="ui.brand">
-          <app-logo />
-        </a>
-        <nav class="header__nav" aria-label="التنقل الرئيسي">
-          <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">{{
-            ui.nav.home
-          }}</a>
-          <a routerLink="/menu" routerLinkActive="is-active">{{ ui.nav.menu }}</a>
-          <a routerLink="/contact" routerLinkActive="is-active">{{ ui.nav.contact }}</a>
-        </nav>
-        <div class="header__cart">
-          <app-icon-button [label]="ui.nav.cart" (pressed)="drawer.toggle()">
-            🛒
-          </app-icon-button>
-          @if (cart.count() > 0) {
-            <span class="header__count"><app-badge tone="wood">{{ cart.count() }}</app-badge></span>
-          }
-        </div>
-      </div>
-    </header>
-  `,
-  styles: `
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: var(--z-header);
-      background: color-mix(in srgb, var(--color-bg) 92%, transparent);
-      backdrop-filter: blur(8px);
-      border-block-end: 1px solid var(--color-border);
-    }
-    .header__inner {
-      display: flex;
-      align-items: center;
-      gap: var(--space-4);
-      min-height: var(--header-height);
-    }
-    .header__brand {
-      display: flex;
-      align-items: center;
-    }
-    .header__nav {
-      display: none;
-      gap: var(--space-4);
-      margin-inline-start: auto;
-    }
-    .header__nav a {
-      color: var(--color-text-muted);
-      font-weight: var(--font-weight-medium);
-    }
-    .header__nav a.is-active {
-      color: var(--color-primary);
-    }
-    .header__cart {
-      position: relative;
-      margin-inline-start: auto;
-    }
-    .header__count {
-      position: absolute;
-      inset-inline-end: -4px;
-      top: -4px;
-    }
-    @media (min-width: 768px) {
-      .header__nav {
-        display: flex;
-      }
-      .header__cart {
-        margin-inline-start: 0;
-      }
-    }
-  `,
+  imports: [RouterLink, RouterLinkActive, CdkTrapFocus, IconComponent, LogoMarkComponent],
+  templateUrl: './header.component.html',
+  styleUrl: './header.component.scss',
+  host: {
+    '[class.is-scrolled]': 'scrolled()',
+    '[class.is-overlay]': 'overlay()',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
+  /** Transparent over a hero until the page scrolls. */
+  overlay = input(false);
+
   readonly ui = UI_TEXT;
-  readonly routes = APP_ROUTES;
+  readonly settings = inject(APP_SETTINGS_TOKEN);
   readonly cart = inject(CartService);
   readonly drawer = inject(CartDrawerService);
+  private readonly anchors = inject(CartAnchorService);
+  private readonly router = inject(Router);
+
+  readonly links: NavLink[] = [
+    { path: '/', label: UI_TEXT.nav.home, icon: 'house', exact: true },
+    { path: '/menu', label: UI_TEXT.nav.menu, icon: 'journal-text' },
+    { path: '/offers', label: UI_TEXT.nav.offers, icon: 'tag' },
+    { path: '/about', label: UI_TEXT.nav.about, icon: 'info-circle' },
+    { path: '/contact', label: UI_TEXT.nav.contact, icon: 'telephone' },
+  ];
+
+  readonly extraLinks: NavLink[] = [
+    { path: '/track-order', label: UI_TEXT.nav.trackOrder, icon: 'clock-history' },
+    { path: '/faq', label: UI_TEXT.nav.faq, icon: 'question-circle' },
+  ];
+
+  readonly scrolled = signal(false);
+  readonly menuOpen = signal(false);
+  readonly underline = signal<{ x: number; w: number } | null>(null);
+
+  private readonly nav = viewChild<ElementRef<HTMLElement>>('nav');
+  private readonly cartBtn = viewChild<ElementRef<HTMLElement>>('cartBtn');
+  private readonly badge = viewChild<ElementRef<HTMLElement>>('badge');
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+
+    afterNextRender(() => {
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) {
+          return;
+        }
+        ticking = true;
+        requestAnimationFrame(() => {
+          this.scrolled.set(window.scrollY > 40);
+          ticking = false;
+        });
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const onResize = () => this.moveUnderlineToActive();
+      window.addEventListener('resize', onResize, { passive: true });
+      void document.fonts?.ready.then(() => this.moveUnderlineToActive());
+      this.moveUnderlineToActive();
+
+      const cartEl = this.cartBtn()?.nativeElement;
+      const unregister = cartEl ? this.anchors.register(cartEl) : () => undefined;
+
+      destroyRef.onDestroy(() => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onResize);
+        unregister();
+        document.body.style.overflow = '';
+      });
+    });
+
+    const sub = this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe(() => {
+        this.closeMenu();
+        requestAnimationFrame(() => this.moveUnderlineToActive());
+      });
+    destroyRef.onDestroy(() => sub.unsubscribe());
+
+    let previousCount = this.cart.count();
+    effect(() => {
+      const count = this.cart.count();
+      untracked(() => {
+        if (count > previousCount) {
+          this.anchors.bump();
+        }
+        previousCount = count;
+      });
+    });
+
+    effect(() => {
+      const tick = this.anchors.bumpTick();
+      const el = this.badge()?.nativeElement ?? this.cartBtn()?.nativeElement;
+      if (!tick || !el) {
+        return;
+      }
+      el.classList.remove('is-bumping');
+      void el.offsetWidth;
+      el.classList.add('is-bumping');
+    });
+  }
+
+  toggleMenu(): void {
+    if (this.menuOpen()) {
+      this.closeMenu();
+    } else {
+      this.openMenu();
+    }
+  }
+
+  openMenu(): void {
+    this.menuOpen.set(true);
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeMenu(): void {
+    if (!this.menuOpen()) {
+      return;
+    }
+    this.menuOpen.set(false);
+    document.body.style.overflow = '';
+  }
+
+  previewUnderline(event: Event): void {
+    this.measure(event.currentTarget as HTMLElement);
+  }
+
+  moveUnderlineToActive(): void {
+    const navEl = this.nav()?.nativeElement;
+    const active = navEl?.querySelector<HTMLElement>('a.is-active');
+    if (!active) {
+      this.underline.set(null);
+      return;
+    }
+    this.measure(active);
+  }
+
+  private measure(link: HTMLElement): void {
+    if (!link.offsetWidth) {
+      return;
+    }
+    const inset = 12;
+    this.underline.set({ x: link.offsetLeft + inset, w: link.offsetWidth - inset * 2 });
+  }
 }

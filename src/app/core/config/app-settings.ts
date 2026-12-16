@@ -9,7 +9,7 @@ export interface AppSettings {
 }
 
 export const APP_SETTINGS: AppSettings = {
-  branchName: 'عم آدم — محطة وطنية',
+  branchName: 'عم ادم للفول والفلافل',
   address:
     'المنطقة الصناعية الثالثة بجوار الموتوريل — مدينة 6 أكتوبر',
   phone: '01037877887',

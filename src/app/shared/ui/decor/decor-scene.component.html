@@ -1,0 +1,104 @@
+<app-decor-layer [strength]="strength()" [fade]="variant() !== 'empty'">
+  @switch (variant()) {
+    @case ('hero') {
+      <div class="scene scene--hero">
+        <div class="sky" data-depth="0.2">
+          @for (s of stars; track $index) {
+            <span
+              class="star"
+              [style.inset-inline-start.%]="s[0]"
+              [style.top.%]="s[1]"
+              [style.animation-delay.s]="s[2]"
+            ></span>
+          }
+          <app-decor class="hero-crescent" motif="crescent-star" anim="float" />
+          <app-decor class="hero-clouds" motif="clouds-birds" anim="drift" />
+          <app-decor class="hero-clouds-sm" motif="clouds-small" anim="drift" [mirror]="true" />
+          <app-decor class="hero-birds" motif="birds" anim="drift" />
+        </div>
+
+        <div class="lantern lantern--start"><app-decor motif="lantern-fanous" anim="sway" /></div>
+        <div class="lantern lantern--end"><app-decor motif="lantern-fanous" anim="sway" /></div>
+
+        <div class="far" data-depth="0.35">
+          <app-decor class="hero-mosque-a" motif="mosque-domed" />
+          <app-decor class="hero-palm-a" motif="palm-tall" />
+          <app-decor class="hero-mosque-b" motif="mosque-ottoman" />
+          <app-decor class="hero-palm-b" motif="palm-date-curved" [mirror]="true" />
+        </div>
+
+        <div class="near" data-depth="0.12">
+          <app-decor-skyline class="hero-skyline" />
+          <app-decor class="hero-dunes" motif="dunes" align="none" />
+          <app-decor class="hero-caravan" motif="camel-caravan" [mirror]="true" />
+        </div>
+      </div>
+    }
+
+    @case ('menu-sides') {
+      <div class="scene scene--sides">
+        <div class="side side--start">
+          <app-decor class="side-palm" motif="palm-date-tall" />
+          <app-decor class="side-mosque" motif="mosque-cairene" />
+        </div>
+        <div class="side side--end">
+          <app-decor class="side-mosque" motif="mosque-cairene" [mirror]="true" />
+          <app-decor class="side-palm" motif="palm-date-curved" [mirror]="true" />
+        </div>
+        <app-decor class="side-birds" motif="birds" anim="drift" />
+      </div>
+    }
+
+    @case ('page') {
+      <div class="scene scene--page">
+        <app-decor class="page-palm" motif="palm-tall" />
+        <app-decor class="page-birds" motif="birds" anim="drift" />
+        <app-decor class="page-mosque" motif="mosque-simple" />
+        <app-decor class="page-palm-sm" motif="palm-small" [mirror]="true" />
+      </div>
+    }
+
+    @case ('empty') {
+      <div class="scene scene--empty">
+        <app-decor class="empty-palm" motif="palm-short" />
+        <app-decor class="empty-camel" motif="camel-engraved" [mirror]="true" />
+        <app-decor class="empty-dunes" motif="dunes" align="none" />
+      </div>
+    }
+
+    @case ('footer') {
+      <div class="scene scene--footer">
+        <app-decor-skyline class="footer-skyline" />
+      </div>
+    }
+
+    @case ('success') {
+      <div class="scene scene--success">
+        <app-decor class="success-crescent" motif="crescent-star" anim="float" />
+        @for (s of stars.slice(0, 8); track $index) {
+          <span
+            class="star"
+            [style.inset-inline-start.%]="s[0]"
+            [style.top.%]="s[1]"
+            [style.animation-delay.s]="s[2]"
+          ></span>
+        }
+        <app-decor class="success-palm-a" motif="palm-date-a" />
+        <app-decor class="success-mosque" motif="mosque-twin-minaret" />
+        <app-decor class="success-palm-b" motif="palm-date-a" [mirror]="true" />
+      </div>
+    }
+
+    @case ('lost') {
+      <div class="scene scene--lost">
+        <app-decor class="lost-pyramids" motif="pyramids" />
+        <app-decor class="lost-palm" motif="palm-coconut-bent" />
+        <app-decor class="lost-caravan" motif="camel-caravan" [mirror]="true" />
+      </div>
+    }
+
+    @case ('pattern') {
+      <div class="pattern-mashrabiya"></div>
+    }
+  }
+</app-decor-layer>

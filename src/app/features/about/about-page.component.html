@@ -1,0 +1,43 @@
+<section class="about-page page">
+  <app-decor-scene variant="page" strength="low" />
+  <div class="about-page__inner container">
+    <header class="page-hero" appReveal>
+      <h1 class="shimmer-gold">{{ ui.about.title }}</h1>
+      <p>{{ ui.about.subtitle }}</p>
+    </header>
+
+    <section class="about-story surface" appReveal="1">
+      <h2>{{ ui.about.storyTitle }}</h2>
+      <p class="todo-note">{{ ui.about.storyTodo }}</p>
+    </section>
+
+    <section class="about-values" appReveal="2">
+      <h2 class="about-values__title">{{ ui.about.valuesTitle }}</h2>
+      <div class="about-values__grid">
+        @for (v of ui.about.values; track v.title; let i = $index) {
+          <article class="value-card" [appReveal]="i + 3">
+            <span class="value-card__icon" aria-hidden="true">
+              <app-icon [name]="valueIcon(i)" [size]="28" />
+            </span>
+            <h3>{{ v.title }}</h3>
+            <p>{{ v.text }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="about-gallery" appReveal="6">
+      <h2>{{ ui.about.galleryTitle }}</h2>
+      <p class="todo-note about-gallery__todo">{{ ui.about.galleryTodo }}</p>
+      <div class="about-gallery__grid">
+        @for (n of gallerySlots; track n) {
+          <figure class="gallery-slot">
+            <span class="gallery-slot__pattern pattern-mashrabiya" aria-hidden="true"></span>
+            <app-icon class="gallery-slot__icon" name="image" [size]="32" />
+            <figcaption class="gallery-slot__caption todo-note">{{ ui.about.galleryTodo }}</figcaption>
+          </figure>
+        }
+      </div>
+    </section>
+  </div>
+</section>

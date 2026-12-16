@@ -8,20 +8,17 @@
 @use './styles/tokens/breakpoints';
 @use './styles/tokens/decor';
 
+@use './styles/base/bootstrap-bridge';
 @use './styles/base/reset';
 @use './styles/base/rtl';
-@use './styles/base/type-elements';
 @use './styles/base/focus';
+@use './styles/base/motion' as motion-base;
+@use './styles/base/components';
 
 @import '@fontsource/cairo/400.css';
 @import '@fontsource/cairo/600.css';
 @import '@fontsource/cairo/700.css';
 @import '@fontsource/tajawal/400.css';
-
-.container {
-  width: min(var(--container-xl), 100% - var(--space-4) * 2);
-  margin-inline: auto;
-}
 
 .sr-only {
   position: absolute;

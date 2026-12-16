@@ -1,0 +1,312 @@
+:host {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-decor);
+}
+
+:host(.is-inline) {
+  position: relative;
+  inset: auto;
+  height: 150px;
+  width: min(320px, 100%);
+  margin-inline: auto;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+
+  > *,
+  .sky > *,
+  .far > *,
+  .near > * {
+    position: absolute;
+  }
+}
+
+.sky,
+.far,
+.near {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-gold-200);
+  box-shadow: 0 0 6px 1px rgba(249, 215, 75, 0.7);
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+// Hero: dunes + caravan + palms + two mosques + birds + clouds + lanterns + skyline
+.scene--hero {
+  --lantern-top: calc(var(--header-height) - 8px);
+
+  .hero-crescent {
+    top: calc(var(--header-height) + 6%);
+    inset-inline-end: 13%;
+    width: clamp(44px, 6vw, 84px);
+    opacity: 0.6;
+  }
+  .hero-clouds {
+    top: 6%;
+    inset-inline-start: 2%;
+    width: clamp(160px, 26vw, 380px);
+    opacity: 0.09;
+  }
+  .hero-clouds-sm {
+    top: 20%;
+    inset-inline-end: 20%;
+    width: clamp(90px, 12vw, 180px);
+    opacity: 0.08;
+    animation-duration: 24s;
+  }
+  .hero-birds {
+    top: 16%;
+    inset-inline-start: 26%;
+    width: clamp(90px, 14vw, 200px);
+    opacity: 0.45;
+  }
+  .hero-mosque-a {
+    bottom: 13%;
+    inset-inline-end: 1%;
+    width: clamp(80px, 12vw, 180px);
+    opacity: 0.16;
+  }
+  .hero-palm-a {
+    bottom: 13%;
+    inset-inline-end: 12%;
+    width: clamp(70px, 9vw, 140px);
+    opacity: 0.16;
+  }
+  .hero-mosque-b {
+    bottom: 13%;
+    inset-inline-start: 2%;
+    width: clamp(150px, 24vw, 380px);
+    opacity: 0.32;
+  }
+  .hero-palm-b {
+    bottom: 13%;
+    inset-inline-start: 22%;
+    width: clamp(80px, 11vw, 170px);
+    opacity: 0.3;
+  }
+  .hero-skyline {
+    inset-inline: 0;
+    bottom: 0;
+    height: clamp(110px, 22vh, 220px);
+    opacity: 0.32;
+  }
+  .hero-dunes {
+    inset-inline: 0;
+    bottom: 0;
+    height: clamp(50px, 10vh, 110px);
+    opacity: 0.45;
+  }
+  .hero-caravan {
+    bottom: 1%;
+    inset-inline-start: 36%;
+    width: clamp(200px, 30vw, 460px);
+    opacity: 0.5;
+  }
+}
+
+.lantern {
+  position: absolute;
+  top: var(--lantern-top, 0);
+  width: clamp(34px, 4vw, 56px);
+  opacity: 0.75;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline-start: 50%;
+    width: 1px;
+    height: clamp(24px, 5vh, 60px);
+    background: linear-gradient(var(--color-gold-700), var(--color-gold-500));
+  }
+
+  app-decor {
+    margin-block-start: clamp(22px, 5vh, 58px);
+    transform-origin: 50% -60%;
+  }
+
+  &--start {
+    inset-inline-start: 3%;
+  }
+
+  &--end {
+    inset-inline-end: 3%;
+
+    app-decor {
+      animation-delay: -2.2s;
+    }
+  }
+}
+
+// Menu: palms and a cairene mosque on both sides
+.scene--sides {
+  .side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    width: clamp(120px, 22vw, 340px);
+    opacity: 0.55;
+  }
+  .side--start {
+    inset-inline-start: 0;
+  }
+  .side--end {
+    inset-inline-end: 0;
+    justify-content: flex-end;
+  }
+  .side-palm {
+    width: 42%;
+    position: relative;
+  }
+  .side-mosque {
+    width: 70%;
+    position: relative;
+  }
+  .side-birds {
+    top: 14%;
+    inset-inline-start: 40%;
+    width: 120px;
+    opacity: 0.6;
+  }
+}
+
+// Generic inner pages
+.scene--page {
+  .page-palm {
+    bottom: 0;
+    inset-inline-start: 2%;
+    width: clamp(70px, 10vw, 150px);
+  }
+  .page-palm-sm {
+    bottom: 0;
+    inset-inline-end: 22%;
+    width: clamp(40px, 5vw, 70px);
+  }
+  .page-mosque {
+    bottom: 0;
+    inset-inline-end: 3%;
+    width: clamp(110px, 16vw, 230px);
+  }
+  .page-birds {
+    top: 18%;
+    inset-inline-start: 22%;
+    width: clamp(80px, 10vw, 150px);
+  }
+}
+
+// Empty states: camel + palm on a dune
+.scene--empty {
+  .empty-palm {
+    bottom: 10px;
+    inset-inline-start: 6%;
+    width: 30%;
+    opacity: 0.55;
+  }
+  .empty-camel {
+    bottom: 12px;
+    inset-inline-end: 4%;
+    width: 62%;
+    opacity: 0.9;
+  }
+  .empty-dunes {
+    inset-inline: 0;
+    bottom: 0;
+    height: 26px;
+    opacity: 0.4;
+  }
+}
+
+.scene--footer .footer-skyline {
+  inset-inline: 0;
+  bottom: 0;
+  height: clamp(110px, 18vw, 200px);
+}
+
+// Order success: twin-minaret mosque + crescent-star
+.scene--success {
+  .success-crescent {
+    top: 6%;
+    inset-inline-end: 12%;
+    width: clamp(50px, 7vw, 90px);
+    opacity: 0.8;
+  }
+  .success-mosque {
+    bottom: 0;
+    inset-inline-start: 50%;
+    width: clamp(220px, 36vw, 460px);
+    transform: translateX(50%);
+    opacity: 0.3;
+  }
+  .success-palm-a,
+  .success-palm-b {
+    bottom: 0;
+    width: clamp(70px, 11vw, 160px);
+    opacity: 0.14;
+  }
+  .success-palm-a {
+    inset-inline-start: 4%;
+  }
+  .success-palm-b {
+    inset-inline-end: 4%;
+  }
+}
+
+// 404: lost caravan in the desert
+.scene--lost {
+  .lost-pyramids {
+    bottom: 8%;
+    inset-inline-end: 6%;
+    width: clamp(180px, 30vw, 420px);
+    opacity: 0.35;
+  }
+  .lost-palm {
+    bottom: 6%;
+    inset-inline-start: 4%;
+    width: clamp(80px, 12vw, 170px);
+    opacity: 0.35;
+  }
+  .lost-caravan {
+    bottom: 0;
+    inset-inline: 10%;
+    width: 80%;
+    opacity: 0.4;
+  }
+}
+
+.pattern-mashrabiya {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 767px) {
+  .scene--hero {
+    .hero-mosque-a,
+    .hero-palm-a,
+    .hero-clouds-sm {
+      display: none;
+    }
+    .hero-mosque-b {
+      opacity: 0.24;
+    }
+    .hero-caravan {
+      inset-inline-start: 22%;
+    }
+  }
+  .scene--sides .side {
+    opacity: 0.35;
+  }
+}

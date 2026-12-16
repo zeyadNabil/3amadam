@@ -22,6 +22,56 @@
   gap: var(--space-4);
 }
 
+.checkout-steps {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-steps__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-align: center;
+
+  &--done {
+    border-color: var(--color-gold-700);
+    color: var(--color-gold-300);
+  }
+
+  &--active {
+    border-color: var(--color-gold-400);
+    background: rgba(240, 167, 27, 0.08);
+    color: var(--color-gold-200);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.checkout-steps__num {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-weight: var(--font-weight-bold);
+}
+
+.checkout-steps__item--active .checkout-steps__num {
+  background: var(--gradient-gold);
+  border-color: transparent;
+  color: var(--color-on-primary);
+}
+
 .type-picker {
   display: flex;
   gap: var(--space-2);

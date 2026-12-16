@@ -6,7 +6,6 @@ import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { CartService } from '@core/services/cart.service';
 import { SeoService } from '@core/services/seo.service';
 import { ButtonComponent } from '@shared/ui/button/button.component';
-import { DecorCamelComponent } from '@shared/ui/decor/decor-camel.component';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { EmptyStateComponent } from '@shared/ui/empty-state/empty-state.component';
 import { PriceComponent } from '@shared/ui/price/price.component';
@@ -20,7 +19,6 @@ import { QuantityStepperComponent } from '@shared/ui/quantity-stepper/quantity-s
     QuantityStepperComponent,
     EmptyStateComponent,
     DecorSceneComponent,
-    DecorCamelComponent,
   ],
   templateUrl: './cart-page.component.html',
   styleUrl: './cart-page.component.scss',

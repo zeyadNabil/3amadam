@@ -1,40 +1,138 @@
-<section class="hero page">
-  <app-decor-scene variant="skyline" strength="high" />
-  <div class="hero__content container">
-    <app-logo variant="hero" />
-    <h1>{{ ui.brand }}</h1>
-    <p class="hero__tag">{{ settings.address }}</p>
-    <app-button (pressed)="goMenu()">{{ ui.home.cta }}</app-button>
-  </div>
+<app-home-hero />
+
+<!-- 2. Trust bar -->
+<section id="trust" class="trust container" aria-label="ليه عم آدم">
+  @for (t of trust(); track t.label; let i = $index) {
+    <div class="trust__item" [appReveal]="i">
+      <span class="trust__icon"><app-icon [name]="t.icon" [size]="22" /></span>
+      <div>
+        <p class="trust__label">{{ t.label }}</p>
+        <p class="trust__value">
+          @if (t.value !== undefined && menu.loaded()) {
+            @if (t.prefix) {
+              <span>{{ t.prefix }}</span>
+            }
+            <strong [appCountUp]="t.value">{{ t.value }}</strong>
+          }
+          <span>{{ t.suffix }}</span>
+        </p>
+      </div>
+    </div>
+  }
 </section>
 
-<section class="container section">
-  <app-section-title [title]="ui.home.featured" />
-  <div class="grid">
-    @for (item of featured(); track item.id) {
-      <app-card [interactive]="true">
-        <h3>{{ item.name }}</h3>
-        @if (item.description) {
-          <p class="muted">{{ item.description }}</p>
-        }
-        @if (item.price !== null && item.price !== undefined) {
-          <app-price [amount]="item.price" />
-        }
-      </app-card>
+<!-- 3. Categories -->
+<section class="section container">
+  <header class="section-head" appReveal>
+    <div>
+      <span class="eyebrow">{{ ui.home.categoriesHint }}</span>
+      <h2>{{ ui.home.categories }}</h2>
+    </div>
+    <a routerLink="/menu" class="see-all">{{ ui.home.seeAll }} <app-icon name="arrow-left" [size]="16" /></a>
+  </header>
+
+  <div class="cats">
+    @if (!menu.loaded()) {
+      @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+        <app-skeleton height="150px" radius="16px" />
+      }
+    }
+    @for (c of categories(); track c.id; let i = $index) {
+      <a class="cat" [routerLink]="['/menu', c.slug]" [appReveal]="i">
+        <span class="cat__media">
+          @if (c.image) {
+            <img [src]="c.image.src" [attr.srcset]="c.image.srcset" sizes="200px" width="480" height="360" loading="lazy" decoding="async" alt="" />
+          } @else {
+            <span class="cat__pattern pattern-mashrabiya" aria-hidden="true"></span>
+            <span class="cat__icon"><app-icon [name]="c.icon" [size]="30" /></span>
+          }
+        </span>
+        <span class="cat__name">{{ c.name }}</span>
+        <span class="cat__count">{{ c.count }} {{ ui.cart.items }}</span>
+      </a>
     }
   </div>
 </section>
 
-<section class="container section">
-  <app-section-title [title]="ui.home.categories" />
-  <div class="chips">
-    @for (cat of categories(); track cat.id) {
-      <a class="chip" [routerLink]="['/menu', cat.slug]">{{ cat.name }}</a>
+<!-- 4. Picks / best sellers -->
+<section class="section section--tint">
+  <div class="container">
+    <header class="section-head" appReveal>
+      <div>
+        <span class="eyebrow">{{ ui.home.featuredHint }}</span>
+        <h2>{{ ui.home.featured }}</h2>
+      </div>
+      <a routerLink="/menu" class="see-all">{{ ui.home.seeAll }} <app-icon name="arrow-left" [size]="16" /></a>
+    </header>
+    @if (menu.loaded()) {
+      <app-carousel [label]="ui.home.featured">
+        @for (p of picks(); track p.id) {
+          <div class="swiper-slide pick-slide">
+            <app-product-card [product]="p" [featured]="!!p.isFeatured" />
+          </div>
+        }
+      </app-carousel>
+    } @else {
+      <div class="pick-skel">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <app-skeleton height="300px" radius="16px" />
+        }
+      </div>
     }
   </div>
 </section>
 
-<section class="container section strip">
-  <p>{{ settings.address }}</p>
-  <a [href]="'tel:' + settings.phone">{{ settings.phone }}</a>
+<!-- 5 + 6. Adam meals, original menu -->
+<app-home-meals />
+
+<!-- 7. How to order -->
+<section class="section section--tint">
+  <div class="container">
+    <header class="section-head section-head--center" appReveal>
+      <h2>{{ ui.home.howTitle }}</h2>
+    </header>
+    <ol class="how">
+      @for (s of ui.home.howSteps; track s.title; let i = $index) {
+        <li class="how__step" [appReveal]="i">
+          <span class="how__icon">
+            <app-icon [name]="howIcons[i]" [size]="28" />
+            <span class="how__n">{{ i + 1 }}</span>
+          </span>
+          <h3>{{ s.title }}</h3>
+          <p class="muted">{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- 8. Reviews (placeholders, never invented) -->
+<section class="section container">
+  <header class="section-head" appReveal>
+    <h2>{{ ui.home.reviewsTitle }}</h2>
+    <span class="todo-note">{{ ui.home.reviewsTodo }}</span>
+  </header>
+  <app-carousel [label]="ui.home.reviewsTitle">
+    @for (r of reviewSlots; track r) {
+      <div class="swiper-slide review-slide">
+        <figure class="review">
+          <app-icon class="review__quote" name="quote" [size]="28" />
+          <blockquote>TODO: نص رأي عميل حقيقي ({{ r }})</blockquote>
+          <figcaption>
+            <span class="review__stars" aria-hidden="true">
+              @for (s of [1, 2, 3, 4, 5]; track s) {
+                <app-icon name="star-fill" [size]="12" />
+              }
+            </span>
+            <span class="muted">TODO: اسم العميل</span>
+          </figcaption>
+        </figure>
+      </div>
+    }
+  </app-carousel>
+</section>
+
+<!-- 9. Location + call -->
+<section class="section container" appReveal>
+  <app-visit-card />
 </section>

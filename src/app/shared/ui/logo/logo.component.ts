@@ -1,31 +1,69 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
+/**
+ * Static brand image.
+ * - `mark`: round emblem only (header, loader, footer, small spots). Ratio 128:132.
+ * - `full`: the pot logo, only for large placements (hero, about). Ratio 640:771.
+ */
 @Component({
   selector: 'app-logo',
   template: `
-    <img
-      class="logo"
-      [class.logo--hero]="variant() === 'hero'"
-      src="/assets/brand/3amadamLogo-960.webp"
-      srcset="/assets/brand/3amadamLogo-640.webp 640w, /assets/brand/3amadamLogo-960.webp 960w, /assets/brand/3amadamLogo-1330.webp 1330w, /assets/brand/3amadamLogo-1992.webp 1992w"
-      sizes="(max-width: 480px) 160px, 220px"
-      width="220"
-      height="220"
-      alt="عم آدم"
-      loading="eager"
-    />
+    @if (variant() === 'mark') {
+      <img
+        class="logo logo--mark"
+        src="/assets/brand/3amadamLogoMark-128.webp"
+        srcset="
+          /assets/brand/3amadamLogoMark-128.webp 128w,
+          /assets/brand/3amadamLogoMark-256.webp 256w,
+          /assets/brand/3amadamLogoMark-512.webp 512w
+        "
+        [attr.sizes]="size() + 'px'"
+        [width]="size()"
+        [height]="markHeight()"
+        [style.width.px]="size()"
+        alt="عم ادم للفول والفلافل"
+        decoding="async"
+        [attr.loading]="eager() ? 'eager' : 'lazy'"
+      />
+    } @else {
+      <img
+        class="logo logo--full"
+        src="/assets/brand/3amadamLogo-640.webp"
+        srcset="
+          /assets/brand/3amadamLogo-640.webp 640w,
+          /assets/brand/3amadamLogo-960.webp 960w,
+          /assets/brand/3amadamLogo-1330.webp 1330w,
+          /assets/brand/3amadamLogo-1992.webp 1992w
+        "
+        [attr.sizes]="'(max-width: 480px) 70vw, ' + size() + 'px'"
+        [width]="size()"
+        [height]="fullHeight()"
+        [style.width]="fluid() ? '100%' : 'min(' + size() + 'px, 70vw)'"
+        alt="عم ادم للفول والفلافل"
+        decoding="async"
+        [attr.loading]="eager() ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="eager() ? 'high' : null"
+      />
+    }
   `,
   styles: `
-    .logo {
-      width: 120px;
-      height: auto;
+    :host {
+      display: inline-flex;
     }
-    .logo--hero {
-      width: min(220px, 55vw);
+    .logo {
+      height: auto;
+      max-width: 100%;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogoComponent {
-  variant = input<'header' | 'hero'>('header');
+  variant = input<'mark' | 'full'>('mark');
+  size = input(48);
+  eager = input(false);
+  /** Fill the parent's width instead of using `size` (the parent sets the width). */
+  fluid = input(false);
+
+  readonly markHeight = computed(() => Math.round((this.size() * 132) / 128));
+  readonly fullHeight = computed(() => Math.round((this.size() * 771) / 640));
 }

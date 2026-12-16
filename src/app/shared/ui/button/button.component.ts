@@ -4,24 +4,34 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
   selector: 'app-button',
   template: `
     <button
-      class="btn"
-      [class.btn--primary]="variant() === 'primary'"
-      [class.btn--secondary]="variant() === 'secondary'"
-      [class.btn--ghost]="variant() === 'ghost'"
-      [class.btn--sm]="size() === 'sm'"
-      [class.btn--lg]="size() === 'lg'"
+      class="ui-btn"
+      [class.ui-btn--primary]="variant() === 'primary'"
+      [class.ui-btn--secondary]="variant() === 'secondary'"
+      [class.ui-btn--ghost]="variant() === 'ghost'"
+      [class.ui-btn--sm]="size() === 'sm'"
+      [class.ui-btn--lg]="size() === 'lg'"
+      [class.ui-btn--block]="block()"
       [disabled]="disabled() || loading()"
       [type]="type()"
       (click)="pressed.emit($event)"
     >
       @if (loading()) {
-        <span class="btn__spinner" aria-hidden="true"></span>
+        <span class="ui-btn__spinner" aria-hidden="true"></span>
       }
-      <span [class.sr-only]="loading()"><ng-content /></span>
+      <span class="ui-btn__label" [class.sr-only]="loading()"><ng-content /></span>
     </button>
   `,
   styles: `
-    .btn {
+    :host {
+      display: inline-flex;
+    }
+    :host:has(.ui-btn--block) {
+      display: flex;
+    }
+    .ui-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -32,37 +42,70 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
       border: 1px solid transparent;
       font-weight: var(--font-weight-semibold);
       cursor: pointer;
-      transition: transform var(--duration-fast) var(--ease-standard),
-        opacity var(--duration-fast) var(--ease-standard);
+      transition:
+        transform var(--duration-xs) var(--ease-standard),
+        opacity var(--duration-xs) var(--ease-standard);
     }
-    .btn:disabled {
+    .ui-btn__label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .ui-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .ui-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.97);
+    }
+    .ui-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
-    .btn--primary {
+    .ui-btn--primary {
       background: var(--gradient-gold);
       color: var(--color-on-primary);
       box-shadow: var(--shadow-gold-glow);
     }
-    .btn--secondary {
+    .ui-btn--primary::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 40%;
+      z-index: -1;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(120%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .ui-btn--primary:hover:not(:disabled)::after {
+      animation: shine-sweep 700ms var(--ease-out);
+    }
+    .ui-btn--secondary {
       background: transparent;
       color: var(--color-primary);
       border-color: var(--color-primary);
     }
-    .btn--ghost {
+    .ui-btn--secondary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    }
+    .ui-btn--ghost {
       background: transparent;
       color: var(--color-text);
     }
-    .btn--sm {
+    .ui-btn--sm {
       min-height: 36px;
       padding-inline: var(--space-4);
       font-size: var(--font-size-sm);
     }
-    .btn--lg {
+    .ui-btn--lg {
       min-height: 52px;
       padding-inline: var(--space-6);
+      font-size: var(--font-size-lg);
     }
-    .btn__spinner {
+    .ui-btn--block {
+      width: 100%;
+    }
+    .ui-btn__spinner {
       width: var(--space-4);
       height: var(--space-4);
       border-radius: 50%;
@@ -75,11 +118,6 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
         transform: rotate(360deg);
       }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .btn__spinner {
-        animation: none;
-      }
-    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -87,6 +125,7 @@ export class ButtonComponent {
   variant = input<'primary' | 'secondary' | 'ghost'>('primary');
   size = input<'md' | 'sm' | 'lg'>('md');
   type = input<'button' | 'submit'>('button');
+  block = input(false);
   disabled = input(false);
   loading = input(false);
   pressed = output<Event>();

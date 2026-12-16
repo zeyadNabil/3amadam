@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { Order } from '@core/models/order.model';
@@ -11,7 +11,7 @@ import { PriceComponent } from '@shared/ui/price/price.component';
 
 @Component({
   selector: 'app-order-success-page',
-  imports: [ButtonComponent, PriceComponent, DecorSceneComponent],
+  imports: [ButtonComponent, PriceComponent, DecorSceneComponent, RouterLink],
   templateUrl: './order-success-page.component.html',
   styleUrl: './order-success-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
