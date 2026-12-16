@@ -35,10 +35,26 @@ npm test           # unit tests
 - Logical CSS properties (`margin-inline-start`, etc.)
 - Features do not import from other features
 
-## Phases
+## Routes
+
+| Path | Page |
+|------|------|
+| `/` | Home |
+| `/menu` | Full menu with search & categories |
+| `/cart` | Cart |
+| `/checkout` | Checkout (mock order) |
+| `/order-success` | Confirmation |
+| `/contact` | Contact & branch info |
+| `/style-guide` | Dev-only design system (hidden in production build) |
+
+## Backend later
+
+Swap `MENU_REPOSITORY` / `ORDER_REPOSITORY` in `app.config.ts` for HTTP implementations; UI and services stay unchanged.
+
+## Phases (implemented on `dev`)
 
 0. Setup & tokens  
-1. Core domain & menu data  
-2. Shared UI, layout, decor  
-3. Feature pages  
-4. Polish, a11y, SEO  
+1. Core domain & menu data (transcribed from menu WebPs)  
+2. Shared UI, layout, SVG decor  
+3. Feature pages & order flow  
+4. Polish, a11y hooks, SEO, tests  

@@ -1,0 +1,58 @@
+<section class="menu-page page">
+  <app-decor-scene variant="pattern" strength="low" />
+  <div class="menu-page__inner container">
+    <header class="menu-header">
+      <h1>{{ ui.nav.menu }}</h1>
+      <input
+        type="search"
+        class="search"
+        [placeholder]="ui.menu.searchPlaceholder"
+        (input)="onSearch($event)"
+      />
+    </header>
+
+    @if (!menu.loaded()) {
+      <app-skeleton height="48px" />
+      <app-skeleton height="120px" />
+    } @else {
+      <div class="tabs-wrap">
+        <app-tabs-scroller
+          [tabs]="tabs()"
+          [activeId]="activeCategoryId()"
+          (tabChange)="scrollToCategory($event)"
+        />
+      </div>
+
+      @if (grouped().length === 0) {
+        <app-empty-state [title]="ui.common.searchEmpty" />
+      }
+
+      @for (group of grouped(); track group.category.id) {
+        <section class="cat-section" [id]="'cat-' + group.category.id">
+          <h2>{{ group.category.name }}</h2>
+          <div class="product-grid">
+            @for (product of group.products; track product.id) {
+              <app-card [interactive]="true">
+                <button type="button" class="product-card" (click)="openProduct(product)">
+                  @if (product.isHallOnly) {
+                    <app-badge tone="wood">{{ ui.menu.hallOnly }}</app-badge>
+                  }
+                  <h3>{{ product.name }}</h3>
+                  @if (product.description) {
+                    <p class="muted">{{ product.description }}</p>
+                  }
+                  <app-price [amount]="minPrice(product)" />
+                  @if (!product.isAvailable) {
+                    <p class="unavailable">{{ ui.menu.unavailable }}</p>
+                  }
+                </button>
+              </app-card>
+            }
+          </div>
+        </section>
+      }
+    }
+  </div>
+</section>
+
+<app-product-sheet />

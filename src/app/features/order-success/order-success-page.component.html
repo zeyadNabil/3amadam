@@ -1,0 +1,11 @@
+<section class="success page container">
+  <app-decor-scene variant="oasis" strength="mid" />
+  <div class="success__card">
+    <h1>{{ ui.orderSuccess.title }}</h1>
+    @if (order(); as o) {
+      <p>{{ ui.orderSuccess.orderNumber }}: <strong>{{ o.id }}</strong></p>
+      <p><app-price [amount]="o.totalEgp" /></p>
+    }
+    <app-button (pressed)="back()">{{ ui.orderSuccess.backToMenu }}</app-button>
+  </div>
+</section>

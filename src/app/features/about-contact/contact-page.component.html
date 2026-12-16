@@ -1,0 +1,12 @@
+<section class="contact container">
+  <app-section-title [title]="ui.contact.title" />
+  <dl class="contact__list">
+    <dt>{{ ui.contact.address }}</dt>
+    <dd>{{ settings.address }}</dd>
+    <dt>{{ ui.contact.phone }}</dt>
+    <dd><a [href]="'tel:' + settings.phone">{{ settings.phone }}</a></dd>
+    <dt>{{ ui.contact.hours }}</dt>
+    <dd>{{ settings.workingHours }}</dd>
+  </dl>
+  <p class="map">{{ ui.contact.mapPlaceholder }}</p>
+</section>

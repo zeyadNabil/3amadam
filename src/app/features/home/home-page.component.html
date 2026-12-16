@@ -1,0 +1,40 @@
+<section class="hero page">
+  <app-decor-scene variant="skyline" strength="high" />
+  <div class="hero__content container">
+    <app-logo variant="hero" />
+    <h1>{{ ui.brand }}</h1>
+    <p class="hero__tag">{{ settings.address }}</p>
+    <app-button (pressed)="goMenu()">{{ ui.home.cta }}</app-button>
+  </div>
+</section>
+
+<section class="container section">
+  <app-section-title [title]="ui.home.featured" />
+  <div class="grid">
+    @for (item of featured(); track item.id) {
+      <app-card [interactive]="true">
+        <h3>{{ item.name }}</h3>
+        @if (item.description) {
+          <p class="muted">{{ item.description }}</p>
+        }
+        @if (item.price !== null && item.price !== undefined) {
+          <app-price [amount]="item.price" />
+        }
+      </app-card>
+    }
+  </div>
+</section>
+
+<section class="container section">
+  <app-section-title [title]="ui.home.categories" />
+  <div class="chips">
+    @for (cat of categories(); track cat.id) {
+      <a class="chip" [routerLink]="['/menu', cat.slug]">{{ cat.name }}</a>
+    }
+  </div>
+</section>
+
+<section class="container section strip">
+  <p>{{ settings.address }}</p>
+  <a [href]="'tel:' + settings.phone">{{ settings.phone }}</a>
+</section>

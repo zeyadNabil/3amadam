@@ -1,0 +1,15 @@
+.not-found {
+  position: relative;
+  min-height: 50vh;
+  display: grid;
+  place-items: center;
+}
+
+.not-found__content {
+  position: relative;
+  z-index: var(--z-content);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

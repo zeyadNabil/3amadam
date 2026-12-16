@@ -1,0 +1,50 @@
+.sg {
+  padding-block: var(--space-6);
+}
+
+.swatches {
+  display: flex;
+  gap: var(--space-3);
+  margin-block-end: var(--space-5);
+}
+
+.swatch {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.swatch--gold {
+  background: var(--gradient-gold);
+  color: var(--color-on-primary);
+}
+
+.swatch--surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.swatch--text {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-block-end: var(--space-6);
+}
+
+.decor-demos {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.decor-demos app-decor-scene {
+  position: relative;
+  min-height: 120px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}

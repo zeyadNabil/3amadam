@@ -1,0 +1,49 @@
+@if (product(); as p) {
+  @if (sheet.isMobile()) {
+    <app-bottom-sheet [title]="p.name" (dismissed)="sheet.close()">
+      @if (p.description) {
+        <p class="desc">{{ p.description }}</p>
+      }
+      @if (p.isHallOnly) {
+        <p class="hall">{{ ui.menu.hallOnly }}</p>
+      }
+      @if (variantOptions().length) {
+        <app-radio-group
+          [legend]="p.variantGroup?.label ?? ui.menu.quantity"
+          [options]="variantOptions()"
+          [value]="selectedVariantId()"
+          (valueChange)="selectedVariantId.set($event)"
+        />
+      }
+      <app-quantity-stepper [value]="quantity()" (valueChange)="quantity.set($event)" />
+      <app-textarea controlId="note" [label]="ui.menu.noteLabel" [control]="noteControl" />
+      <footer class="sheet-footer">
+        <app-price [amount]="lineTotal()" />
+        <app-button (pressed)="add()">{{ ui.menu.addToCart }}</app-button>
+      </footer>
+    </app-bottom-sheet>
+  } @else {
+    <app-modal [title]="p.name" (dismissed)="sheet.close()">
+      @if (p.description) {
+        <p class="desc">{{ p.description }}</p>
+      }
+      @if (p.isHallOnly) {
+        <p class="hall">{{ ui.menu.hallOnly }}</p>
+      }
+      @if (variantOptions().length) {
+        <app-radio-group
+          [legend]="p.variantGroup?.label ?? ui.menu.quantity"
+          [options]="variantOptions()"
+          [value]="selectedVariantId()"
+          (valueChange)="selectedVariantId.set($event)"
+        />
+      }
+      <app-quantity-stepper [value]="quantity()" (valueChange)="quantity.set($event)" />
+      <app-textarea controlId="note" [label]="ui.menu.noteLabel" [control]="noteControl" />
+      <footer class="sheet-footer">
+        <app-price [amount]="lineTotal()" />
+        <app-button (pressed)="add()">{{ ui.menu.addToCart }}</app-button>
+      </footer>
+    </app-modal>
+  }
+}

@@ -1,0 +1,18 @@
+.desc {
+  color: var(--color-text-muted);
+  margin-block-end: var(--space-3);
+}
+
+.hall {
+  color: var(--color-wood-500);
+  font-size: var(--font-size-sm);
+  margin-block-end: var(--space-3);
+}
+
+.sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}

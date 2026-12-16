@@ -1,0 +1,70 @@
+<section class="checkout container page">
+  <app-decor-scene variant="pattern" strength="low" />
+  <div class="checkout__grid">
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <h1>{{ ui.checkout.title }}</h1>
+      <div class="type-picker">
+        <button type="button" class="type" [class.type--on]="orderType() === 'delivery'" (click)="setType('delivery')">
+          {{ ui.checkout.delivery }}
+        </button>
+        <button type="button" class="type" [class.type--on]="orderType() === 'pickup'" (click)="setType('pickup')">
+          {{ ui.checkout.pickup }}
+        </button>
+      </div>
+      <app-input
+        controlId="name"
+        [label]="ui.checkout.name"
+        [control]="form.controls.name"
+        [error]="fieldError('name')"
+      />
+      <app-input
+        controlId="phone"
+        [label]="ui.checkout.phone"
+        [control]="form.controls.phone"
+        type="tel"
+        [error]="fieldError('phone')"
+        autocomplete="tel"
+      />
+      @if (orderType() === 'delivery') {
+        <app-input
+          controlId="address"
+          [label]="ui.checkout.address"
+          [control]="form.controls.address"
+          [error]="fieldError('address')"
+        />
+        <app-input
+          controlId="area"
+          [label]="ui.checkout.area"
+          [control]="form.controls.area"
+        />
+        <app-input
+          controlId="landmark"
+          [label]="ui.checkout.landmark"
+          [control]="form.controls.landmark"
+        />
+      }
+      <app-textarea
+        controlId="notes"
+        [label]="ui.checkout.notes"
+        [control]="form.controls.notes"
+      />
+      <p class="payment">{{ ui.checkout.paymentCash }}</p>
+      <app-button type="submit" [loading]="submitting()" [disabled]="!cart.meetsMinimum()">{{
+        ui.checkout.submit
+      }}</app-button>
+    </form>
+    <aside class="summary">
+      <h2>{{ ui.checkout.summary }}</h2>
+      @for (item of cart.items(); track item.key) {
+        <div class="summary__row">
+          <span>{{ item.productName }} × {{ item.quantity }}</span>
+          <app-price [amount]="item.unitPrice * item.quantity" />
+        </div>
+      }
+      <div class="summary__row total">
+        <span>{{ ui.cart.total }}</span>
+        <app-price [amount]="cart.total()" />
+      </div>
+    </aside>
+  </div>
+</section>

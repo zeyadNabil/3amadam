@@ -1,0 +1,52 @@
+<section class="cart-page page container">
+  <app-decor-scene variant="pattern" strength="low" />
+  <div class="cart-page__content">
+    <h1>{{ ui.cart.title }}</h1>
+    @if (cart.items().length === 0) {
+      <app-empty-state [title]="ui.cart.empty" [hint]="ui.cart.emptyHint">
+        <app-decor-camel emptyDecor />
+      </app-empty-state>
+    } @else {
+      <ul class="list">
+        @for (item of cart.items(); track item.key) {
+          <li class="row">
+            <div>
+              <strong>{{ item.productName }}</strong>
+              @if (item.variantLabel) {
+                <span class="muted">{{ item.variantLabel }}</span>
+              }
+            </div>
+            <app-quantity-stepper
+              [value]="item.quantity"
+              (valueChange)="cart.updateQuantity(item.key, $event)"
+            />
+            <app-price [amount]="item.unitPrice * item.quantity" />
+            <button type="button" class="link" (click)="cart.remove(item.key)">
+              {{ ui.cart.remove }}
+            </button>
+          </li>
+        }
+      </ul>
+      <div class="summary">
+        <div class="row">
+          <span>{{ ui.cart.subtotal }}</span>
+          <app-price [amount]="cart.subtotal()" />
+        </div>
+        <div class="row">
+          <span>{{ ui.cart.deliveryFee }}</span>
+          <app-price [amount]="cart.deliveryFee()" />
+        </div>
+        <div class="row total">
+          <span>{{ ui.cart.total }}</span>
+          <app-price [amount]="cart.total()" />
+        </div>
+        @if (!cart.meetsMinimum()) {
+          <p class="warn">{{ ui.cart.minOrderWarning }} {{ settings.minimumOrderEgp }} ج.م</p>
+        }
+        <app-button [disabled]="!cart.meetsMinimum()" (pressed)="checkout()">{{
+          ui.cart.checkout
+        }}</app-button>
+      </div>
+    }
+  </div>
+</section>

@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 import { environment } from '@env/environment';
 
-const routes: Routes = [
+const childRoutes: Routes = [
   {
     path: '',
     loadComponent: () =>
@@ -47,8 +47,8 @@ const routes: Routes = [
         {
           path: 'style-guide',
           loadComponent: () =>
-            import('@features/not-found/not-found-page.component').then(
-              (m) => m.NotFoundPageComponent,
+            import('@features/style-guide/style-guide-page.component').then(
+              (m) => m.StyleGuidePageComponent,
             ),
         },
       ]
@@ -69,4 +69,11 @@ const routes: Routes = [
   },
 ];
 
-export { routes };
+export const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () =>
+      import('@layout/shell/shell.component').then((m) => m.ShellComponent),
+    children: childRoutes,
+  },
+];

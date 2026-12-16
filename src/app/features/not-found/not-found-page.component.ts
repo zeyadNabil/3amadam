@@ -1,14 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+
+import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { ButtonComponent } from '@shared/ui/button/button.component';
+import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 
 @Component({
   selector: 'app-not-found-page',
-  template: `<p class="page-stub">الصفحة غير موجودة</p>`,
-  styles: `
-    .page-stub {
-      padding: var(--space-5);
-      color: var(--color-text-muted);
-    }
-  `,
+  imports: [ButtonComponent, DecorSceneComponent],
+  templateUrl: './not-found-page.component.html',
+  styleUrl: './not-found-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFoundPageComponent {}
+export class NotFoundPageComponent {
+  readonly ui = UI_TEXT;
+  private readonly router = inject(Router);
+
+  home(): void {
+    void this.router.navigate(['/']);
+  }
+}
