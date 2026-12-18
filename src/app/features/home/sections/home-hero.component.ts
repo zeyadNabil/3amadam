@@ -4,11 +4,11 @@ import { RouterLink } from '@angular/router';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
-import { LogoComponent } from '@shared/ui/logo/logo.component';
+import { LogoMarkComponent } from '@shared/ui/logo-mark/logo-mark.component';
 
 @Component({
   selector: 'app-home-hero',
-  imports: [RouterLink, DecorSceneComponent, IconComponent, LogoComponent],
+  imports: [RouterLink, DecorSceneComponent, IconComponent, LogoMarkComponent],
   template: `
     <section class="hero">
       <div class="hero__glow" aria-hidden="true"></div>
@@ -16,7 +16,7 @@ import { LogoComponent } from '@shared/ui/logo/logo.component';
 
       <div class="hero__content container">
         <div class="hero__logo hero-in" style="--d: 0">
-          <app-logo variant="full" [size]="140" [eager]="true" [fluid]="true" />
+          <app-logo-mark [size]="150" [animated]="true" [steam]="false" [eager]="true" />
           <span class="hero__shimmer" aria-hidden="true"></span>
         </div>
         <h1 class="hero__title shimmer-gold hero-in" style="--d: 1">{{ ui.home.heroTitle }}</h1>
