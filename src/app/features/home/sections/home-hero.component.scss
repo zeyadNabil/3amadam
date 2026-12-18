@@ -60,27 +60,40 @@
   pointer-events: none;
 }
 
-.hero__steam {
+// Gold four-point twinkles around the logo (replaces the old steam).
+.hero__spark {
   position: absolute;
-  top: -6%;
-  left: 50%;
-  width: 34%;
-  transform: translateX(-50%);
-  fill: none;
-  stroke: var(--color-silver-100);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  overflow: visible;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  background: radial-gradient(circle, #fff6cf 0%, var(--color-gold-300) 45%, var(--color-gold-500) 100%);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+  filter: drop-shadow(0 0 5px rgba(249, 215, 75, 0.85));
+  opacity: 0;
+  animation: spark-twinkle 2.8s ease-in-out infinite;
+  animation-delay: var(--t);
+  pointer-events: none;
+}
 
-  path {
+@keyframes spark-twinkle {
+  0%,
+  100% {
     opacity: 0;
-    animation: steam-rise 2.6s var(--ease-out) infinite;
+    transform: scale(0.4) rotate(0deg);
   }
-  path:nth-child(2) {
-    animation-delay: 0.85s;
-  }
-  path:nth-child(3) {
-    animation-delay: 1.7s;
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
   }
 }
 
@@ -143,20 +156,23 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
   .hero__shimmer,
-  .hero__steam path,
+  .hero__spark,
   .hero__scroll {
     animation: none;
   }
-  .hero__steam path {
-    opacity: 0.3;
+  .hero__spark {
+    opacity: 0.7;
   }
 }
 
 :host-context(html.reduce-motion) {
   .hero-in,
   .hero__shimmer,
-  .hero__steam path,
+  .hero__spark,
   .hero__scroll {
     animation: none;
+  }
+  .hero__spark {
+    opacity: 0.7;
   }
 }
