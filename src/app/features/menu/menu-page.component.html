@@ -88,28 +88,30 @@
       }
     } @else {
       <div class="orig-gallery">
-        @for (page of pages; track page.n; let i = $index) {
+        @for (page of pages; track page.id; let i = $index) {
           <button
             type="button"
             class="orig-page"
             [appReveal]="i"
             (click)="openLightbox(i)"
-            [attr.aria-label]="ui.menu.menuPage + ' ' + page.n"
+            [attr.aria-label]="page.title"
           >
-            <img
-              [src]="page.src"
-              [attr.srcset]="page.srcset"
-              sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 420px"
-              width="960"
-              height="1156"
-              loading="lazy"
-              decoding="async"
-              [alt]="ui.menu.menuPage + ' ' + page.n"
-            />
-            <span class="orig-page__zoom" aria-hidden="true">
-              <app-icon name="zoom-in" [size]="20" />
+            <span class="orig-page__frame">
+              <img
+                [src]="pageSrc(page)"
+                [attr.srcset]="pageSrcset(page)"
+                [attr.sizes]="pageSizes"
+                [width]="page.width"
+                [height]="page.height"
+                [attr.loading]="page.order <= 1 ? 'eager' : 'lazy'"
+                decoding="async"
+                [alt]="page.title"
+              />
+              <span class="orig-page__zoom" aria-hidden="true">
+                <app-icon name="zoom-in" [size]="20" />
+              </span>
             </span>
-            <span class="orig-page__label">{{ ui.menu.menuPage }} {{ page.n }}</span>
+            <span class="orig-page__label">{{ page.title }}</span>
           </button>
         }
       </div>

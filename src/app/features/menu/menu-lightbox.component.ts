@@ -14,13 +14,8 @@ import {
 } from '@angular/core';
 
 import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { MenuPage, menuPageSrc } from '@core/data/menu-pages.data';
 import { IconComponent } from '@shared/ui/icon/icon.component';
-
-export interface MenuPageImage {
-  n: number;
-  src: string;
-  srcset: string;
-}
 
 const MAX_SCALE = 4;
 const SWIPE_PX = 60;
@@ -37,7 +32,7 @@ const SWIPE_PX = 60;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MenuLightboxComponent implements OnInit, OnDestroy {
-  pages = input.required<MenuPageImage[]>();
+  pages = input.required<readonly MenuPage[]>();
   index = model.required<number>();
   closed = output<void>();
   orderFromCards = output<void>();
@@ -53,6 +48,11 @@ export class MenuLightboxComponent implements OnInit, OnDestroy {
   readonly dir = signal<'next' | 'prev'>('next');
 
   readonly page = computed(() => this.pages()[this.index()]);
+  /** Zoom view only ever uses the large files: 1992 by default, -full on large screens. */
+  readonly src = computed(() => menuPageSrc(this.page(), 1992));
+  readonly srcset = computed(
+    () => `${menuPageSrc(this.page(), 1992)} 1992w, ${menuPageSrc(this.page(), 'full')} 2657w`,
+  );
   readonly transform = computed(
     () => `translate3d(${this.x()}px, ${this.y()}px, 0) scale(${this.scale()})`,
   );
@@ -72,19 +72,17 @@ export class MenuLightboxComponent implements OnInit, OnDestroy {
   }
 
   next(): void {
-    if (this.index() < this.pages().length - 1) {
-      this.dir.set('next');
-      this.index.update((i) => i + 1);
-      this.resetZoom();
-    }
+    const count = this.pages().length;
+    this.dir.set('next');
+    this.index.update((i) => (i + 1) % count);
+    this.resetZoom();
   }
 
   prev(): void {
-    if (this.index() > 0) {
-      this.dir.set('prev');
-      this.index.update((i) => i - 1);
-      this.resetZoom();
-    }
+    const count = this.pages().length;
+    this.dir.set('prev');
+    this.index.update((i) => (i - 1 + count) % count);
+    this.resetZoom();
   }
 
   zoomBy(factor: number): void {

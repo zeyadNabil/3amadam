@@ -10,7 +10,7 @@
 >
   <header class="lb__bar">
     <span class="lb__count" aria-live="polite">
-      {{ ui.menu.menuPage }} {{ index() + 1 }} / {{ pages().length }}
+      {{ index() + 1 }} / {{ pages().length }} — {{ page().title }}
     </span>
     <div class="lb__tools">
       <button type="button" class="lb__btn" aria-label="تكبير" (click)="zoomBy(1.5)">
@@ -41,30 +41,29 @@
     (pointercancel)="onPointerUp($event)"
     (wheel)="onWheel($event)"
   >
-    @for (p of [page()]; track p.n) {
+    @for (p of [page()]; track p.id) {
       <img
         class="lb__img"
         [class.from-prev]="dir() === 'prev'"
-        [src]="p.src"
-        [attr.srcset]="p.srcset"
-        sizes="(max-width: 767px) 100vw, 80vh"
-        width="640"
-        height="771"
+        [src]="src()"
+        [attr.srcset]="srcset()"
+        sizes="100vw"
+        [width]="p.width"
+        [height]="p.height"
         draggable="false"
-        [alt]="ui.menu.menuPage + ' ' + p.n"
+        [alt]="p.title"
         [style.transform]="transform()"
       />
     }
   </div>
 
-  <button type="button" class="lb__nav lb__nav--prev" [attr.aria-label]="ui.common.previous" [disabled]="index() === 0" (click)="prev()">
+  <button type="button" class="lb__nav lb__nav--prev" [attr.aria-label]="ui.common.previous" (click)="prev()">
     <app-icon name="chevron-right" [size]="26" />
   </button>
   <button
     type="button"
     class="lb__nav lb__nav--next"
     [attr.aria-label]="ui.common.next"
-    [disabled]="index() === pages().length - 1"
     (click)="next()"
   >
     <app-icon name="chevron-left" [size]="26" />
@@ -72,7 +71,7 @@
 
   <footer class="lb__foot">
     <div class="lb__dots" aria-hidden="true">
-      @for (p of pages(); track p.n; let i = $index) {
+      @for (p of pages(); track p.id; let i = $index) {
         <span class="lb__dot" [class.is-active]="i === index()"></span>
       }
     </div>

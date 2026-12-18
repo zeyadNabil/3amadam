@@ -26,23 +26,11 @@ import { ProductCardComponent } from '@shared/ui/product-card/product-card.compo
 import { SkeletonComponent } from '@shared/ui/skeleton/skeleton.component';
 import { TabsScrollerComponent } from '@shared/ui/tabs-scroller/tabs-scroller.component';
 
-import { MenuLightboxComponent, MenuPageImage } from './menu-lightbox.component';
+import { MENU_PAGE_SIZES, MENU_PAGES, menuPageSrc, menuPageSrcset } from '@core/data/menu-pages.data';
+
+import { MenuLightboxComponent } from './menu-lightbox.component';
 
 export type MenuView = 'cards' | 'original';
-
-const MENU_PAGES: MenuPageImage[] = Array.from({ length: 7 }, (_, i) => {
-  const n = i + 1;
-  return {
-    n,
-    src: `/assets/images/3amadamMenu${n}-960.webp`,
-    srcset: [
-      `/assets/images/3amadamMenu${n}-640.webp 640w`,
-      `/assets/images/3amadamMenu${n}-960.webp 960w`,
-      `/assets/images/3amadamMenu${n}-1330.webp 1330w`,
-      `/assets/images/3amadamMenu${n}-1992.webp 1992w`,
-    ].join(', '),
-  };
-});
 
 @Component({
   selector: 'app-menu-page',
@@ -64,6 +52,9 @@ export class MenuPageComponent implements OnInit {
   readonly ui = UI_TEXT;
   readonly menu = inject(MenuService);
   readonly pages = MENU_PAGES;
+  readonly pageSizes = MENU_PAGE_SIZES;
+  readonly pageSrc = menuPageSrc;
+  readonly pageSrcset = menuPageSrcset;
 
   private readonly seo = inject(SeoService);
   private readonly route = inject(ActivatedRoute);

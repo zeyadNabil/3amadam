@@ -170,9 +170,8 @@
   left: 50%;
   width: auto;
   height: 88%;
-  aspect-ratio: 640 / 771;
+  aspect-ratio: 2657 / 3198;
   object-fit: contain;
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.6));
   transform: translate(-50%, -50%) translateX(calc((var(--i) - 1) * 28%)) rotate(calc((var(--i) - 1) * 8deg));
   transition: transform var(--duration-lg) var(--ease-spring);
 }

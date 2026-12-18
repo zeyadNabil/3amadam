@@ -3,7 +3,8 @@
   inset: 0;
   z-index: calc(var(--z-header) + 20);
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   background: rgba(6, 5, 4, 0.96);
   backdrop-filter: blur(8px);
   color: var(--color-text);
@@ -32,9 +33,13 @@
 }
 
 .lb__count {
+  min-width: 0;
+  overflow: hidden;
   color: var(--color-gold-200);
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .lb__tools {
@@ -70,6 +75,7 @@
 .lb__stage {
   position: relative;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   min-height: 0;
   overflow: hidden;
@@ -83,12 +89,9 @@
 }
 
 .lb__img {
-  max-width: min(100vw - 24px, 900px);
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: min(100vw - 24px, 900px);
+  height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7));
   transition: transform var(--duration-md) var(--ease-out);
   animation: lb-in-next var(--duration-md) var(--ease-out);
   will-change: transform;

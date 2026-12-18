@@ -43,16 +43,18 @@
       </a>
     </div>
     <a class="orig__stack" routerLink="/menu" [queryParams]="{ view: 'original' }" [attr.aria-label]="ui.home.originalMenuCta">
-      @for (n of [3, 2, 1]; track n; let i = $index) {
+      @for (page of previewPages; track page.id; let i = $index) {
         <img
           class="orig__page"
           [style.--i]="i"
-          [src]="'/assets/images/3amadamMenu' + n + '-640.webp'"
-          width="640"
-          height="771"
+          [src]="pageSrc(page, 640)"
+          [attr.srcset]="pageSrcset(page)"
+          sizes="(min-width: 768px) 240px, 190px"
+          [width]="page.width"
+          [height]="page.height"
           loading="lazy"
           decoding="async"
-          alt=""
+          [alt]="page.title"
         />
       }
     </a>
