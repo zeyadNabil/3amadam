@@ -28,7 +28,6 @@ export class FooterComponent {
   ];
 
   readonly info = [
-    { path: '/track-order', label: UI_TEXT.nav.trackOrder },
     { path: '/faq', label: UI_TEXT.nav.faq },
     { path: '/terms', label: UI_TEXT.nav.terms },
     { path: '/privacy', label: UI_TEXT.nav.privacy },

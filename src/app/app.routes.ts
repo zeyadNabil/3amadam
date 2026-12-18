@@ -51,13 +51,6 @@ const childRoutes: Routes = [
       import('@features/faq/faq-page.component').then((m) => m.FaqPageComponent),
   },
   {
-    path: 'track-order',
-    loadComponent: () =>
-      import('@features/track-order/track-order-page.component').then(
-        (m) => m.TrackOrderPageComponent,
-      ),
-  },
-  {
     path: 'terms',
     loadComponent: () =>
       import('@features/legal/legal-page.component').then((m) => m.LegalPageComponent),

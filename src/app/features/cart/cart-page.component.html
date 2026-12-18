@@ -61,10 +61,7 @@
           <span>{{ ui.cart.total }}</span>
           <app-price [amount]="cart.total()" />
         </div>
-        @if (!cart.meetsMinimum()) {
-          <p class="warn">{{ ui.cart.minOrderWarning }} {{ settings.minimumOrderEgp }} ج.م</p>
-        }
-        <app-button [disabled]="!cart.meetsMinimum()" (pressed)="checkout()">{{
+        <app-button (pressed)="checkout()">{{
           ui.cart.checkout
         }}</app-button>
       </div>

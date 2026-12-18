@@ -75,12 +75,9 @@
   }
 }
 
-.about-gallery__todo {
-  margin-block-end: var(--space-6);
-}
-
 .about-gallery__grid {
   display: grid;
+  margin-block-start: var(--space-6);
   gap: var(--space-4);
   grid-template-columns: repeat(2, 1fr);
 

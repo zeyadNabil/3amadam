@@ -1,7 +1,7 @@
 <section class="checkout container page">
   <app-decor-scene variant="pattern" strength="low" />
   <div class="checkout__grid">
-    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <ol class="checkout-steps" [attr.aria-label]="ui.checkout.title">
         @for (step of ui.checkout.steps; track step; let i = $index) {
           <li
@@ -15,62 +15,122 @@
         }
       </ol>
       <h1>{{ ui.checkout.title }}</h1>
-      <div class="type-picker">
-        <button type="button" class="type" [class.type--on]="orderType() === 'delivery'" (click)="setType('delivery')">
-          {{ ui.checkout.delivery }}
-        </button>
-        <button type="button" class="type" [class.type--on]="orderType() === 'pickup'" (click)="setType('pickup')">
-          {{ ui.checkout.pickup }}
-        </button>
-      </div>
-      <app-input
-        controlId="name"
-        [label]="ui.checkout.name"
-        [control]="form.controls.name"
-        [error]="fieldError('name')"
-      />
-      <app-input
-        controlId="phone"
-        [label]="ui.checkout.phone"
-        [control]="form.controls.phone"
-        type="tel"
-        [error]="fieldError('phone')"
-        autocomplete="tel"
-      />
+
+      <fieldset class="card">
+        <legend class="card__title">{{ ui.checkout.orderType }}</legend>
+        <div class="type-picker">
+          <button
+            type="button"
+            class="type"
+            [class.type--on]="orderType() === 'delivery'"
+            (click)="setType('delivery')"
+          >
+            {{ ui.checkout.delivery }}
+          </button>
+          <button
+            type="button"
+            class="type"
+            [class.type--on]="orderType() === 'pickup'"
+            (click)="setType('pickup')"
+          >
+            {{ ui.checkout.pickup }}
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend class="card__title">{{ ui.checkout.contactTitle }}</legend>
+        <div class="fields">
+          <app-input
+            controlId="name"
+            [label]="ui.checkout.name"
+            [control]="form.controls.name"
+            [error]="fieldError('name')"
+            autocomplete="name"
+          />
+          <app-input
+            controlId="phone"
+            [label]="ui.checkout.phone"
+            [control]="form.controls.phone"
+            type="tel"
+            [error]="fieldError('phone')"
+            autocomplete="tel"
+          />
+        </div>
+      </fieldset>
+
       @if (orderType() === 'delivery') {
-        <app-input
-          controlId="address"
-          [label]="ui.checkout.address"
-          [control]="form.controls.address"
-          [error]="fieldError('address')"
-        />
-        <app-input
-          controlId="area"
-          [label]="ui.checkout.area"
-          [control]="form.controls.area"
-        />
-        <app-input
-          controlId="landmark"
-          [label]="ui.checkout.landmark"
-          [control]="form.controls.landmark"
-        />
+        <fieldset class="card">
+          <legend class="card__title">{{ ui.checkout.addressTitle }}</legend>
+          <div class="fields">
+            <div class="fields__full">
+              <app-input
+                controlId="address"
+                [label]="ui.checkout.address"
+                [control]="form.controls.address"
+                [error]="fieldError('address')"
+                autocomplete="street-address"
+              />
+            </div>
+            <app-input
+              controlId="area"
+              [label]="ui.checkout.area + ' ' + ui.checkout.optional"
+              [control]="form.controls.area"
+            />
+            <app-input
+              controlId="landmark"
+              [label]="ui.checkout.landmark + ' ' + ui.checkout.optional"
+              [control]="form.controls.landmark"
+            />
+          </div>
+        </fieldset>
       }
-      <app-textarea
-        controlId="notes"
-        [label]="ui.checkout.notes"
-        [control]="form.controls.notes"
-      />
+
+      <fieldset class="card">
+        <legend class="card__title">{{ ui.checkout.notesTitle }}</legend>
+        <app-textarea
+          controlId="notes"
+          [label]="ui.checkout.notes + ' ' + ui.checkout.optional"
+          [control]="form.controls.notes"
+        />
+      </fieldset>
+
       <p class="payment">{{ ui.checkout.paymentCash }}</p>
-      <app-button type="submit" [loading]="submitting()" [disabled]="!cart.meetsMinimum()">{{
-        ui.checkout.submit
-      }}</app-button>
+
+      @if (cart.items().length === 0) {
+        <p class="notice notice--warn">
+          {{ ui.checkout.emptyCart }}
+          <a class="notice__link" routerLink="/menu">{{ ui.checkout.backToMenu }}</a>
+        </p>
+      }
+
+      <app-button
+        type="submit"
+        [block]="true"
+        size="lg"
+        [loading]="submitting()"
+        [disabled]="cart.items().length === 0"
+      >
+        {{ settings.whatsAppOrderEnabled ? ui.checkout.whatsApp : ui.checkout.submit }}
+      </app-button>
     </form>
+
     <aside class="summary">
       <h2>{{ ui.checkout.summary }}</h2>
       @for (item of cart.items(); track item.key) {
         <div class="summary__row">
           <span>{{ item.productName }} × {{ item.quantity }}</span>
           <app-price [amount]="item.unitPrice * item.quantity" />
+        </div>
+      }
+      <div class="summary__row">
+        <span>{{ ui.cart.subtotal }}</span>
+        <app-price [amount]="cart.subtotal()" />
+      </div>
+      @if (orderType() === 'delivery') {
+        <div class="summary__row">
+          <span>{{ ui.cart.deliveryFee }}</span>
+          <app-price [amount]="cart.deliveryFee()" />
         </div>
       }
       <div class="summary__row total">

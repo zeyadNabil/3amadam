@@ -15,15 +15,17 @@
     <h1>{{ ui.orderSuccess.title }}</h1>
     <p class="success__subtitle">{{ ui.orderSuccess.subtitle }}</p>
     @if (order(); as o) {
-      <p>{{ ui.orderSuccess.orderNumber }}: <strong dir="ltr">{{ o.id }}</strong></p>
       <p><app-price [amount]="o.totalEgp" /></p>
-      <a
-        class="ui-link-btn ui-link-btn--outline"
-        [routerLink]="['/track-order']"
-        [queryParams]="{ orderId: o.id }"
-      >
-        {{ ui.orderSuccess.track }}
-      </a>
+      @if (whatsAppUrl(); as wa) {
+        <a
+          class="ui-link-btn ui-link-btn--gold"
+          [href]="wa"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ ui.checkout.whatsApp }}
+        </a>
+      }
     }
     <app-button (pressed)="back()">{{ ui.orderSuccess.backToMenu }}</app-button>
   </div>

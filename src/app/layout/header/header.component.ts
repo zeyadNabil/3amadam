@@ -62,7 +62,6 @@ export class HeaderComponent {
   ];
 
   readonly extraLinks: NavLink[] = [
-    { path: '/track-order', label: UI_TEXT.nav.trackOrder, icon: 'clock-history' },
     { path: '/faq', label: UI_TEXT.nav.faq, icon: 'question-circle' },
   ];
 

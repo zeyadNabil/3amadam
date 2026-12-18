@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
@@ -8,6 +8,7 @@ import { CartService } from '@core/services/cart.service';
 import { OrderService } from '@core/services/order.service';
 import { SeoService } from '@core/services/seo.service';
 import { egyptianMobileValidator } from '@core/utils/validators.util';
+import { buildWhatsAppUrl } from '@core/utils/whatsapp.util';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { InputComponent } from '@shared/ui/input/input.component';
@@ -17,6 +18,7 @@ import { TextareaComponent } from '@shared/ui/textarea/textarea.component';
   selector: 'app-checkout-page',
   imports: [
     ReactiveFormsModule,
+    RouterLink,
     InputComponent,
     TextareaComponent,
     ButtonComponent,
@@ -50,6 +52,8 @@ export class CheckoutPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.setPage({ title: this.ui.checkout.title, description: 'إتمام طلب عم آدم' });
+    // Delivery is the default, so the address must be required from the start.
+    this.setType('delivery');
   }
 
   setType(type: 'delivery' | 'pickup'): void {
@@ -83,13 +87,13 @@ export class CheckoutPageComponent implements OnInit {
 
   async submit(): Promise<void> {
     this.form.markAllAsTouched();
-    if (this.form.invalid || !this.cart.meetsMinimum() || this.cart.items().length === 0) {
+    if (this.form.invalid || this.cart.items().length === 0) {
       return;
     }
     this.submitting.set(true);
     try {
       const v = this.form.getRawValue();
-      await this.orders.submit(this.orderType(), {
+      const order = await this.orders.submit(this.orderType(), {
         name: v.name ?? '',
         phone: v.phone ?? '',
         address: v.address ?? undefined,
@@ -98,6 +102,11 @@ export class CheckoutPageComponent implements OnInit {
         notes: v.notes ?? undefined,
       }, this.cart.items());
       this.cart.clear();
+      if (this.settings.whatsAppOrderEnabled) {
+        // Opens the WhatsApp app if installed, otherwise WhatsApp Web, with the order message pre-filled.
+        // If the browser blocks the new tab, the success page has a button to send it.
+        window.open(buildWhatsAppUrl(order, this.settings), '_blank', 'noopener');
+      }
       void this.router.navigate(['/order-success']);
     } finally {
       this.submitting.set(false);

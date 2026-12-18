@@ -41,7 +41,7 @@ export class LegalPageComponent {
       const kind = this.kind();
       const title = kind === 'privacy' ? this.ui.legal.privacyTitle : this.ui.legal.termsTitle;
       const path = kind === 'privacy' ? '/privacy' : '/terms';
-      this.seo.setPage({ title, description: this.ui.legal.updated, path });
+      this.seo.setPage({ title, description: `${title} — ${this.ui.brand}`, path });
     });
   }
 }

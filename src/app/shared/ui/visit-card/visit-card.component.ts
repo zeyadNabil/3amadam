@@ -25,10 +25,12 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
               <a [href]="'tel:' + settings.phone" dir="ltr">{{ settings.phone }}</a>
             </span>
           </li>
-          <li>
-            <app-icon name="clock" [size]="18" />
-            <span><small>{{ ui.contact.hours }}</small>{{ settings.workingHours }}</span>
-          </li>
+          @if (settings.workingHours) {
+            <li>
+              <app-icon name="clock" [size]="18" />
+              <span><small>{{ ui.contact.hours }}</small>{{ settings.workingHours }}</span>
+            </li>
+          }
         </ul>
         <div class="visit__actions">
           <a class="ui-link-btn ui-link-btn--gold ui-link-btn--lg" [href]="'tel:' + settings.phone">

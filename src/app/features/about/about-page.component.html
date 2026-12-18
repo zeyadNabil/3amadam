@@ -8,7 +8,6 @@
 
     <section class="about-story surface" appReveal="1">
       <h2>{{ ui.about.storyTitle }}</h2>
-      <p class="todo-note">{{ ui.about.storyTodo }}</p>
     </section>
 
     <section class="about-values" appReveal="2">
@@ -28,13 +27,11 @@
 
     <section class="about-gallery" appReveal="6">
       <h2>{{ ui.about.galleryTitle }}</h2>
-      <p class="todo-note about-gallery__todo">{{ ui.about.galleryTodo }}</p>
       <div class="about-gallery__grid">
         @for (n of gallerySlots; track n) {
           <figure class="gallery-slot">
             <span class="gallery-slot__pattern pattern-mashrabiya" aria-hidden="true"></span>
             <app-icon class="gallery-slot__icon" name="image" [size]="32" />
-            <figcaption class="gallery-slot__caption todo-note">{{ ui.about.galleryTodo }}</figcaption>
           </figure>
         }
       </div>

@@ -3,7 +3,14 @@
 <!-- 2. Trust bar -->
 <section id="trust" class="trust container" aria-label="ليه عم آدم">
   @for (t of trust(); track t.label; let i = $index) {
-    <div class="trust__item" [appReveal]="i">
+    <a
+      class="trust__item"
+      [class.trust__item--link]="!!t.href"
+      [attr.href]="t.href ?? null"
+      [attr.target]="t.href ? '_blank' : null"
+      [attr.rel]="t.href ? 'noopener noreferrer' : null"
+      [appReveal]="i"
+    >
       <span class="trust__icon"><app-icon [name]="t.icon" [size]="22" /></span>
       <div>
         <p class="trust__label">{{ t.label }}</p>
@@ -17,7 +24,7 @@
           <span>{{ t.suffix }}</span>
         </p>
       </div>
-    </div>
+    </a>
   }
 </section>
 
@@ -106,33 +113,7 @@
   </div>
 </section>
 
-<!-- 8. Reviews (placeholders, never invented) -->
-<section class="section container">
-  <header class="section-head" appReveal>
-    <h2>{{ ui.home.reviewsTitle }}</h2>
-    <span class="todo-note">{{ ui.home.reviewsTodo }}</span>
-  </header>
-  <app-carousel [label]="ui.home.reviewsTitle">
-    @for (r of reviewSlots; track r) {
-      <div class="swiper-slide review-slide">
-        <figure class="review">
-          <app-icon class="review__quote" name="quote" [size]="28" />
-          <blockquote>TODO: نص رأي عميل حقيقي ({{ r }})</blockquote>
-          <figcaption>
-            <span class="review__stars" aria-hidden="true">
-              @for (s of [1, 2, 3, 4, 5]; track s) {
-                <app-icon name="star-fill" [size]="12" />
-              }
-            </span>
-            <span class="muted">TODO: اسم العميل</span>
-          </figcaption>
-        </figure>
-      </div>
-    }
-  </app-carousel>
-</section>
-
-<!-- 9. Location + call -->
+<!-- 8. Location + call -->
 <section class="section container" appReveal>
   <app-visit-card />
 </section>

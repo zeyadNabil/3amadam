@@ -41,7 +41,9 @@
           <a [href]="'tel:' + settings.phone" dir="ltr">{{ settings.phone }}</a>
         </li>
         <li><app-icon name="geo-alt-fill" [size]="16" /><span>{{ settings.address }}</span></li>
-        <li><app-icon name="clock" [size]="16" /><span>{{ settings.workingHours }}</span></li>
+        @if (settings.workingHours) {
+          <li><app-icon name="clock" [size]="16" /><span>{{ settings.workingHours }}</span></li>
+        }
       </ul>
     </div>
   </div>

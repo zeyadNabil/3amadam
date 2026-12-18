@@ -40,10 +40,6 @@ export class CartService {
       this.deliveryModeSignal(),
     ),
   );
-  readonly meetsMinimum = computed(
-    () => this.subtotal() >= this.settings.minimumOrderEgp,
-  );
-
   setDeliveryMode(isDelivery: boolean): void {
     this.deliveryModeSignal.set(isDelivery);
   }

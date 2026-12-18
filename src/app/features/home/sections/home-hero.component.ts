@@ -16,7 +16,7 @@ import { LogoComponent } from '@shared/ui/logo/logo.component';
 
       <div class="hero__content container">
         <div class="hero__logo hero-in" style="--d: 0">
-          <app-logo variant="full" [size]="280" [eager]="true" [fluid]="true" />
+          <app-logo variant="full" [size]="140" [eager]="true" [fluid]="true" />
           <span class="hero__shimmer" aria-hidden="true"></span>
           <svg class="hero__steam" viewBox="0 0 120 50" aria-hidden="true" focusable="false">
             <path d="M30 48c-6-6 6-10 0-16s6-10 0-16" />

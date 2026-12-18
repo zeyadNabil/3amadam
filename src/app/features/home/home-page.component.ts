@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { APP_SETTINGS } from '@core/config/app-settings';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { resolveCategoryImage } from '@core/data/product-images';
 import { hasSinglePrice } from '@core/models/product.model';
@@ -26,6 +27,7 @@ interface TrustItem {
   value?: number;
   prefix?: string;
   suffix: string;
+  href?: string;
 }
 
 @Component({
@@ -85,7 +87,12 @@ export class HomePageComponent implements OnInit {
       .map((p) => (hasSinglePrice(p) ? p.price : Math.min(...(p.variants?.map((v) => v.price) ?? []))))
       .filter((n) => Number.isFinite(n) && n > 0);
     return [
-      { icon: 'truck', label: UI_TEXT.trust.delivery, suffix: UI_TEXT.trust.deliveryLine },
+      {
+        icon: 'truck',
+        label: UI_TEXT.trust.delivery,
+        suffix: UI_TEXT.trust.deliveryLine,
+        href: APP_SETTINGS.talabatUrl,
+      },
       { icon: 'fire', label: UI_TEXT.trust.fresh, value: products.length, suffix: UI_TEXT.trust.itemsSuffix },
       {
         icon: 'cash-coin',
@@ -99,8 +106,6 @@ export class HomePageComponent implements OnInit {
   });
 
   readonly howIcons: IconName[] = ['journal-text', 'check-circle', 'bag-check'];
-  readonly reviewSlots = [1, 2, 3];
-
   ngOnInit(): void {
     this.seo.setPage({
       title: UI_TEXT.brand,

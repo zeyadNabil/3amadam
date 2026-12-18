@@ -9,7 +9,6 @@ export const APP_ROUTES = {
   about: '/about',
   contact: '/contact',
   faq: '/faq',
-  trackOrder: '/track-order',
   terms: '/terms',
   privacy: '/privacy',
   styleGuide: '/style-guide',
