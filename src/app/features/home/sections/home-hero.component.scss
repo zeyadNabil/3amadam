@@ -60,43 +60,6 @@
   pointer-events: none;
 }
 
-// Gold four-point twinkles around the logo (replaces the old steam).
-.hero__spark {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--s);
-  height: var(--s);
-  background: radial-gradient(circle, #fff6cf 0%, var(--color-gold-300) 45%, var(--color-gold-500) 100%);
-  clip-path: polygon(
-    50% 0,
-    62% 38%,
-    100% 50%,
-    62% 62%,
-    50% 100%,
-    38% 62%,
-    0 50%,
-    38% 38%
-  );
-  filter: drop-shadow(0 0 5px rgba(249, 215, 75, 0.85));
-  opacity: 0;
-  animation: spark-twinkle 2.8s ease-in-out infinite;
-  animation-delay: var(--t);
-  pointer-events: none;
-}
-
-@keyframes spark-twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.4) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1) rotate(45deg);
-  }
-}
-
 .hero__title {
   max-width: 18ch;
   font-size: clamp(1.75rem, 1.2rem + 3vw, 3.25rem);
@@ -156,23 +119,15 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
   .hero__shimmer,
-  .hero__spark,
   .hero__scroll {
     animation: none;
-  }
-  .hero__spark {
-    opacity: 0.7;
   }
 }
 
 :host-context(html.reduce-motion) {
   .hero-in,
   .hero__shimmer,
-  .hero__spark,
   .hero__scroll {
     animation: none;
-  }
-  .hero__spark {
-    opacity: 0.7;
   }
 }
