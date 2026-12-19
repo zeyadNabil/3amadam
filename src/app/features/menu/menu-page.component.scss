@@ -159,6 +159,9 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    // The pot's handle sticks out on the left, which pushes the bowl right of
+    // centre. Nudge + shrink slightly so the bowl itself sits in the middle.
+    transform: scale(0.9) translateX(-9%);
   }
 }
 
