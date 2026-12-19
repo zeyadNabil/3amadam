@@ -61,20 +61,27 @@
   pointer-events: none;
 }
 
-// Soft cloudy smoke drifting up from the emblem. Kept very faint on purpose.
+// Soft cloudy smoke from ONE spot: the pot's opening, the silver lip at the top-LEFT of the
+// emblem (~22% from the left, ~9% from the top). Physical `left` so RTL cannot mirror it; puffs
+// only rise and lean slightly left (the way the lip points), never right. The lower part of
+// the box fades out so nothing lingers on the logo itself.
 .hero__smoke {
-  --smoke: rgba(255, 244, 214, 0.55);
+  --smoke: rgba(255, 244, 214, 0.68);
   position: absolute;
-  inset-inline: 8%;
-  bottom: 86%;
-  height: 60%;
+  left: 0;
+  right: 0;
+  bottom: 91%;
+  height: 70%;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%);
+  mask-image: linear-gradient(to top, transparent 0, #000 30%);
 }
 
 .hero__puff {
   position: absolute;
   bottom: 0;
-  width: 42%;
+  left: 7%;
+  width: 30%;
   aspect-ratio: 1.3;
   opacity: 0;
   // A cloud = a few overlapping soft discs, blurred.
@@ -85,20 +92,25 @@
   filter: blur(7px);
   animation: hero-smoke 7s ease-out infinite;
 
+  // --x0 / --x1: tiny start and end sway (percent of the puff's own width).
   &--1 {
-    inset-inline-start: 6%;
+    --x0: -4%;
+    --x1: -16%;
   }
   &--2 {
-    inset-inline-start: 34%;
+    --x0: 2%;
+    --x1: -6%;
     animation-delay: 1.8s;
     animation-duration: 8s;
   }
   &--3 {
-    inset-inline-start: 52%;
+    --x0: 0%;
+    --x1: -12%;
     animation-delay: 3.6s;
   }
   &--4 {
-    inset-inline-start: 22%;
+    --x0: -2%;
+    --x1: -4%;
     animation-delay: 5.2s;
     animation-duration: 8.5s;
   }
@@ -184,14 +196,14 @@
 @keyframes hero-smoke {
   0% {
     opacity: 0;
-    transform: translate(0, 30%) scale(0.55);
+    transform: translate(var(--x0, 0), 0) scale(0.55);
   }
   25% {
-    opacity: 0.22;
+    opacity: 0.32;
   }
   100% {
     opacity: 0;
-    transform: translate(10%, -230%) scale(1.5);
+    transform: translate(var(--x1, 0), -170%) scale(1.5);
   }
 }
 
@@ -224,7 +236,7 @@
   }
   .hero__puff {
     animation: none;
-    opacity: 0.1;
+    opacity: 0.14;
   }
   .hero__call::after {
     animation: none;
