@@ -51,7 +51,7 @@ import { FlyerViewerService } from '../flyer-viewer.service';
           <button
             type="button"
             class="ui-link-btn ui-link-btn--outline ui-link-btn--lg"
-            (click)="flyer.open(0, true)"
+            (click)="flyer.open(0)"
           >
             <app-icon name="journal-text" [size]="20" />
             {{ ui.home.viewMenu }}

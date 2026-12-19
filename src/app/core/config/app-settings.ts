@@ -26,7 +26,7 @@ export interface AppSettings {
 export const APP_SETTINGS: AppSettings = {
   branchName: 'عم ادم للفول والفلافل',
   address:
-    'محطة وطنية — المنطقة الصناعية الثالثة بجوار الموتوريل — مدينة 6 أكتوبر',
+    'بنزينة وطنية — المنطقة الصناعية الثالثة بجوار الموتوريل — مدينة 6 أكتوبر',
   phone: '01037877887',
   deliveryFeeEgp: 15,
   workingHours: '',
