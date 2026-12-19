@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { APP_SETTINGS } from '@core/config/app-settings';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { resolveCategoryImage } from '@core/data/product-images';
 import { hasSinglePrice } from '@core/models/product.model';
@@ -91,7 +90,6 @@ export class HomePageComponent implements OnInit {
         icon: 'truck',
         label: UI_TEXT.trust.delivery,
         suffix: UI_TEXT.trust.deliveryLine,
-        href: APP_SETTINGS.talabatUrl,
       },
       { icon: 'fire', label: UI_TEXT.trust.fresh, value: products.length, suffix: UI_TEXT.trust.itemsSuffix },
       {

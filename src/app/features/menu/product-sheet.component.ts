@@ -9,6 +9,7 @@ import {
 
 import { NgTemplateOutlet } from '@angular/common';
 
+import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { resolveProductImage } from '@core/data/product-images';
 import { Product } from '@core/models/product.model';
@@ -45,6 +46,7 @@ import { ProductSheetService } from './product-sheet.service';
 })
 export class ProductSheetComponent {
   readonly ui = UI_TEXT;
+  readonly cartEnabled = inject(APP_SETTINGS_TOKEN).cartEnabled;
   readonly sheet = inject(ProductSheetService);
   private readonly cart = inject(CartService);
   private readonly toast = inject(ToastService);

@@ -33,18 +33,20 @@
         {{ ui.nav.orderNow }}
       </a>
 
-      <button
-        #cartBtn
-        type="button"
-        class="header__icon-btn header__cart"
-        [attr.aria-label]="ui.nav.cart + (cart.count() ? ' (' + cart.count() + ')' : '')"
-        (click)="drawer.toggle()"
-      >
-        <app-icon name="bag" [size]="22" />
-        @if (cart.count() > 0) {
-          <span #badge class="header__badge" aria-hidden="true">{{ cart.count() }}</span>
-        }
-      </button>
+      @if (settings.cartEnabled) {
+        <button
+          #cartBtn
+          type="button"
+          class="header__icon-btn header__cart"
+          [attr.aria-label]="ui.nav.cart + (cart.count() ? ' (' + cart.count() + ')' : '')"
+          (click)="drawer.toggle()"
+        >
+          <app-icon name="bag" [size]="22" />
+          @if (cart.count() > 0) {
+            <span #badge class="header__badge" aria-hidden="true">{{ cart.count() }}</span>
+          }
+        </button>
+      }
 
       <button
         type="button"

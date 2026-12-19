@@ -11,6 +11,11 @@ export interface AppSettings {
   talabatUrl: string;
   /** Public site origin (no trailing slash), used for absolute share/OG URLs. Keep index.html in sync. */
   siteUrl: string;
+  /**
+   * Online ordering (add to cart, cart drawer/page, checkout). Hidden for now;
+   * all the code is kept, so flipping this to true brings everything back.
+   */
+  cartEnabled: boolean;
 }
 
 export const APP_SETTINGS: AppSettings = {
@@ -24,4 +29,5 @@ export const APP_SETTINGS: AppSettings = {
   whatsAppNumber: '201037877887',
   talabatUrl: 'https://www.talabat.com/egypt',
   siteUrl: 'https://3amadam.vercel.app',
+  cartEnabled: false,
 };

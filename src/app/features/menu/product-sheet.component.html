@@ -16,11 +16,15 @@
           (valueChange)="selectedVariantId.set($event)"
         />
       }
-      <app-quantity-stepper [value]="quantity()" (valueChange)="quantity.set($event)" />
-      <app-textarea controlId="note" [label]="ui.menu.noteLabel" [control]="noteControl" />
+      @if (cartEnabled) {
+        <app-quantity-stepper [value]="quantity()" (valueChange)="quantity.set($event)" />
+        <app-textarea controlId="note" [label]="ui.menu.noteLabel" [control]="noteControl" />
+      }
       <footer class="sheet-footer">
         <app-price [amount]="lineTotal()" />
-        <app-button (pressed)="add()">{{ ui.menu.addToCart }}</app-button>
+        @if (cartEnabled) {
+          <app-button (pressed)="add()">{{ ui.menu.addToCart }}</app-button>
+        }
       </footer>
     </app-bottom-sheet>
   } @else {
@@ -40,11 +44,15 @@
           (valueChange)="selectedVariantId.set($event)"
         />
       }
-      <app-quantity-stepper [value]="quantity()" (valueChange)="quantity.set($event)" />
-      <app-textarea controlId="note" [label]="ui.menu.noteLabel" [control]="noteControl" />
+      @if (cartEnabled) {
+        <app-quantity-stepper [value]="quantity()" (valueChange)="quantity.set($event)" />
+        <app-textarea controlId="note" [label]="ui.menu.noteLabel" [control]="noteControl" />
+      }
       <footer class="sheet-footer">
         <app-price [amount]="lineTotal()" />
-        <app-button (pressed)="add()">{{ ui.menu.addToCart }}</app-button>
+        @if (cartEnabled) {
+          <app-button (pressed)="add()">{{ ui.menu.addToCart }}</app-button>
+        }
       </footer>
     </app-modal>
   }

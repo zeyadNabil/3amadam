@@ -54,7 +54,9 @@
         <strong>{{ price() | egpCurrency }}</strong>
       </p>
 
-      @if (single() && simpleLine(); as line) {
+      @if (!cartEnabled) {
+        <!-- Ordering is switched off for now: the card only shows the price. -->
+      } @else if (single() && simpleLine(); as line) {
         <app-quantity-stepper
           class="pcard__stepper"
           [compact]="true"

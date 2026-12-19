@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { APP_SETTINGS } from '@core/config/app-settings';
 import { environment } from '@env/environment';
 
 const childRoutes: Routes = [
@@ -18,16 +19,27 @@ const childRoutes: Routes = [
     loadComponent: () =>
       import('@features/menu/menu-page.component').then((m) => m.MenuPageComponent),
   },
-  {
-    path: 'cart',
-    loadComponent: () =>
-      import('@features/cart/cart-page.component').then((m) => m.CartPageComponent),
-  },
-  {
-    path: 'checkout',
-    loadComponent: () =>
-      import('@features/checkout/checkout-page.component').then((m) => m.CheckoutPageComponent),
-  },
+  // Online ordering is switched off (APP_SETTINGS.cartEnabled): the pages stay in the code
+  // but are not reachable. Set cartEnabled to true to bring them back.
+  ...(APP_SETTINGS.cartEnabled
+    ? [
+        {
+          path: 'cart',
+          loadComponent: () =>
+            import('@features/cart/cart-page.component').then((m) => m.CartPageComponent),
+        },
+        {
+          path: 'checkout',
+          loadComponent: () =>
+            import('@features/checkout/checkout-page.component').then(
+              (m) => m.CheckoutPageComponent,
+            ),
+        },
+      ]
+    : [
+        { path: 'cart', redirectTo: '', pathMatch: 'full' as const },
+        { path: 'checkout', redirectTo: '', pathMatch: 'full' as const },
+      ]),
   {
     path: 'order-success',
     loadComponent: () =>

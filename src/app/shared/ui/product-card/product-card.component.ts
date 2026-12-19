@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { resolveCategoryImage, resolveProductImage } from '@core/data/product-images';
 import { Product, hasSinglePrice } from '@core/models/product.model';
@@ -40,6 +41,7 @@ export class ProductCardComponent {
   eager = input(false);
 
   readonly ui = UI_TEXT;
+  readonly cartEnabled = inject(APP_SETTINGS_TOKEN).cartEnabled;
   private readonly cart = inject(CartService);
   private readonly sheet = inject(ProductSheetService);
   private readonly motion = inject(MotionService);

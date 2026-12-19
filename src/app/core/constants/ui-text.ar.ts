@@ -43,11 +43,11 @@ export const UI_TEXT = {
   },
   // Wording is configurable; numbers are computed from the real menu data.
   trust: {
-    delivery: 'توصيل سريع',
+    delivery: 'توصيل دليفري',
     fresh: 'طازة يومياً',
     prices: 'أسعار مناسبة',
     easy: 'طلب سهل',
-    deliveryLine: 'توصيل أو استلام من الفرع',
+    deliveryLine: 'لحد باب بيتك',
     itemsSuffix: 'صنف في المنيو',
     categoriesSuffix: 'قسم',
     pricePrefix: 'من',

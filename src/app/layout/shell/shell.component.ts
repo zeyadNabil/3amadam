@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 
+import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { StorageService } from '@core/services/storage.service';
 import { ProductSheetComponent } from '@features/menu/product-sheet.component';
@@ -38,7 +39,9 @@ const OVERLAY_ROUTES = new Set(['/']);
       </main>
       <app-footer />
       <app-mobile-bottom-nav />
-      <app-cart-drawer />
+      @if (settings.cartEnabled) {
+        <app-cart-drawer />
+      }
       <app-product-sheet />
       <app-toast-host />
     </div>
@@ -81,6 +84,7 @@ const OVERLAY_ROUTES = new Set(['/']);
 })
 export class ShellComponent {
   readonly ui = UI_TEXT;
+  readonly settings = inject(APP_SETTINGS_TOKEN);
   readonly offline = signal(false);
   private readonly storage = inject(StorageService);
   private readonly router = inject(Router);

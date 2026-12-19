@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
 import { CartService } from '@core/services/cart.service';
 import { CartAnchorService } from '@shared/motion/cart-anchor.service';
@@ -28,7 +29,11 @@ interface BottomLink {
   selector: 'app-mobile-bottom-nav',
   imports: [RouterLink, RouterLinkActive, EgpCurrencyPipe, IconComponent],
   template: `
-    <nav class="bnav" [attr.aria-label]="ui.nav.quickNav">
+    <nav
+      class="bnav"
+      [class.bnav--no-cart]="!settings.cartEnabled"
+      [attr.aria-label]="ui.nav.quickNav"
+    >
       @for (link of start; track link.path) {
         <a
           class="bnav__item"
@@ -44,28 +49,30 @@ interface BottomLink {
         </a>
       }
 
-      <a
-        #cartLink
-        class="bnav__cart"
-        routerLink="/cart"
-        routerLinkActive="is-active"
-        ariaCurrentWhenActive="page"
-        [attr.aria-label]="ui.nav.cart"
-      >
-        <span class="bnav__cart-btn">
-          <app-icon name="bag" [size]="24" />
-          @if (cart.count() > 0) {
-            <span class="bnav__count">{{ cart.count() }}</span>
-          }
-        </span>
-        <span class="bnav__label bnav__total">
-          @if (cart.count() > 0) {
-            {{ cart.total() | egpCurrency }}
-          } @else {
-            {{ ui.nav.cart }}
-          }
-        </span>
-      </a>
+      @if (settings.cartEnabled) {
+        <a
+          #cartLink
+          class="bnav__cart"
+          routerLink="/cart"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [attr.aria-label]="ui.nav.cart"
+        >
+          <span class="bnav__cart-btn">
+            <app-icon name="bag" [size]="24" />
+            @if (cart.count() > 0) {
+              <span class="bnav__count">{{ cart.count() }}</span>
+            }
+          </span>
+          <span class="bnav__label bnav__total">
+            @if (cart.count() > 0) {
+              {{ cart.total() | egpCurrency }}
+            } @else {
+              {{ ui.nav.cart }}
+            }
+          </span>
+        </a>
+      }
 
       @for (link of end; track link.path) {
         <a
@@ -98,6 +105,9 @@ interface BottomLink {
       backdrop-filter: blur(14px);
       border-block-start: 1px solid transparent;
       border-image: linear-gradient(90deg, transparent, var(--color-gold-700), transparent) 1;
+    }
+    .bnav--no-cart {
+      grid-template-columns: repeat(4, 1fr);
     }
     .bnav__item,
     .bnav__cart {
@@ -216,6 +226,7 @@ interface BottomLink {
 })
 export class MobileBottomNavComponent {
   readonly ui = UI_TEXT;
+  readonly settings = inject(APP_SETTINGS_TOKEN);
   readonly cart = inject(CartService);
   private readonly anchors = inject(CartAnchorService);
   private readonly cartLink = viewChild<ElementRef<HTMLElement>>('cartLink');
