@@ -7,24 +7,32 @@
     [disabled]="!product().isAvailable"
     (click)="openDetails()"
   >
-    @if (!imageLoaded()) {
-      <span class="pcard__skeleton" aria-hidden="true"></span>
-    }
-    @if (!imageFailed()) {
-      <img
-        class="pcard__img"
-        [class.is-loaded]="imageLoaded()"
-        [src]="image().src"
-        [attr.srcset]="image().srcset"
-        sizes="(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 280px"
-        width="480"
-        height="480"
-        [attr.loading]="eager() ? 'eager' : 'lazy'"
-        decoding="async"
-        [alt]="product().name"
-        (load)="imageLoaded.set(true)"
-        (error)="onImageError()"
-      />
+    @if (image(); as img) {
+      @if (!imageLoaded()) {
+        <span class="pcard__skeleton" aria-hidden="true"></span>
+      }
+      @if (!imageFailed()) {
+        <img
+          class="pcard__img"
+          [class.is-loaded]="imageLoaded()"
+          [src]="img.src"
+          [attr.srcset]="img.srcset"
+          sizes="(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 280px"
+          width="480"
+          height="480"
+          [attr.loading]="eager() ? 'eager' : 'lazy'"
+          decoding="async"
+          [alt]="product().name"
+          (load)="imageLoaded.set(true)"
+          (error)="onImageError()"
+        />
+      }
+    } @else {
+      <span class="pcard__placeholder" aria-hidden="true">
+        <span class="pcard__pattern pattern-mashrabiya"></span>
+        <span class="pcard__ph-icon"><app-icon [name]="icon()" [size]="30" /></span>
+      </span>
+      <span class="pcard__shade" aria-hidden="true"></span>
     }
 
     <span class="pcard__badges">

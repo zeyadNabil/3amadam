@@ -118,17 +118,17 @@
 // ---------- 3. Categories ----------
 .cats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: var(--space-3);
 
   @media (min-width: 992px) {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(7, 1fr);
   }
 
   @media (max-width: 767px) {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 118px;
+    grid-auto-columns: 112px;
     grid-template-rows: repeat(2, auto);
     overflow-x: auto;
     margin-inline: calc(var(--container-padding, var(--space-4)) * -1);
@@ -145,6 +145,13 @@
     }
     .cat__media {
       width: 84px;
+    }
+    .cat__media--icon {
+      width: 60px;
+    }
+    .cat__media--icon .cat__icon {
+      width: 50px;
+      height: 50px;
     }
   }
 }
@@ -192,6 +199,48 @@
     filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
     transition: transform var(--duration-md) var(--ease-out);
   }
+}
+
+// Icon version, used while the food photos are off.
+.cat__media--icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  aspect-ratio: auto;
+  margin-block-end: var(--space-1);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.cat__pattern {
+  position: absolute;
+  inset: 0;
+  color: var(--color-gold-600);
+  opacity: 0.18;
+  border-radius: 50%;
+}
+
+.cat__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold-600);
+  background: var(--color-black-900);
+  color: var(--color-gold-300);
+  transition:
+    transform var(--duration-md) var(--ease-spring),
+    background-color var(--duration-md) var(--ease-standard);
+}
+
+.cat:hover .cat__icon {
+  transform: scale(1.1) rotate(-6deg);
+  background: var(--gradient-gold);
+  color: var(--color-on-primary);
 }
 
 .cat__name {

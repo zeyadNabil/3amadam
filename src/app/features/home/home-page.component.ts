@@ -9,6 +9,7 @@ import { SeoService } from '@core/services/seo.service';
 import { CountUpDirective } from '@shared/motion/count-up.directive';
 import { RevealDirective } from '@shared/motion/reveal.directive';
 import { CarouselComponent } from '@shared/ui/carousel/carousel.component';
+import { categoryIcon } from '@shared/ui/category-visuals';
 import { IconComponent, IconName } from '@shared/ui/icon/icon.component';
 import { ProductCardComponent } from '@shared/ui/product-card/product-card.component';
 import { SkeletonComponent } from '@shared/ui/skeleton/skeleton.component';
@@ -56,6 +57,7 @@ export class HomePageComponent implements OnInit {
   readonly categories = computed(() =>
     this.menu.categories().map((c) => ({
       ...c,
+      icon: categoryIcon(c.id),
       picture: resolveCategoryImage(c.id),
       count: this.menu.products().filter((p) => p.categoryId === c.id).length,
     })),

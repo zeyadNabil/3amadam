@@ -18,6 +18,7 @@ import { MenuService } from '@core/services/menu.service';
 import { SeoService } from '@core/services/seo.service';
 import { StorageService } from '@core/services/storage.service';
 import { RevealDirective } from '@shared/motion/reveal.directive';
+import { categoryIcon } from '@shared/ui/category-visuals';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { EmptyStateComponent } from '@shared/ui/empty-state/empty-state.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
@@ -72,7 +73,7 @@ export class MenuPageComponent implements OnInit {
     this.menu.categories().map((c) => ({
       id: c.id,
       label: c.name,
-      image: resolveCategoryImage(c.id),
+      image: resolveCategoryImage(c.id) ?? undefined,
     })),
   );
 
@@ -91,7 +92,12 @@ export class MenuPageComponent implements OnInit {
     return this.menu
       .categories()
       .filter((c) => map.has(c.id))
-      .map((c) => ({ category: c, products: map.get(c.id) ?? [], image: resolveCategoryImage(c.id) }));
+      .map((c) => ({
+        category: c,
+        products: map.get(c.id) ?? [],
+        icon: categoryIcon(c.id),
+        image: resolveCategoryImage(c.id),
+      }));
   });
 
   ngOnInit(): void {

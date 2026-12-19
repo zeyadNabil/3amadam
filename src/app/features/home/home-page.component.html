@@ -46,18 +46,25 @@
     }
     @for (c of categories(); track c.id; let i = $index) {
       <a class="cat" [routerLink]="['/menu', c.slug]" [appReveal]="i">
-        <span class="cat__media">
-          <img
-            [src]="c.picture.src"
-            [attr.srcset]="c.picture.srcset"
-            sizes="(max-width: 767px) 96px, 180px"
-            width="480"
-            height="480"
-            loading="lazy"
-            decoding="async"
-            alt=""
-          />
-        </span>
+        @if (c.picture; as pic) {
+          <span class="cat__media">
+            <img
+              [src]="pic.src"
+              [attr.srcset]="pic.srcset"
+              sizes="(max-width: 767px) 96px, 180px"
+              width="480"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+          </span>
+        } @else {
+          <span class="cat__media cat__media--icon">
+            <span class="cat__pattern pattern-mashrabiya" aria-hidden="true"></span>
+            <span class="cat__icon"><app-icon [name]="c.icon" [size]="30" /></span>
+          </span>
+        }
         <span class="cat__name">{{ c.name }}</span>
         <span class="cat__count">{{ c.count }} {{ ui.cart.items }}</span>
       </a>

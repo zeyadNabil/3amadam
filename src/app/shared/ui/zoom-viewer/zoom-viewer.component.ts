@@ -35,6 +35,21 @@ interface Point {
   y: number;
 }
 
+/** One page of a multi-page viewer (e.g. the flyer cover and the full menu). */
+export interface ViewerPage {
+  src: string;
+  hiResSrc?: string | null;
+  width: number;
+  height: number;
+  /** Title shown in the bar and used as alt text. */
+  label: string;
+  /** Short name on the page switcher. */
+  tab: string;
+}
+
+/** Horizontal swipe (px) that turns the page while the picture is not zoomed. */
+const SWIPE_PX = 70;
+
 /**
  * Full-screen zoomable image: pinch / drag on touch, wheel / buttons / drag with a mouse,
  * double-tap toggles 1x ↔ 2.5x. Starts fit-to-width; swaps to `hiResSrc` once zoomed past 1.5x.
@@ -58,6 +73,9 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
   label = input.required<string>();
   downloadHref = input<string | null>(null);
   shareable = input(false);
+  /** Optional extra pages. When two or more are given they replace `src` and a page switcher shows. */
+  pages = input<ViewerPage[]>([]);
+  startPage = input(0);
   closed = output<void>();
 
   readonly ui = UI_TEXT;
@@ -77,12 +95,30 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
   private readonly hiRes = signal(false);
 
   /** Laid-out size of the picture at 1x. */
+  readonly page = signal(0);
+  readonly multi = computed(() => this.pages().length > 1);
+  /** The page on screen: from `pages` when given, otherwise the single image inputs. */
+  readonly current = computed<ViewerPage>(
+    () =>
+      (this.multi() ? this.pages()[this.page()] : undefined) ?? {
+        src: this.src(),
+        hiResSrc: this.hiResSrc(),
+        width: this.width(),
+        height: this.height(),
+        label: this.label(),
+        tab: this.label(),
+      },
+  );
   readonly fit = computed(() => {
     const { w } = this.stageSize();
     const fitW = Math.max(0, Math.min(w, MAX_FIT_WIDTH));
-    return { w: fitW, h: (fitW * this.height()) / this.width() };
+    const { width, height } = this.current();
+    return { w: fitW, h: (fitW * height) / width };
   });
-  readonly currentSrc = computed(() => (this.hiRes() && this.hiResSrc()) || this.src());
+  readonly currentSrc = computed(() => {
+    const { src, hiResSrc } = this.current();
+    return (this.hiRes() && hiResSrc) || src;
+  });
   readonly percent = computed(() => Math.round(this.scale() * 100));
   readonly transform = computed(
     () => `translate(-50%, -50%) translate3d(${this.x()}px, ${this.y()}px, 0) scale(${this.scale()})`,
@@ -110,6 +146,9 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (this.multi()) {
+      this.page.set(Math.min(Math.max(0, this.startPage()), this.pages().length - 1));
+    }
     this.prevOverflow = this.doc.body.style.overflow;
     this.doc.body.style.overflow = 'hidden';
   }
@@ -136,6 +175,26 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
     void shareSite(this.label());
   }
 
+  goTo(index: number): void {
+    const last = this.pages().length - 1;
+    const next = Math.min(Math.max(0, index), last);
+    if (!this.multi() || next === this.page()) {
+      return;
+    }
+    this.page.set(next);
+    this.hiRes.set(false);
+    this.reset();
+  }
+
+  /** «التالية» follows the reading direction (right to left). */
+  nextPage(): void {
+    this.goTo(this.page() + 1);
+  }
+
+  prevPage(): void {
+    this.goTo(this.page() - 1);
+  }
+
   onKey(event: KeyboardEvent): void {
     switch (event.key) {
       case 'Escape':
@@ -150,6 +209,12 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
         break;
       case '0':
         this.reset();
+        break;
+      case 'ArrowLeft':
+        this.nextPage();
+        break;
+      case 'ArrowRight':
+        this.prevPage();
         break;
       default:
         return;
@@ -222,6 +287,22 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
     this.dragging.set(false);
     if (!this.moved && event.type === 'pointerup') {
       this.onTap(point);
+    } else if (this.moved && event.type === 'pointerup' && this.multi() && this.scale() <= 1.01) {
+      this.onSwipe(point);
+    }
+  }
+
+  /** Swipe right = next page (RTL: pages turn from the left edge towards the right). */
+  private onSwipe(point: Point): void {
+    const dx = point.x - this.gesture.start.x;
+    const dy = point.y - this.gesture.start.y;
+    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy) * 1.8) {
+      return;
+    }
+    if (dx > 0) {
+      this.nextPage();
+    } else {
+      this.prevPage();
     }
   }
 

@@ -61,6 +61,37 @@
   pointer-events: none;
 }
 
+// Light steam rising from the emblem (same idea as the navbar mark, softer and larger).
+.hero__steam {
+  position: absolute;
+  inset-inline: 14%;
+  bottom: 90%;
+  width: 72%;
+  height: auto;
+  overflow: visible;
+  color: #fff3c4;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 224, 150, 0.45));
+}
+
+.hero__wisp {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hero-steam 3.6s ease-out infinite;
+
+  &--2 {
+    animation-delay: 1.2s;
+  }
+  &--3 {
+    animation-delay: 2.4s;
+  }
+}
+
 .hero__title {
   max-width: 18ch;
   font-size: clamp(1.75rem, 1.2rem + 3vw, 3.25rem);
@@ -107,6 +138,20 @@
   }
 }
 
+@keyframes hero-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(10%) scaleY(0.75);
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28%) translateX(4%) scaleY(1.2);
+  }
+}
+
 @keyframes hero-shimmer {
   0%,
   55% {
@@ -123,6 +168,10 @@
   .hero__scroll {
     animation: none;
   }
+  .hero__wisp {
+    animation: none;
+    opacity: 0.3;
+  }
 }
 
 :host-context(html.reduce-motion) {
@@ -130,5 +179,9 @@
   .hero__shimmer,
   .hero__scroll {
     animation: none;
+  }
+  .hero__wisp {
+    animation: none;
+    opacity: 0.3;
   }
 }

@@ -71,17 +71,21 @@
         @for (group of grouped(); track group.category.id) {
           <section class="cat-section" [id]="'cat-' + group.category.id">
             <header class="cat-section__head">
-              <img
-                class="cat-section__img"
-                [src]="group.image.src"
-                [attr.srcset]="group.image.srcset"
-                sizes="48px"
-                width="48"
-                height="48"
-                loading="lazy"
-                decoding="async"
-                alt=""
-              />
+              @if (group.image; as img) {
+                <img
+                  class="cat-section__img"
+                  [src]="img.src"
+                  [attr.srcset]="img.srcset"
+                  sizes="48px"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                />
+              } @else {
+                <app-icon [name]="group.icon" [size]="22" />
+              }
               <h2>{{ group.category.name }}</h2>
             </header>
             <div class="product-grid">

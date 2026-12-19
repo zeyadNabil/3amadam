@@ -12,7 +12,10 @@
     <button type="button" class="zv__btn" [attr.aria-label]="ui.common.close" (click)="closed.emit()">
       <app-icon name="x-lg" [size]="20" />
     </button>
-    <span class="zv__title">{{ label() }}</span>
+    <span class="zv__title">{{ current().label }}</span>
+    @if (multi()) {
+      <span class="zv__count">{{ ui.flyer.pageOf(page() + 1, pages().length) }}</span>
+    }
     <span class="zv__pct" aria-live="polite">{{ percent() }}%</span>
     <div class="zv__tools">
       <button
@@ -63,14 +66,49 @@
     <img
       class="zv__img"
       [src]="currentSrc()"
-      [width]="width()"
-      [height]="height()"
+      [width]="current().width"
+      [height]="current().height"
       [style.width.px]="fit().w"
       [style.height.px]="fit().h"
       [style.transform]="transform()"
       draggable="false"
       decoding="async"
-      [alt]="label()"
+      [alt]="current().label"
     />
   </div>
+
+  @if (multi()) {
+    <nav class="zv__pager" [attr.aria-label]="ui.flyer.pagesNav">
+      <button
+        type="button"
+        class="zv__pbtn"
+        [attr.aria-label]="ui.flyer.prevPage"
+        [disabled]="page() === 0"
+        (click)="prevPage()"
+      >
+        <app-icon name="chevron-right" [size]="18" />
+      </button>
+      @for (p of pages(); track p.tab; let i = $index) {
+        <button
+          type="button"
+          class="zv__ptab"
+          [class.is-active]="page() === i"
+          [attr.aria-current]="page() === i ? 'page' : null"
+          (click)="goTo(i)"
+        >
+          <span class="zv__pnum">{{ i + 1 }}</span>
+          {{ p.tab }}
+        </button>
+      }
+      <button
+        type="button"
+        class="zv__pbtn"
+        [attr.aria-label]="ui.flyer.nextPage"
+        [disabled]="page() === pages().length - 1"
+        (click)="nextPage()"
+      >
+        <app-icon name="chevron-left" [size]="18" />
+      </button>
+    </nav>
+  }
 </div>

@@ -1,5 +1,19 @@
 :host {
   display: block;
+  scroll-margin-top: var(--header-height);
+}
+
+.flyer__pages {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-gold-700);
+  background: rgba(240, 167, 27, 0.1);
+  color: var(--color-gold-200);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
 }
 
 .flyer {

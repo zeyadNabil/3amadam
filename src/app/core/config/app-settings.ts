@@ -16,12 +16,17 @@ export interface AppSettings {
    * all the code is kept, so flipping this to true brings everything back.
    */
   cartEnabled: boolean;
+  /**
+   * Food photos on cards, categories and tabs. Off until real photos of the dishes exist;
+   * the files and mapping stay in the project, so flipping this to true brings them back.
+   */
+  foodImagesEnabled: boolean;
 }
 
 export const APP_SETTINGS: AppSettings = {
   branchName: 'عم ادم للفول والفلافل',
   address:
-    'المنطقة الصناعية الثالثة بجوار الموتوريل — مدينة 6 أكتوبر',
+    'محطة وطنية — المنطقة الصناعية الثالثة بجوار الموتوريل — مدينة 6 أكتوبر',
   phone: '01037877887',
   deliveryFeeEgp: 15,
   workingHours: '',
@@ -30,4 +35,5 @@ export const APP_SETTINGS: AppSettings = {
   talabatUrl: 'https://www.talabat.com/egypt',
   siteUrl: 'https://3amadam.vercel.app',
   cartEnabled: false,
+  foodImagesEnabled: false,
 };

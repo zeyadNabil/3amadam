@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { FlyerViewerService } from '../flyer-viewer.service';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
@@ -31,6 +32,11 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
             [alt]="ui.brand"
           />
           <span class="hero__shimmer" aria-hidden="true"></span>
+          <svg class="hero__steam" viewBox="0 0 60 36" aria-hidden="true" focusable="false">
+            <path class="hero__wisp hero__wisp--1" d="M16 35c-4-5 4-8 0-13s4-8 0-13" />
+            <path class="hero__wisp hero__wisp--2" d="M30 35c-4-5 4-8 0-14s4-9 0-15" />
+            <path class="hero__wisp hero__wisp--3" d="M44 35c-4-5 4-8 0-13s4-8 0-13" />
+          </svg>
         </div>
         <h1 class="hero__title shimmer-gold hero-in" style="--d: 1">{{ ui.home.heroTitle }}</h1>
         <p class="hero__line hero-in" style="--d: 2">{{ ui.home.heroLine }}</p>
@@ -39,10 +45,14 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
             <app-icon name="bag" [size]="20" />
             {{ ui.home.cta }}
           </a>
-          <a routerLink="/menu" class="ui-link-btn ui-link-btn--outline ui-link-btn--lg">
+          <button
+            type="button"
+            class="ui-link-btn ui-link-btn--outline ui-link-btn--lg"
+            (click)="flyer.open(0, true)"
+          >
             <app-icon name="journal-text" [size]="20" />
             {{ ui.home.viewMenu }}
-          </a>
+          </button>
         </div>
       </div>
       <a href="#trust" class="hero__scroll" aria-label="انزل لتحت">
@@ -55,4 +65,5 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
 })
 export class HomeHeroComponent {
   readonly ui = UI_TEXT;
+  readonly flyer = inject(FlyerViewerService);
 }

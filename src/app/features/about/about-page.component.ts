@@ -60,7 +60,9 @@ export class AboutPageComponent implements OnInit {
         name: c.name,
         picture: resolveCategoryImage(c.id),
         count: this.menu.products().filter((p) => p.categoryId === c.id).length,
-      })),
+      }))
+      // No photos (APP_SETTINGS.foodImagesEnabled off): the section is hidden.
+      .flatMap(({ picture, ...rest }) => (picture ? [{ ...rest, picture }] : [])),
   );
 
   readonly stats = computed(() => {

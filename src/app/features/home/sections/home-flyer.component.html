@@ -4,7 +4,7 @@
       type="button"
       class="flyer__cover"
       [attr.aria-label]="ui.flyer.open"
-      (click)="viewerOpen.set(true)"
+      (click)="viewer.open(0)"
     >
       <img
         [src]="coverSrc"
@@ -22,8 +22,12 @@
       <span class="eyebrow">{{ ui.flyer.eyebrow }}</span>
       <h2>{{ flyer.menu.titleAr }}</h2>
       <p class="muted">{{ ui.flyer.line }}</p>
+      <span class="flyer__pages">
+        <app-icon name="journal-text" [size]="16" />
+        {{ ui.flyer.pagesBadge }}
+      </span>
       <div class="flyer__actions">
-        <button type="button" class="ui-link-btn ui-link-btn--gold" (click)="viewerOpen.set(true)">
+        <button type="button" class="ui-link-btn ui-link-btn--gold" (click)="viewer.open(1)">
           <app-icon name="zoom-in" [size]="18" />
           {{ ui.flyer.open }}
         </button>
@@ -44,15 +48,17 @@
   </div>
 </section>
 
-@if (viewerOpen()) {
+@if (viewer.isOpen()) {
   <app-zoom-viewer
-    [src]="menuSrc"
-    [hiResSrc]="menuHiResSrc"
-    [width]="flyer.menu.width"
-    [height]="flyer.menu.height"
+    [src]="pages[1].src"
+    [hiResSrc]="pages[1].hiResSrc ?? null"
+    [width]="pages[1].width"
+    [height]="pages[1].height"
     [label]="flyer.menu.titleAr"
+    [pages]="pages"
+    [startPage]="viewer.startPage()"
     [downloadHref]="flyer.pdf"
     [shareable]="true"
-    (closed)="viewerOpen.set(false)"
+    (closed)="viewer.close()"
   />
 }

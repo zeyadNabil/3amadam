@@ -83,6 +83,51 @@
   animation: shimmer-pan 1.4s linear infinite;
 }
 
+// Shown while the food photos are off: the category icon on a mashrabiya pattern.
+.pcard__placeholder {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--radius-lg) - 6px);
+  border: 1px solid color-mix(in srgb, var(--color-gold-600) 55%, transparent);
+  background: radial-gradient(circle at 50% 40%, rgba(240, 167, 27, 0.14), transparent 65%);
+  overflow: hidden;
+}
+
+.pcard__pattern {
+  position: absolute;
+  inset: 0;
+  color: var(--color-gold-600);
+  opacity: 0.12;
+}
+
+.pcard__ph-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold-600);
+  background: var(--color-black-900);
+  color: var(--color-gold-300);
+  box-shadow: 0 0 0 6px rgba(240, 167, 27, 0.06);
+  transition: transform 700ms var(--ease-out);
+}
+
+.pcard:hover .pcard__ph-icon {
+  transform: scale(1.08);
+}
+
+.pcard__shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(to top, rgba(8, 6, 4, 0.75), transparent);
+  pointer-events: none;
+}
+
 .pcard__badges {
   position: absolute;
   top: var(--space-2);

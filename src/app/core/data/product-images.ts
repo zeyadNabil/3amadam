@@ -1,3 +1,4 @@
+import { APP_SETTINGS } from '@core/config/app-settings';
 import { Product } from '@core/models/product.model';
 
 import { CATEGORIES } from './categories.data';
@@ -111,17 +112,26 @@ function matchImageSlug(product: Product): string | null {
 const CATEGORY_IMAGE = new Map(CATEGORIES.map((c) => [c.id, c.image ?? `category-${c.slug}`]));
 const resolved = new Map<string, ResolvedImage>();
 
-export function resolveCategoryImage(categoryId: string): ResolvedImage {
+/** Both resolvers return null while APP_SETTINGS.foodImagesEnabled is off (icons are shown instead). */
+export function resolveCategoryImage(categoryId: string): ResolvedImage | null {
+  if (!APP_SETTINGS.foodImagesEnabled) {
+    return null;
+  }
   return build(CATEGORY_IMAGE.get(categoryId) ?? `category-${categoryId}`, true);
 }
 
-export function resolveProductImage(product: Product): ResolvedImage {
+export function resolveProductImage(product: Product): ResolvedImage | null {
+  if (!APP_SETTINGS.foodImagesEnabled) {
+    return null;
+  }
   const cached = resolved.get(product.id);
   if (cached) {
     return cached;
   }
   const slug = product.image ?? matchImageSlug(product);
   const image = slug ? build(slug, false) : resolveCategoryImage(product.categoryId);
-  resolved.set(product.id, image);
+  if (image) {
+    resolved.set(product.id, image);
+  }
   return image;
 }

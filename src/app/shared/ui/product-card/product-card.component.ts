@@ -19,6 +19,7 @@ import { CartAnchorService } from '@shared/motion/cart-anchor.service';
 import { MotionService } from '@shared/motion/motion.service';
 import { EgpCurrencyPipe } from '@shared/pipes/egp-currency.pipe';
 import { BadgeComponent } from '@shared/ui/badge/badge.component';
+import { categoryIcon } from '@shared/ui/category-visuals';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 import { QuantityStepperComponent } from '@shared/ui/quantity-stepper/quantity-stepper.component';
 import { ToastService } from '@shared/ui/toast/toast.service';
@@ -60,6 +61,7 @@ export class ProductCardComponent {
       ? resolveCategoryImage(this.product().categoryId)
       : resolveProductImage(this.product()),
   );
+  readonly icon = computed(() => categoryIcon(this.product().categoryId));
   readonly single = computed(() => hasSinglePrice(this.product()));
   readonly price = computed(() => {
     const p = this.product();
@@ -92,7 +94,7 @@ export class ProductCardComponent {
     this.motion.flyToCart(
       from,
       this.anchors.current(),
-      this.imageLoaded() && !this.imageFailed() ? this.image().src : null,
+      this.imageLoaded() && !this.imageFailed() ? (this.image()?.src ?? null) : null,
     );
     this.toast.show(`${UI_TEXT.menu.added}: ${p.name}`);
   }
@@ -105,7 +107,7 @@ export class ProductCardComponent {
   }
 
   onImageError(): void {
-    if (this.image().isFallback) {
+    if (this.image()?.isFallback) {
       this.imageFailed.set(true);
       this.imageLoaded.set(true);
       return;

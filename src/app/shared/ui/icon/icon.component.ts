@@ -64,6 +64,7 @@ export type IconName =
   | 'telephone'
   | 'telephone-fill'
   | 'trash'
+  | 'utensils'
   | 'truck'
   | 'whatsapp'
   | 'x-lg'
