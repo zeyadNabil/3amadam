@@ -8,20 +8,22 @@ import {
   productStyleSajFaransawy,
 } from './menu-builders';
 
-const S = 'cat-salads';
-const PB = 'cat-potato-baskets';
-const EB = 'cat-egg-boxes';
-const SW = 'cat-sweets';
-const DR = 'cat-drinks';
-const GR = 'cat-grill';
-const PA = 'cat-pasta';
-const PS = 'cat-potato-sandwich';
-const ES = 'cat-egg-sandwich';
-const FD = 'cat-falafel-discs';
-const FS = 'cat-falafel-sandwich';
-const MC = 'cat-meat-sandwich';
-const FO = 'cat-foul-sandwich';
-const AM = 'cat-adam-meals';
+// Category ids are the slugs from categories.json.
+const S = 'salads-appetizers';
+const PB = 'potato-cheese-packets';
+const EB = 'omelette-boxes';
+const SW = 'sweets';
+const DR = 'drinks';
+const GR = 'grill-rolls';
+const PA = 'pasta';
+const PS = 'potato-sandwiches';
+const ES = 'egg-omelette-sandwiches';
+const MX = 'mix-sandwiches';
+const FD = 'falafel-discs';
+const FS = 'falafel-sandwiches';
+const MC = 'meat-chicken-sandwiches';
+const FO = 'foul-sandwiches';
+const AM = 'adam-meals';
 
 export const MENU_PRODUCTS: Product[] = [
   productSize('musakka', S, 'مسقعة', { s: 20, m: 25, l: 40 }),
@@ -192,6 +194,19 @@ export const MENU_PRODUCTS: Product[] = [
   }),
   productBreadShamiBaladi('egg-sw-shakshuka', ES, 'شكشوكة', { shami: 12, baladi: 15 }),
   productBreadShamiBaladi('egg-sw-omelette-adam', ES, 'أومليت عم آدم', { shami: 20, baladi: 22 }),
+
+  productBreadShamiBaladi('mix-sw-baba', MX, 'بابا غنوج', { shami: 13, baladi: 14 }),
+  productBreadShamiBaladi('mix-sw-cottage-tomato', MX, 'جبنة قريش بالطماطم', {
+    shami: 12,
+    baladi: 13,
+  }),
+  productBreadShamiBaladi('mix-sw-old-cheese-tomato', MX, 'جبنة قديمة بالطماطم', {
+    shami: 12,
+    baladi: 13,
+  }),
+  productBreadShamiBaladi('mix-sw-musakka', MX, 'مسقعة', { shami: 12, baladi: 13 }),
+  productBreadShamiBaladi('mix-sw-eggplant', MX, 'باذنجان', { shami: 12, baladi: 13 }),
+  productBreadShamiBaladi('mix-sw-fried-cheese', MX, 'جبنة مقلية', { shami: 30 }),
 
   productSingle('disc-falafel', FD, 'قرص طعمية عادي', 2),
   productSingle('disc-falafel-lg', FD, 'قرص طعمية كبير', 6),

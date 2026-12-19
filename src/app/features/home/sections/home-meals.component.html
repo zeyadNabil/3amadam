@@ -30,33 +30,3 @@
     </a>
   </div>
 </section>
-
-<section class="section container">
-  <div class="orig" appReveal>
-    <div class="orig__text">
-      <span class="eyebrow">{{ ui.home.originalMenuHint }}</span>
-      <h2>{{ ui.home.originalMenu }}</h2>
-      <p class="muted">{{ ui.menu.originalHint }}</p>
-      <a routerLink="/menu" [queryParams]="{ view: 'original' }" class="ui-link-btn ui-link-btn--outline">
-        <app-icon name="card-image" [size]="18" />
-        {{ ui.home.originalMenuCta }}
-      </a>
-    </div>
-    <a class="orig__stack" routerLink="/menu" [queryParams]="{ view: 'original' }" [attr.aria-label]="ui.home.originalMenuCta">
-      @for (page of previewPages; track page.id; let i = $index) {
-        <img
-          class="orig__page"
-          [style.--i]="i"
-          [src]="pageSrc(page, 640)"
-          [attr.srcset]="pageSrcset(page)"
-          sizes="(min-width: 768px) 240px, 190px"
-          [width]="page.width"
-          [height]="page.height"
-          loading="lazy"
-          decoding="async"
-          [alt]="page.title"
-        />
-      }
-    </a>
-  </div>
-</section>

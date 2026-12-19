@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 export type IconName =
+  | 'arrow-counterclockwise'
   | 'arrow-left'
   | 'arrow-right'
   | 'award'
@@ -22,9 +23,11 @@ export type IconName =
   | 'cup-hot'
   | 'cup-straw'
   | 'dash-lg'
+  | 'download'
   | 'egg'
   | 'egg-fried'
   | 'envelope'
+  | 'file-earmark-pdf'
   | 'file-text'
   | 'fire'
   | 'flower1'
@@ -51,6 +54,7 @@ export type IconName =
   | 'quote'
   | 'receipt'
   | 'search'
+  | 'share'
   | 'shield-check'
   | 'shop'
   | 'star-fill'

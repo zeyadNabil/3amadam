@@ -1,0 +1,122 @@
+[
+  {
+    "order": 1,
+    "slug": "foul-sandwiches",
+    "nameAr": "سندوتشات الفول",
+    "nameEn": "Foul sandwiches",
+    "image": "category-foul-sandwiches",
+    "coverCard": "foul-plain"
+  },
+  {
+    "order": 2,
+    "slug": "adam-meals",
+    "nameAr": "وجبات عم آدم",
+    "nameEn": "Adam meals",
+    "image": "category-adam-meals",
+    "coverCard": "meal-2"
+  },
+  {
+    "order": 3,
+    "slug": "falafel-sandwiches",
+    "nameAr": "سندوتشات الفلافل",
+    "nameEn": "Falafel sandwiches",
+    "image": "category-falafel-sandwiches",
+    "coverCard": "falafel-plain"
+  },
+  {
+    "order": 4,
+    "slug": "meat-chicken-sandwiches",
+    "nameAr": "سندوتشات اللحوم والدجاج",
+    "nameEn": "Meat and chicken sandwiches",
+    "image": "category-meat-chicken-sandwiches",
+    "coverCard": "kofta-sandwich"
+  },
+  {
+    "order": 5,
+    "slug": "potato-sandwiches",
+    "nameAr": "سندوتشات البطاطس",
+    "nameEn": "Potato sandwiches",
+    "image": "category-potato-sandwiches",
+    "coverCard": "potato-fries"
+  },
+  {
+    "order": 6,
+    "slug": "egg-omelette-sandwiches",
+    "nameAr": "سندوتشات البيض والأوميليت",
+    "nameEn": "Egg and omelette sandwiches",
+    "image": "category-egg-omelette-sandwiches",
+    "coverCard": "omelette-pastrami"
+  },
+  {
+    "order": 7,
+    "slug": "mix-sandwiches",
+    "nameAr": "سندوتشات مكس",
+    "nameEn": "Mix sandwiches",
+    "image": "category-mix-sandwiches",
+    "coverCard": "mix-moussaka-eggplant"
+  },
+  {
+    "order": 8,
+    "slug": "falafel-discs",
+    "nameAr": "أقراص الفلافل والعجة",
+    "nameEn": "Falafel discs and ajja",
+    "image": "category-falafel-discs",
+    "coverCard": "disc-plain"
+  },
+  {
+    "order": 9,
+    "slug": "grill-rolls",
+    "nameAr": "ركن الجريل والرول",
+    "nameEn": "Grill and rolls",
+    "image": "category-grill-rolls",
+    "coverCard": "roll-falafel"
+  },
+  {
+    "order": 10,
+    "slug": "pasta",
+    "nameAr": "ركن المكرونة",
+    "nameEn": "Pasta",
+    "image": "category-pasta",
+    "coverCard": "pasta-kofta"
+  },
+  {
+    "order": 11,
+    "slug": "salads-appetizers",
+    "nameAr": "علب السلطات والمقبلات",
+    "nameEn": "Salads and appetizers",
+    "image": "category-salads-appetizers",
+    "coverCard": "baladi-salad"
+  },
+  {
+    "order": 12,
+    "slug": "potato-cheese-packets",
+    "nameAr": "باكيت البطاطس والجبنة",
+    "nameEn": "Potato and cheese packets",
+    "image": "category-potato-cheese-packets",
+    "coverCard": "basket-fries"
+  },
+  {
+    "order": 13,
+    "slug": "omelette-boxes",
+    "nameAr": "علب البيض والأوميليت",
+    "nameEn": "Egg and omelette boxes",
+    "image": "category-omelette-boxes",
+    "coverCard": "box-omelette-pastrami"
+  },
+  {
+    "order": 14,
+    "slug": "sweets",
+    "nameAr": "ركن الحلو",
+    "nameEn": "Sweets",
+    "image": "category-sweets",
+    "coverCard": "dynamite-sweet"
+  },
+  {
+    "order": 15,
+    "slug": "drinks",
+    "nameAr": "المشروبات",
+    "nameEn": "Drinks",
+    "image": "category-drinks",
+    "coverCard": "tea"
+  }
+]

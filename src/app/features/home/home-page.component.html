@@ -47,12 +47,16 @@
     @for (c of categories(); track c.id; let i = $index) {
       <a class="cat" [routerLink]="['/menu', c.slug]" [appReveal]="i">
         <span class="cat__media">
-          @if (c.image) {
-            <img [src]="c.image.src" [attr.srcset]="c.image.srcset" sizes="200px" width="480" height="360" loading="lazy" decoding="async" alt="" />
-          } @else {
-            <span class="cat__pattern pattern-mashrabiya" aria-hidden="true"></span>
-            <span class="cat__icon"><app-icon [name]="c.icon" [size]="30" /></span>
-          }
+          <img
+            [src]="c.picture.src"
+            [attr.srcset]="c.picture.srcset"
+            sizes="(max-width: 767px) 96px, 180px"
+            width="480"
+            height="480"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
         </span>
         <span class="cat__name">{{ c.name }}</span>
         <span class="cat__count">{{ c.count }} {{ ui.cart.items }}</span>
@@ -89,8 +93,11 @@
   </div>
 </section>
 
-<!-- 5 + 6. Adam meals, original menu -->
+<!-- 5. Adam meals -->
 <app-home-meals />
+
+<!-- 6. Full menu flyer -->
+<app-home-flyer />
 
 <!-- 7. How to order -->
 <section class="section section--tint">

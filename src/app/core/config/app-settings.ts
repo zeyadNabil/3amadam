@@ -9,6 +9,8 @@ export interface AppSettings {
   whatsAppNumber: string;
   /** Talabat link. On phones with the Talabat app installed, this https link opens the app. */
   talabatUrl: string;
+  /** Public site origin (no trailing slash), used for absolute share/OG URLs. Keep index.html in sync. */
+  siteUrl: string;
 }
 
 export const APP_SETTINGS: AppSettings = {
@@ -21,4 +23,5 @@ export const APP_SETTINGS: AppSettings = {
   whatsAppOrderEnabled: true,
   whatsAppNumber: '201037877887',
   talabatUrl: 'https://www.talabat.com/egypt',
+  siteUrl: 'https://3amadam.vercel.app',
 };

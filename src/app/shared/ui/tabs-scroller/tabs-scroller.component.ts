@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   afterRenderEffect,
+  computed,
   input,
   output,
   signal,
@@ -14,6 +15,8 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
 export interface TabItem {
   id: string;
   label: string;
+  /** Transparent picture shown above the label (turns the pills into small cards). */
+  image?: { src: string; srcset: string };
 }
 
 /** Horizontally sliding pill tabs with swipe scroll + arrow controls. */
@@ -32,15 +35,16 @@ export interface TabItem {
         <app-icon name="chevron-right" [size]="18" />
       </button>
 
-      <div class="tabs" role="tablist" #list (scroll)="onScroll()">
+      <div class="tabs" [class.tabs--media]="hasImages()" role="tablist" #list (scroll)="onScroll()">
         <span
           class="tabs__indicator"
           aria-hidden="true"
           [style.transform]="'translateX(' + indicator().x + 'px)'"
           [style.width.px]="indicator().w"
+          [style.height.px]="indicator().h || null"
           [class.is-ready]="indicator().w > 0"
         ></span>
-        @for (tab of tabs(); track tab.id) {
+        @for (tab of tabs(); track tab.id; let i = $index) {
           <button
             type="button"
             role="tab"
@@ -48,9 +52,23 @@ export interface TabItem {
             [attr.data-tab]="tab.id"
             [class.tabs__tab--active]="activeId() === tab.id"
             [attr.aria-selected]="activeId() === tab.id"
+            [style.--i]="i"
             (click)="tabChange.emit(tab.id)"
           >
-            {{ tab.label }}
+            @if (tab.image) {
+              <img
+                class="tabs__img"
+                [src]="tab.image.src"
+                [attr.srcset]="tab.image.srcset"
+                sizes="56px"
+                width="56"
+                height="56"
+                [attr.loading]="i < 6 ? 'eager' : 'lazy'"
+                decoding="async"
+                alt=""
+              />
+            }
+            <span class="tabs__label">{{ tab.label }}</span>
           </button>
         }
       </div>
@@ -158,11 +176,65 @@ export interface TabItem {
       background: transparent;
       color: var(--color-on-primary);
     }
+    .tabs--media .tabs__tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 96px;
+      padding: var(--space-1) var(--space-1) 6px;
+      border-radius: var(--radius-md);
+      white-space: normal;
+      animation: tab-in var(--duration-md) var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 40ms);
+      transition:
+        color var(--duration-sm) var(--ease-standard),
+        border-color var(--duration-sm) var(--ease-standard),
+        transform var(--duration-sm) var(--ease-out);
+    }
+    .tabs--media .tabs__tab:hover {
+      transform: translateY(-2px);
+    }
+    .tabs--media .tabs__tab--active,
+    .tabs--media .tabs__tab--active:hover {
+      color: var(--color-gold-200);
+    }
+    .tabs--media .tabs__indicator {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-gold-500);
+      background: color-mix(in srgb, var(--color-gold-500) 14%, var(--color-surface));
+      box-shadow: var(--shadow-gold-glow);
+    }
+    .tabs__img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+      pointer-events: none;
+    }
+    .tabs--media .tabs__label {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 12px;
+      line-height: 1.35;
+      text-align: center;
+    }
+    @keyframes tab-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       .tabs,
       .tabs__indicator.is-ready {
         scroll-behavior: auto;
         transition: none;
+      }
+      .tabs--media .tabs__tab {
+        animation: none;
       }
     }
   `,
@@ -174,7 +246,8 @@ export class TabsScrollerComponent {
   tabChange = output<string>();
 
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
-  readonly indicator = signal({ x: 0, w: 0 });
+  readonly hasImages = computed(() => this.tabs().some((t) => !!t.image));
+  readonly indicator = signal({ x: 0, w: 0, h: 0 });
   readonly canPrev = signal(false);
   readonly canNext = signal(false);
 
@@ -185,11 +258,11 @@ export class TabsScrollerComponent {
       const list = this.list().nativeElement;
       const tab = list.querySelector<HTMLElement>(`[data-tab="${id}"]`);
       if (!tab) {
-        this.indicator.set({ x: 0, w: 0 });
+        this.indicator.set({ x: 0, w: 0, h: 0 });
         this.updateNav();
         return;
       }
-      this.indicator.set({ x: tab.offsetLeft, w: tab.offsetWidth });
+      this.indicator.set({ x: tab.offsetLeft, w: tab.offsetWidth, h: tab.offsetHeight });
       const listRect = list.getBoundingClientRect();
       const tabRect = tab.getBoundingClientRect();
       const delta = tabRect.left + tabRect.width / 2 - (listRect.left + listRect.width / 2);

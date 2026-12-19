@@ -6,17 +6,59 @@
       <p>{{ ui.about.subtitle }}</p>
     </header>
 
-    <section class="about-story surface" appReveal="1">
-      <h2>{{ ui.about.storyTitle }}</h2>
+    <!-- Story -->
+    <section class="section">
+      <div class="story surface" appReveal>
+        <div class="story__mark">
+          <app-logo-mark [size]="150" [animated]="true" [eager]="true" />
+          <blockquote class="story__quote">
+            <app-icon name="quote" [size]="20" />
+            <p>{{ ui.about.quote }}</p>
+            <cite>{{ ui.about.quoteBy }}</cite>
+          </blockquote>
+        </div>
+        <div class="story__text">
+          <span class="eyebrow">{{ ui.about.storyEyebrow }}</span>
+          <h2>{{ ui.about.storyTitle }}</h2>
+          @for (p of ui.about.story; track p) {
+            <p class="muted">{{ p }}</p>
+          }
+        </div>
+      </div>
     </section>
 
-    <section class="about-values" appReveal="2">
-      <h2 class="about-values__title">{{ ui.about.valuesTitle }}</h2>
-      <div class="about-values__grid">
+    <!-- Stats -->
+    <section class="stats" [attr.aria-label]="ui.about.statsTitle">
+      @for (s of stats(); track s.label; let i = $index) {
+        <div class="stat" [appReveal]="i">
+          <strong class="stat__value">
+            @if (menu.loaded()) {
+              <span [appCountUp]="s.value">{{ s.value }}</span>
+            } @else {
+              <span>0</span>
+            }
+            @if (s.currency) {
+              <small>{{ ui.common.currency }}</small>
+            }
+          </strong>
+          <span class="stat__label">{{ s.label }}</span>
+        </div>
+      }
+    </section>
+
+    <!-- Values -->
+    <section class="section">
+      <header class="section-head section-head--center" appReveal>
+        <div>
+          <span class="eyebrow">{{ ui.about.valuesHint }}</span>
+          <h2>{{ ui.about.valuesTitle }}</h2>
+        </div>
+      </header>
+      <div class="info-grid">
         @for (v of ui.about.values; track v.title; let i = $index) {
-          <article class="value-card" [appReveal]="i + 3">
-            <span class="value-card__icon" aria-hidden="true">
-              <app-icon [name]="valueIcon(i)" [size]="28" />
+          <article class="info-card" [appReveal]="i % 3">
+            <span class="info-card__icon" aria-hidden="true">
+              <app-icon [name]="valueIcons[i]" [size]="26" />
             </span>
             <h3>{{ v.title }}</h3>
             <p>{{ v.text }}</p>
@@ -25,15 +67,82 @@
       </div>
     </section>
 
-    <section class="about-gallery" appReveal="6">
-      <h2>{{ ui.about.galleryTitle }}</h2>
-      <div class="about-gallery__grid">
-        @for (n of gallerySlots; track n) {
-          <figure class="gallery-slot">
-            <span class="gallery-slot__pattern pattern-mashrabiya" aria-hidden="true"></span>
-            <app-icon class="gallery-slot__icon" name="image" [size]="32" />
-          </figure>
+    <!-- Kitchen -->
+    @if (kitchen().length) {
+      <section class="section">
+        <header class="section-head" appReveal>
+          <div>
+            <span class="eyebrow">{{ ui.about.galleryHint }}</span>
+            <h2>{{ ui.about.galleryTitle }}</h2>
+          </div>
+          <a routerLink="/menu" class="see-all">
+            {{ ui.about.galleryCta }} <app-icon name="arrow-left" [size]="16" />
+          </a>
+        </header>
+        <div class="kitchen">
+          @for (k of kitchen(); track k.slug; let i = $index) {
+            <a class="cat" [routerLink]="['/menu', k.slug]" [appReveal]="i % 3">
+              <span class="cat__media">
+                <img
+                  [src]="k.picture.src"
+                  [attr.srcset]="k.picture.srcset"
+                  sizes="(max-width: 767px) 120px, 150px"
+                  width="480"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                />
+              </span>
+              <span class="cat__name">{{ k.name }}</span>
+              <span class="cat__count">{{ k.count }} {{ ui.cart.items }}</span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Ways to order -->
+    <section class="section">
+      <header class="section-head section-head--center" appReveal>
+        <div>
+          <span class="eyebrow">{{ ui.about.orderHint }}</span>
+          <h2>{{ ui.about.orderTitle }}</h2>
+        </div>
+      </header>
+      <div class="info-grid">
+        @for (w of ui.about.orderWays; track w.title; let i = $index) {
+          <article class="info-card" [appReveal]="i">
+            <span class="info-card__icon" aria-hidden="true">
+              <app-icon [name]="orderIcons[i]" [size]="26" />
+            </span>
+            <h3>{{ w.title }}</h3>
+            <p>{{ w.text }}</p>
+          </article>
         }
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="section" appReveal>
+      <app-visit-card [title]="ui.about.visitTitle" />
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="cta gold-frame" appReveal>
+        <h2 class="shimmer-gold">{{ ui.about.ctaTitle }}</h2>
+        <p class="muted">{{ ui.about.ctaText }}</p>
+        <div class="cta__actions">
+          <a routerLink="/menu" class="ui-link-btn ui-link-btn--gold">
+            <app-icon name="bag" [size]="18" />
+            {{ ui.nav.orderNow }}
+          </a>
+          <a [href]="menuPdf" download class="ui-link-btn ui-link-btn--outline">
+            <app-icon name="file-earmark-pdf" [size]="18" />
+            {{ ui.flyer.downloadPdf }}
+          </a>
+        </div>
       </div>
     </section>
   </div>

@@ -18,15 +18,15 @@ import { MenuService } from '@core/services/menu.service';
 import { SeoService } from '@core/services/seo.service';
 import { StorageService } from '@core/services/storage.service';
 import { RevealDirective } from '@shared/motion/reveal.directive';
-import { categoryIcon } from '@shared/ui/category-visuals';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { EmptyStateComponent } from '@shared/ui/empty-state/empty-state.component';
-import { IconComponent, IconName } from '@shared/ui/icon/icon.component';
+import { IconComponent } from '@shared/ui/icon/icon.component';
 import { ProductCardComponent } from '@shared/ui/product-card/product-card.component';
 import { SkeletonComponent } from '@shared/ui/skeleton/skeleton.component';
-import { TabsScrollerComponent } from '@shared/ui/tabs-scroller/tabs-scroller.component';
+import { TabItem, TabsScrollerComponent } from '@shared/ui/tabs-scroller/tabs-scroller.component';
 
 import { MENU_PAGE_SIZES, MENU_PAGES, menuPageSrc, menuPageSrcset } from '@core/data/menu-pages.data';
+import { resolveCategoryImage } from '@core/data/product-images';
 
 import { MenuLightboxComponent } from './menu-lightbox.component';
 
@@ -68,11 +68,11 @@ export class MenuPageComponent implements OnInit {
   readonly lightboxOpen = signal(false);
   readonly lightboxIndex = signal(0);
 
-  readonly tabs = computed(() =>
+  readonly tabs = computed<TabItem[]>(() =>
     this.menu.categories().map((c) => ({
       id: c.id,
       label: c.name,
-      icon: categoryIcon(c.id) as IconName,
+      image: resolveCategoryImage(c.id),
     })),
   );
 
@@ -91,7 +91,7 @@ export class MenuPageComponent implements OnInit {
     return this.menu
       .categories()
       .filter((c) => map.has(c.id))
-      .map((c) => ({ category: c, products: map.get(c.id) ?? [], icon: categoryIcon(c.id) }));
+      .map((c) => ({ category: c, products: map.get(c.id) ?? [], image: resolveCategoryImage(c.id) }));
   });
 
   ngOnInit(): void {
@@ -206,10 +206,6 @@ export class MenuPageComponent implements OnInit {
 
   private readInitialView(): MenuView {
     const fromUrl = this.route.snapshot.queryParamMap.get('view');
-    if (fromUrl === 'original' || fromUrl === 'cards') {
-      return fromUrl;
-    }
-    const stored = this.storage.getItem(STORAGE_KEYS.menuView);
-    return stored === 'original' ? 'original' : 'cards';
+    return fromUrl === 'original' ? 'original' : 'cards';
   }
 }

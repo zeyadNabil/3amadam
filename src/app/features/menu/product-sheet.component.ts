@@ -7,7 +7,10 @@ import {
   signal,
 } from '@angular/core';
 
+import { NgTemplateOutlet } from '@angular/common';
+
 import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { resolveProductImage } from '@core/data/product-images';
 import { Product } from '@core/models/product.model';
 import { Variant } from '@core/models/variant.model';
 import { CartService } from '@core/services/cart.service';
@@ -34,6 +37,7 @@ import { ProductSheetService } from './product-sheet.service';
     PriceComponent,
     TextareaComponent,
     ReactiveFormsModule,
+    NgTemplateOutlet,
   ],
   templateUrl: './product-sheet.component.html',
   styleUrl: './product-sheet.component.scss',
@@ -50,6 +54,10 @@ export class ProductSheetComponent {
   readonly selectedVariantId = signal<string | null>(null);
 
   readonly product = computed(() => this.sheet.product());
+  readonly image = computed(() => {
+    const p = this.product();
+    return p ? resolveProductImage(p) : null;
+  });
   readonly lineTotal = computed(() => {
     const p = this.product();
     if (!p) {

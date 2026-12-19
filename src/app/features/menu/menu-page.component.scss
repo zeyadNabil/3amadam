@@ -97,7 +97,14 @@
 
 .cat-section {
   padding-block: var(--space-5);
-  scroll-margin-top: calc(var(--header-height) + 64px);
+  scroll-margin-top: calc(var(--header-height) + 120px);
+}
+
+.cat-section__img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
 }
 
 .cat-section__head {

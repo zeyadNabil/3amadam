@@ -1,0 +1,113 @@
+:host {
+  display: block;
+}
+
+.flyer {
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  border-radius: 24px;
+  border: 1px solid var(--color-border);
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(240, 167, 27, 0.12), transparent 60%),
+    var(--color-surface);
+
+  @media (min-width: 900px) {
+    grid-template-columns: 40% minmax(0, 1fr);
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+}
+
+.flyer__cover {
+  display: block;
+  justify-self: center;
+  width: min(100%, 420px);
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-gold-600);
+  background: var(--color-black-900);
+  box-shadow: var(--shadow-lg);
+  cursor: zoom-in;
+  transition:
+    transform var(--duration-md) var(--ease-out),
+    box-shadow var(--duration-md) var(--ease-standard);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg), var(--shadow-gold-glow);
+  }
+
+  @media (min-width: 900px) {
+    width: 100%;
+  }
+}
+
+.flyer__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+  }
+}
+
+.flyer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+
+  .ui-link-btn {
+    cursor: pointer;
+  }
+}
+
+.flyer__share {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: color var(--duration-sm);
+
+  &:hover {
+    color: var(--color-gold-200);
+  }
+}
+
+@media (max-width: 575px) {
+  .flyer__actions {
+    width: 100%;
+
+    .ui-link-btn {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flyer__cover {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}

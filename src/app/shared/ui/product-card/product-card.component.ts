@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 
 import { UI_TEXT } from '@core/constants/ui-text.ar';
-import { resolveProductImage } from '@core/data/product-images';
+import { resolveCategoryImage, resolveProductImage } from '@core/data/product-images';
 import { Product, hasSinglePrice } from '@core/models/product.model';
 import { CartService } from '@core/services/cart.service';
 import { ProductSheetService } from '@features/menu/product-sheet.service';
@@ -18,7 +18,6 @@ import { CartAnchorService } from '@shared/motion/cart-anchor.service';
 import { MotionService } from '@shared/motion/motion.service';
 import { EgpCurrencyPipe } from '@shared/pipes/egp-currency.pipe';
 import { BadgeComponent } from '@shared/ui/badge/badge.component';
-import { categoryIcon } from '@shared/ui/category-visuals';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 import { QuantityStepperComponent } from '@shared/ui/quantity-stepper/quantity-stepper.component';
 import { ToastService } from '@shared/ui/toast/toast.service';
@@ -52,8 +51,13 @@ export class ProductCardComponent {
   readonly imageLoaded = signal(false);
   readonly imageFailed = signal(false);
 
-  readonly image = computed(() => resolveProductImage(this.product()));
-  readonly icon = computed(() => categoryIcon(this.product().categoryId));
+  private readonly useCategoryImage = signal(false);
+
+  readonly image = computed(() =>
+    this.useCategoryImage()
+      ? resolveCategoryImage(this.product().categoryId)
+      : resolveProductImage(this.product()),
+  );
   readonly single = computed(() => hasSinglePrice(this.product()));
   readonly price = computed(() => {
     const p = this.product();
@@ -83,7 +87,11 @@ export class ProductCardComponent {
     }
     this.cart.add({ product: p, quantity: 1 });
     const from = this.media()?.nativeElement ?? (event.currentTarget as HTMLElement);
-    this.motion.flyToCart(from, this.anchors.current(), this.imageLoaded() ? this.image()?.src : null);
+    this.motion.flyToCart(
+      from,
+      this.anchors.current(),
+      this.imageLoaded() && !this.imageFailed() ? this.image().src : null,
+    );
     this.toast.show(`${UI_TEXT.menu.added}: ${p.name}`);
   }
 
@@ -92,6 +100,15 @@ export class ProductCardComponent {
     if (line) {
       this.cart.updateQuantity(line.key, quantity);
     }
+  }
+
+  onImageError(): void {
+    if (this.image().isFallback) {
+      this.imageFailed.set(true);
+      this.imageLoaded.set(true);
+      return;
+    }
+    this.useCategoryImage.set(true);
   }
 
   openDetails(): void {

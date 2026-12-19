@@ -1,0 +1,58 @@
+<section class="section container">
+  <div class="flyer" appReveal>
+    <button
+      type="button"
+      class="flyer__cover"
+      [attr.aria-label]="ui.flyer.open"
+      (click)="viewerOpen.set(true)"
+    >
+      <img
+        [src]="coverSrc"
+        [attr.srcset]="coverSrcset"
+        sizes="(min-width:900px) 40vw, 90vw"
+        [width]="flyer.cover.width"
+        [height]="flyer.cover.height"
+        loading="lazy"
+        decoding="async"
+        [alt]="flyer.cover.titleAr"
+      />
+    </button>
+
+    <div class="flyer__text">
+      <span class="eyebrow">{{ ui.flyer.eyebrow }}</span>
+      <h2>{{ flyer.menu.titleAr }}</h2>
+      <p class="muted">{{ ui.flyer.line }}</p>
+      <div class="flyer__actions">
+        <button type="button" class="ui-link-btn ui-link-btn--gold" (click)="viewerOpen.set(true)">
+          <app-icon name="zoom-in" [size]="18" />
+          {{ ui.flyer.open }}
+        </button>
+        <a class="ui-link-btn ui-link-btn--outline" [href]="flyer.pdf" download>
+          <app-icon name="file-earmark-pdf" [size]="18" />
+          {{ ui.flyer.downloadPdf }}
+        </a>
+        <a routerLink="/menu" class="ui-link-btn ui-link-btn--outline">
+          <app-icon name="grid" [size]="18" />
+          {{ ui.flyer.browseSections }}
+        </a>
+      </div>
+      <button type="button" class="flyer__share" (click)="share()">
+        <app-icon name="whatsapp" [size]="16" />
+        {{ ui.flyer.share }}
+      </button>
+    </div>
+  </div>
+</section>
+
+@if (viewerOpen()) {
+  <app-zoom-viewer
+    [src]="menuSrc"
+    [hiResSrc]="menuHiResSrc"
+    [width]="flyer.menu.width"
+    [height]="flyer.menu.height"
+    [label]="flyer.menu.titleAr"
+    [downloadHref]="flyer.pdf"
+    [shareable]="true"
+    (closed)="viewerOpen.set(false)"
+  />
+}

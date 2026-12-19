@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { FLYER } from '@core/data/flyer.data';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 import { LogoMarkComponent } from '@shared/ui/logo-mark/logo-mark.component';
@@ -18,6 +19,7 @@ export class FooterComponent {
   readonly ui = UI_TEXT;
   readonly settings = inject(APP_SETTINGS_TOKEN);
   readonly year = new Date().getFullYear();
+  readonly menuPdf = FLYER.pdf;
 
   readonly pages = [
     { path: '/', label: UI_TEXT.nav.home },

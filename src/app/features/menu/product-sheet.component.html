@@ -1,6 +1,7 @@
 @if (product(); as p) {
   @if (sheet.isMobile()) {
     <app-bottom-sheet [title]="p.name" (dismissed)="sheet.close()">
+      <ng-container *ngTemplateOutlet="photo" />
       @if (p.description) {
         <p class="desc">{{ p.description }}</p>
       }
@@ -24,6 +25,7 @@
     </app-bottom-sheet>
   } @else {
     <app-modal [title]="p.name" (dismissed)="sheet.close()">
+      <ng-container *ngTemplateOutlet="photo" />
       @if (p.description) {
         <p class="desc">{{ p.description }}</p>
       }
@@ -46,4 +48,20 @@
       </footer>
     </app-modal>
   }
+
+  <ng-template #photo>
+    @if (image(); as img) {
+      <span class="photo">
+        <img
+          [src]="img.src"
+          [attr.srcset]="img.srcset"
+          sizes="(max-width: 767px) 60vw, 320px"
+          width="800"
+          height="800"
+          decoding="async"
+          [alt]="p.name"
+        />
+      </span>
+    }
+  </ng-template>
 }

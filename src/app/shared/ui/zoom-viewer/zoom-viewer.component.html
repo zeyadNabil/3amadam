@@ -1,0 +1,76 @@
+<div
+  class="zv"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="label()"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
+  animate.enter="zv-enter"
+  animate.leave="zv-leave"
+>
+  <header class="zv__bar">
+    <button type="button" class="zv__btn" [attr.aria-label]="ui.common.close" (click)="closed.emit()">
+      <app-icon name="x-lg" [size]="20" />
+    </button>
+    <span class="zv__title">{{ label() }}</span>
+    <span class="zv__pct" aria-live="polite">{{ percent() }}%</span>
+    <div class="zv__tools">
+      <button
+        type="button"
+        class="zv__btn"
+        [attr.aria-label]="ui.flyer.zoomIn"
+        [disabled]="scale() >= maxScale"
+        (click)="zoomIn()"
+      >
+        <app-icon name="zoom-in" [size]="20" />
+      </button>
+      <button
+        type="button"
+        class="zv__btn"
+        [attr.aria-label]="ui.flyer.zoomOut"
+        [disabled]="scale() <= minScale"
+        (click)="zoomOut()"
+      >
+        <app-icon name="zoom-out" [size]="20" />
+      </button>
+      <button type="button" class="zv__btn" [attr.aria-label]="ui.flyer.reset" (click)="reset()">
+        <app-icon name="arrow-counterclockwise" [size]="20" />
+      </button>
+      @if (downloadHref(); as href) {
+        <a class="zv__btn" [href]="href" download [attr.aria-label]="ui.flyer.downloadPdf">
+          <app-icon name="download" [size]="20" />
+        </a>
+      }
+      @if (shareable()) {
+        <button type="button" class="zv__btn" [attr.aria-label]="ui.flyer.share" (click)="share()">
+          <app-icon name="share" [size]="20" />
+        </button>
+      }
+    </div>
+  </header>
+
+  <div
+    #stage
+    class="zv__stage"
+    [class.is-dragging]="dragging()"
+    [class.is-zoomed]="scale() > 1"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+    (wheel)="onWheel($event)"
+  >
+    <img
+      class="zv__img"
+      [src]="currentSrc()"
+      [width]="width()"
+      [height]="height()"
+      [style.width.px]="fit().w"
+      [style.height.px]="fit().h"
+      [style.transform]="transform()"
+      draggable="false"
+      decoding="async"
+      [alt]="label()"
+    />
+  </div>
+</div>

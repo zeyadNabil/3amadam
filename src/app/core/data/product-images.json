@@ -1,0 +1,992 @@
+[
+  {
+    "slug": "foul-plain",
+    "category": "foul-sandwiches",
+    "coversMenuItems": "فول عادي، زيت حار، زيت زيتون، ليمون معصفر، بالصلصة",
+    "files": {
+      "240": "webp/foul-plain-240.webp",
+      "480": "webp/foul-plain-480.webp",
+      "800": "webp/foul-plain-800.webp"
+    }
+  },
+  {
+    "slug": "foul-butter",
+    "category": "foul-sandwiches",
+    "coversMenuItems": "فول بالزبدة، بالسمنة البلدي",
+    "files": {
+      "240": "webp/foul-butter-240.webp",
+      "480": "webp/foul-butter-480.webp",
+      "800": "webp/foul-butter-800.webp"
+    }
+  },
+  {
+    "slug": "foul-alexandrani",
+    "category": "foul-sandwiches",
+    "coversMenuItems": "فول اسكندراني، سبيشيال",
+    "files": {
+      "240": "webp/foul-alexandrani-240.webp",
+      "480": "webp/foul-alexandrani-480.webp",
+      "800": "webp/foul-alexandrani-800.webp"
+    }
+  },
+  {
+    "slug": "foul-sausage",
+    "category": "foul-sandwiches",
+    "coversMenuItems": "فول بالسجق",
+    "files": {
+      "240": "webp/foul-sausage-240.webp",
+      "480": "webp/foul-sausage-480.webp",
+      "800": "webp/foul-sausage-800.webp"
+    }
+  },
+  {
+    "slug": "foul-pastrami",
+    "category": "foul-sandwiches",
+    "coversMenuItems": "فول بالبسطرمة",
+    "files": {
+      "240": "webp/foul-pastrami-240.webp",
+      "480": "webp/foul-pastrami-480.webp",
+      "800": "webp/foul-pastrami-800.webp"
+    }
+  },
+  {
+    "slug": "foul-egg",
+    "category": "foul-sandwiches",
+    "coversMenuItems": "فول بالبيض المسلوق، المقلي",
+    "files": {
+      "240": "webp/foul-egg-240.webp",
+      "480": "webp/foul-egg-480.webp",
+      "800": "webp/foul-egg-800.webp"
+    }
+  },
+  {
+    "slug": "foul-falafel",
+    "category": "foul-sandwiches",
+    "coversMenuItems": "فول على فلافل",
+    "files": {
+      "240": "webp/foul-falafel-240.webp",
+      "480": "webp/foul-falafel-480.webp",
+      "800": "webp/foul-falafel-800.webp"
+    }
+  },
+  {
+    "slug": "foul-dynamite",
+    "category": "foul-sandwiches",
+    "coversMenuItems": "فول ديناميت",
+    "files": {
+      "240": "webp/foul-dynamite-240.webp",
+      "480": "webp/foul-dynamite-480.webp",
+      "800": "webp/foul-dynamite-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-plain",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل عادية",
+    "files": {
+      "240": "webp/falafel-plain-240.webp",
+      "480": "webp/falafel-plain-480.webp",
+      "800": "webp/falafel-plain-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-stuffed",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل محشية",
+    "files": {
+      "240": "webp/falafel-stuffed-240.webp",
+      "480": "webp/falafel-stuffed-480.webp",
+      "800": "webp/falafel-stuffed-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-alexandrani",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل اسكندراني، بالليمون المعصفر",
+    "files": {
+      "240": "webp/falafel-alexandrani-240.webp",
+      "480": "webp/falafel-alexandrani-480.webp",
+      "800": "webp/falafel-alexandrani-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-kiri",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل كيري",
+    "files": {
+      "240": "webp/falafel-kiri-240.webp",
+      "480": "webp/falafel-kiri-480.webp",
+      "800": "webp/falafel-kiri-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-pastrami",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل بالبسطرمة",
+    "files": {
+      "240": "webp/falafel-pastrami-240.webp",
+      "480": "webp/falafel-pastrami-480.webp",
+      "800": "webp/falafel-pastrami-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-pastrami-kiri",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل بسطرمة وكيري",
+    "files": {
+      "240": "webp/falafel-pastrami-kiri-240.webp",
+      "480": "webp/falafel-pastrami-kiri-480.webp",
+      "800": "webp/falafel-pastrami-kiri-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-mixcheese",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل مكس جبن، بالجبنة الرومي",
+    "files": {
+      "240": "webp/falafel-mixcheese-240.webp",
+      "480": "webp/falafel-mixcheese-480.webp",
+      "800": "webp/falafel-mixcheese-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-baba-eggplant",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل بابا غنوج، بالباذنجان",
+    "files": {
+      "240": "webp/falafel-baba-eggplant-240.webp",
+      "480": "webp/falafel-baba-eggplant-480.webp",
+      "800": "webp/falafel-baba-eggplant-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-tahaibesh",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل تحابيش",
+    "files": {
+      "240": "webp/falafel-tahaibesh-240.webp",
+      "480": "webp/falafel-tahaibesh-480.webp",
+      "800": "webp/falafel-tahaibesh-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-egg",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل بيض مسلوق، بيض مقلي",
+    "files": {
+      "240": "webp/falafel-egg-240.webp",
+      "480": "webp/falafel-egg-480.webp",
+      "800": "webp/falafel-egg-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-potato",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "فلافل بالبطاطس",
+    "files": {
+      "240": "webp/falafel-potato-240.webp",
+      "480": "webp/falafel-potato-480.webp",
+      "800": "webp/falafel-potato-800.webp"
+    }
+  },
+  {
+    "slug": "falafel-ajja",
+    "category": "falafel-sandwiches",
+    "coversMenuItems": "عجة بلدي، فلافل عين كتكوت",
+    "files": {
+      "240": "webp/falafel-ajja-240.webp",
+      "480": "webp/falafel-ajja-480.webp",
+      "800": "webp/falafel-ajja-800.webp"
+    }
+  },
+  {
+    "slug": "potato-fries",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس صوابع، صوابع كاتشب وماينيز",
+    "files": {
+      "240": "webp/potato-fries-240.webp",
+      "480": "webp/potato-fries-480.webp",
+      "800": "webp/potato-fries-800.webp"
+    }
+  },
+  {
+    "slug": "potato-mashed",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس مهروسة، مهروسة بالجبنة الرومي، بالبيض",
+    "files": {
+      "240": "webp/potato-mashed-240.webp",
+      "480": "webp/potato-mashed-480.webp",
+      "800": "webp/potato-mashed-800.webp"
+    }
+  },
+  {
+    "slug": "potato-chips",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس شيبسي",
+    "files": {
+      "240": "webp/potato-chips-240.webp",
+      "480": "webp/potato-chips-480.webp",
+      "800": "webp/potato-chips-800.webp"
+    }
+  },
+  {
+    "slug": "potato-cheddar",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس صوابع بصوص الشيدر",
+    "files": {
+      "240": "webp/potato-cheddar-240.webp",
+      "480": "webp/potato-cheddar-480.webp",
+      "800": "webp/potato-cheddar-800.webp"
+    }
+  },
+  {
+    "slug": "potato-roumi",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس صوابع بالجبنة الرومي، المقلية",
+    "files": {
+      "240": "webp/potato-roumi-240.webp",
+      "480": "webp/potato-roumi-480.webp",
+      "800": "webp/potato-roumi-800.webp"
+    }
+  },
+  {
+    "slug": "potato-kiri",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس صوابع بالجبنة الكيري",
+    "files": {
+      "240": "webp/potato-kiri-240.webp",
+      "480": "webp/potato-kiri-480.webp",
+      "800": "webp/potato-kiri-800.webp"
+    }
+  },
+  {
+    "slug": "potato-mozzarella",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس صوابع بالموتزاريلا",
+    "files": {
+      "240": "webp/potato-mozzarella-240.webp",
+      "480": "webp/potato-mozzarella-480.webp",
+      "800": "webp/potato-mozzarella-800.webp"
+    }
+  },
+  {
+    "slug": "potato-egg",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس صوابع بالبيض المسلوق، المقلي",
+    "files": {
+      "240": "webp/potato-egg-240.webp",
+      "480": "webp/potato-egg-480.webp",
+      "800": "webp/potato-egg-800.webp"
+    }
+  },
+  {
+    "slug": "potato-eggplant-baba",
+    "category": "potato-sandwiches",
+    "coversMenuItems": "بطاطس صوابع بالباذنجان، بالبابا غنوج",
+    "files": {
+      "240": "webp/potato-eggplant-baba-240.webp",
+      "480": "webp/potato-eggplant-baba-480.webp",
+      "800": "webp/potato-eggplant-baba-800.webp"
+    }
+  },
+  {
+    "slug": "egg-boiled",
+    "category": "egg-omelette-sandwiches",
+    "coversMenuItems": "بيض مسلوق (سندوتش)",
+    "files": {
+      "240": "webp/egg-boiled-240.webp",
+      "480": "webp/egg-boiled-480.webp",
+      "800": "webp/egg-boiled-800.webp"
+    }
+  },
+  {
+    "slug": "omelette-plain",
+    "category": "egg-omelette-sandwiches",
+    "coversMenuItems": "أومليت سادة",
+    "files": {
+      "240": "webp/omelette-plain-240.webp",
+      "480": "webp/omelette-plain-480.webp",
+      "800": "webp/omelette-plain-800.webp"
+    }
+  },
+  {
+    "slug": "omelette-pastrami",
+    "category": "egg-omelette-sandwiches",
+    "coversMenuItems": "أومليت بسطرمة، اسكندراني بالبسطرمة",
+    "files": {
+      "240": "webp/omelette-pastrami-240.webp",
+      "480": "webp/omelette-pastrami-480.webp",
+      "800": "webp/omelette-pastrami-800.webp"
+    }
+  },
+  {
+    "slug": "omelette-sausage",
+    "category": "egg-omelette-sandwiches",
+    "coversMenuItems": "أومليت بالسجق",
+    "files": {
+      "240": "webp/omelette-sausage-240.webp",
+      "480": "webp/omelette-sausage-480.webp",
+      "800": "webp/omelette-sausage-800.webp"
+    }
+  },
+  {
+    "slug": "omelette-cheese",
+    "category": "egg-omelette-sandwiches",
+    "coversMenuItems": "أومليت بالجبنة الرومي، كيري",
+    "files": {
+      "240": "webp/omelette-cheese-240.webp",
+      "480": "webp/omelette-cheese-480.webp",
+      "800": "webp/omelette-cheese-800.webp"
+    }
+  },
+  {
+    "slug": "omelette-pizza",
+    "category": "egg-omelette-sandwiches",
+    "coversMenuItems": "أومليت بيتزا",
+    "files": {
+      "240": "webp/omelette-pizza-240.webp",
+      "480": "webp/omelette-pizza-480.webp",
+      "800": "webp/omelette-pizza-800.webp"
+    }
+  },
+  {
+    "slug": "shakshouka",
+    "category": "egg-omelette-sandwiches",
+    "coversMenuItems": "شكشوكة (سندوتش)",
+    "files": {
+      "240": "webp/shakshouka-240.webp",
+      "480": "webp/shakshouka-480.webp",
+      "800": "webp/shakshouka-800.webp"
+    }
+  },
+  {
+    "slug": "mix-moussaka-eggplant",
+    "category": "mix-sandwiches",
+    "coversMenuItems": "مسقعة، باذنجان (مكس)",
+    "files": {
+      "240": "webp/mix-moussaka-eggplant-240.webp",
+      "480": "webp/mix-moussaka-eggplant-480.webp",
+      "800": "webp/mix-moussaka-eggplant-800.webp"
+    }
+  },
+  {
+    "slug": "mix-tomato-cheese",
+    "category": "mix-sandwiches",
+    "coversMenuItems": "جبنة قريش بالطماطم، جبنة قديمة بالطماطم",
+    "files": {
+      "240": "webp/mix-tomato-cheese-240.webp",
+      "480": "webp/mix-tomato-cheese-480.webp",
+      "800": "webp/mix-tomato-cheese-800.webp"
+    }
+  },
+  {
+    "slug": "mix-fried-cheese",
+    "category": "mix-sandwiches",
+    "coversMenuItems": "جبنة مقلية (مكس)",
+    "files": {
+      "240": "webp/mix-fried-cheese-240.webp",
+      "480": "webp/mix-fried-cheese-480.webp",
+      "800": "webp/mix-fried-cheese-800.webp"
+    }
+  },
+  {
+    "slug": "disc-plain",
+    "category": "falafel-discs",
+    "coversMenuItems": "قرص فلافل عادي، كبير",
+    "files": {
+      "240": "webp/disc-plain-240.webp",
+      "480": "webp/disc-plain-480.webp",
+      "800": "webp/disc-plain-800.webp"
+    }
+  },
+  {
+    "slug": "disc-stuffed",
+    "category": "falafel-discs",
+    "coversMenuItems": "قرص فلافل محشية",
+    "files": {
+      "240": "webp/disc-stuffed-240.webp",
+      "480": "webp/disc-stuffed-480.webp",
+      "800": "webp/disc-stuffed-800.webp"
+    }
+  },
+  {
+    "slug": "disc-loaded",
+    "category": "falafel-discs",
+    "coversMenuItems": "قرص فلافل بسطرمة، كيري، كيري وبسطرمة، بالجبنة الرومي",
+    "files": {
+      "240": "webp/disc-loaded-240.webp",
+      "480": "webp/disc-loaded-480.webp",
+      "800": "webp/disc-loaded-800.webp"
+    }
+  },
+  {
+    "slug": "disc-lemon-alex",
+    "category": "falafel-discs",
+    "coversMenuItems": "قرص فلافل ليمون معصفر، اسكندراني",
+    "files": {
+      "240": "webp/disc-lemon-alex-240.webp",
+      "480": "webp/disc-lemon-alex-480.webp",
+      "800": "webp/disc-lemon-alex-800.webp"
+    }
+  },
+  {
+    "slug": "ajja-disc",
+    "category": "falafel-discs",
+    "coversMenuItems": "قرص عجة بيضة واحدة، 2 بيضة",
+    "files": {
+      "240": "webp/ajja-disc-240.webp",
+      "480": "webp/ajja-disc-480.webp",
+      "800": "webp/ajja-disc-800.webp"
+    }
+  },
+  {
+    "slug": "liver-alexandrani",
+    "category": "meat-chicken-sandwiches",
+    "coversMenuItems": "كبدة اسكندراني",
+    "files": {
+      "240": "webp/liver-alexandrani-240.webp",
+      "480": "webp/liver-alexandrani-480.webp",
+      "800": "webp/liver-alexandrani-800.webp"
+    }
+  },
+  {
+    "slug": "sausage-sandwich",
+    "category": "meat-chicken-sandwiches",
+    "coversMenuItems": "سجق",
+    "files": {
+      "240": "webp/sausage-sandwich-240.webp",
+      "480": "webp/sausage-sandwich-480.webp",
+      "800": "webp/sausage-sandwich-800.webp"
+    }
+  },
+  {
+    "slug": "kofta-sandwich",
+    "category": "meat-chicken-sandwiches",
+    "coversMenuItems": "كفتة",
+    "files": {
+      "240": "webp/kofta-sandwich-240.webp",
+      "480": "webp/kofta-sandwich-480.webp",
+      "800": "webp/kofta-sandwich-800.webp"
+    }
+  },
+  {
+    "slug": "chicken-strips",
+    "category": "meat-chicken-sandwiches",
+    "coversMenuItems": "دجاج ستريبس",
+    "files": {
+      "240": "webp/chicken-strips-240.webp",
+      "480": "webp/chicken-strips-480.webp",
+      "800": "webp/chicken-strips-800.webp"
+    }
+  },
+  {
+    "slug": "hawawshi",
+    "category": "meat-chicken-sandwiches",
+    "coversMenuItems": "حواوشي رغيف بلدي",
+    "files": {
+      "240": "webp/hawawshi-240.webp",
+      "480": "webp/hawawshi-480.webp",
+      "800": "webp/hawawshi-800.webp"
+    }
+  },
+  {
+    "slug": "roll-falafel",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول فلافل، بالبطاطس",
+    "files": {
+      "240": "webp/roll-falafel-240.webp",
+      "480": "webp/roll-falafel-480.webp",
+      "800": "webp/roll-falafel-800.webp"
+    }
+  },
+  {
+    "slug": "roll-falafel-egg",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول فلافل بالبيض المقلي، المسلوق",
+    "files": {
+      "240": "webp/roll-falafel-egg-240.webp",
+      "480": "webp/roll-falafel-egg-480.webp",
+      "800": "webp/roll-falafel-egg-800.webp"
+    }
+  },
+  {
+    "slug": "roll-falafel-kiri",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول فلافل كيري",
+    "files": {
+      "240": "webp/roll-falafel-kiri-240.webp",
+      "480": "webp/roll-falafel-kiri-480.webp",
+      "800": "webp/roll-falafel-kiri-800.webp"
+    }
+  },
+  {
+    "slug": "roll-falafel-pastrami",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول فلافل بسطرمة، بسطرمة وكيري",
+    "files": {
+      "240": "webp/roll-falafel-pastrami-240.webp",
+      "480": "webp/roll-falafel-pastrami-480.webp",
+      "800": "webp/roll-falafel-pastrami-800.webp"
+    }
+  },
+  {
+    "slug": "roll-omelette-plain",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول أومليت سادة",
+    "files": {
+      "240": "webp/roll-omelette-plain-240.webp",
+      "480": "webp/roll-omelette-plain-480.webp",
+      "800": "webp/roll-omelette-plain-800.webp"
+    }
+  },
+  {
+    "slug": "roll-omelette-pastrami",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول أومليت بالبسطرمة",
+    "files": {
+      "240": "webp/roll-omelette-pastrami-240.webp",
+      "480": "webp/roll-omelette-pastrami-480.webp",
+      "800": "webp/roll-omelette-pastrami-800.webp"
+    }
+  },
+  {
+    "slug": "roll-potato-syrian",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول بطاطس سوري",
+    "files": {
+      "240": "webp/roll-potato-syrian-240.webp",
+      "480": "webp/roll-potato-syrian-480.webp",
+      "800": "webp/roll-potato-syrian-800.webp"
+    }
+  },
+  {
+    "slug": "roll-potato-egg",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول بطاطس بالبيض",
+    "files": {
+      "240": "webp/roll-potato-egg-240.webp",
+      "480": "webp/roll-potato-egg-480.webp",
+      "800": "webp/roll-potato-egg-800.webp"
+    }
+  },
+  {
+    "slug": "roll-potato-mixcheese",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول بطاطس مكس جبن",
+    "files": {
+      "240": "webp/roll-potato-mixcheese-240.webp",
+      "480": "webp/roll-potato-mixcheese-480.webp",
+      "800": "webp/roll-potato-mixcheese-800.webp"
+    }
+  },
+  {
+    "slug": "roll-potato-cheddar",
+    "category": "grill-rolls",
+    "coversMenuItems": "رول بطاطس بصوص الشيدر",
+    "files": {
+      "240": "webp/roll-potato-cheddar-240.webp",
+      "480": "webp/roll-potato-cheddar-480.webp",
+      "800": "webp/roll-potato-cheddar-800.webp"
+    }
+  },
+  {
+    "slug": "pasta-liver",
+    "category": "pasta",
+    "coversMenuItems": "مكرونة بالكبدة",
+    "files": {
+      "240": "webp/pasta-liver-240.webp",
+      "480": "webp/pasta-liver-480.webp",
+      "800": "webp/pasta-liver-800.webp"
+    }
+  },
+  {
+    "slug": "pasta-kofta",
+    "category": "pasta",
+    "coversMenuItems": "مكرونة بالكفتة",
+    "files": {
+      "240": "webp/pasta-kofta-240.webp",
+      "480": "webp/pasta-kofta-480.webp",
+      "800": "webp/pasta-kofta-800.webp"
+    }
+  },
+  {
+    "slug": "pasta-sausage",
+    "category": "pasta",
+    "coversMenuItems": "مكرونة بالسجق",
+    "files": {
+      "240": "webp/pasta-sausage-240.webp",
+      "480": "webp/pasta-sausage-480.webp",
+      "800": "webp/pasta-sausage-800.webp"
+    }
+  },
+  {
+    "slug": "pasta-chicken-strips",
+    "category": "pasta",
+    "coversMenuItems": "مكرونة بالدجاج الستريبس",
+    "files": {
+      "240": "webp/pasta-chicken-strips-240.webp",
+      "480": "webp/pasta-chicken-strips-480.webp",
+      "800": "webp/pasta-chicken-strips-800.webp"
+    }
+  },
+  {
+    "slug": "box-boiled-egg",
+    "category": "omelette-boxes",
+    "coversMenuItems": "علبة بيض مسلوق",
+    "files": {
+      "240": "webp/box-boiled-egg-240.webp",
+      "480": "webp/box-boiled-egg-480.webp",
+      "800": "webp/box-boiled-egg-800.webp"
+    }
+  },
+  {
+    "slug": "box-omelette-plain",
+    "category": "omelette-boxes",
+    "coversMenuItems": "علبة أومليت سادة",
+    "files": {
+      "240": "webp/box-omelette-plain-240.webp",
+      "480": "webp/box-omelette-plain-480.webp",
+      "800": "webp/box-omelette-plain-800.webp"
+    }
+  },
+  {
+    "slug": "box-omelette-pastrami",
+    "category": "omelette-boxes",
+    "coversMenuItems": "علبة أومليت بسطرمة، اسكندراني بالبسطرمة",
+    "files": {
+      "240": "webp/box-omelette-pastrami-240.webp",
+      "480": "webp/box-omelette-pastrami-480.webp",
+      "800": "webp/box-omelette-pastrami-800.webp"
+    }
+  },
+  {
+    "slug": "box-omelette-pizza",
+    "category": "omelette-boxes",
+    "coversMenuItems": "علبة أومليت بيتزا",
+    "files": {
+      "240": "webp/box-omelette-pizza-240.webp",
+      "480": "webp/box-omelette-pizza-480.webp",
+      "800": "webp/box-omelette-pizza-800.webp"
+    }
+  },
+  {
+    "slug": "box-omelette-cheese",
+    "category": "omelette-boxes",
+    "coversMenuItems": "علبة أومليت كيري، شيدر، رومي، مكس جبن",
+    "files": {
+      "240": "webp/box-omelette-cheese-240.webp",
+      "480": "webp/box-omelette-cheese-480.webp",
+      "800": "webp/box-omelette-cheese-800.webp"
+    }
+  },
+  {
+    "slug": "box-omelette-sausage",
+    "category": "omelette-boxes",
+    "coversMenuItems": "علبة أومليت سجق",
+    "files": {
+      "240": "webp/box-omelette-sausage-240.webp",
+      "480": "webp/box-omelette-sausage-480.webp",
+      "800": "webp/box-omelette-sausage-800.webp"
+    }
+  },
+  {
+    "slug": "box-omelette-3amadam",
+    "category": "omelette-boxes",
+    "coversMenuItems": "علبة أومليت عم آدم (تحقق من المكونات)",
+    "files": {
+      "240": "webp/box-omelette-3amadam-240.webp",
+      "480": "webp/box-omelette-3amadam-480.webp",
+      "800": "webp/box-omelette-3amadam-800.webp"
+    }
+  },
+  {
+    "slug": "moussaka",
+    "category": "salads-appetizers",
+    "coversMenuItems": "مسقعة",
+    "files": {
+      "240": "webp/moussaka-240.webp",
+      "480": "webp/moussaka-480.webp",
+      "800": "webp/moussaka-800.webp"
+    }
+  },
+  {
+    "slug": "shakshouka-dish",
+    "category": "salads-appetizers",
+    "coversMenuItems": "شكشوكة (طبق)",
+    "files": {
+      "240": "webp/shakshouka-dish-240.webp",
+      "480": "webp/shakshouka-dish-480.webp",
+      "800": "webp/shakshouka-dish-800.webp"
+    }
+  },
+  {
+    "slug": "baba-ghanoush",
+    "category": "salads-appetizers",
+    "coversMenuItems": "بابا غنوج",
+    "files": {
+      "240": "webp/baba-ghanoush-240.webp",
+      "480": "webp/baba-ghanoush-480.webp",
+      "800": "webp/baba-ghanoush-800.webp"
+    }
+  },
+  {
+    "slug": "tomato-cheese",
+    "category": "salads-appetizers",
+    "coversMenuItems": "جبنة بالطماطم",
+    "files": {
+      "240": "webp/tomato-cheese-240.webp",
+      "480": "webp/tomato-cheese-480.webp",
+      "800": "webp/tomato-cheese-800.webp"
+    }
+  },
+  {
+    "slug": "fried-eggplant",
+    "category": "salads-appetizers",
+    "coversMenuItems": "باذنجان مقلي",
+    "files": {
+      "240": "webp/fried-eggplant-240.webp",
+      "480": "webp/fried-eggplant-480.webp",
+      "800": "webp/fried-eggplant-800.webp"
+    }
+  },
+  {
+    "slug": "mashed-potato",
+    "category": "salads-appetizers",
+    "coversMenuItems": "بطاطس مهروسة (طبق)",
+    "files": {
+      "240": "webp/mashed-potato-240.webp",
+      "480": "webp/mashed-potato-480.webp",
+      "800": "webp/mashed-potato-800.webp"
+    }
+  },
+  {
+    "slug": "pickled-eggplant",
+    "category": "salads-appetizers",
+    "coversMenuItems": "باذنجان مخلل",
+    "files": {
+      "240": "webp/pickled-eggplant-240.webp",
+      "480": "webp/pickled-eggplant-480.webp",
+      "800": "webp/pickled-eggplant-800.webp"
+    }
+  },
+  {
+    "slug": "baladi-salad",
+    "category": "salads-appetizers",
+    "coversMenuItems": "سلطة بلدي",
+    "files": {
+      "240": "webp/baladi-salad-240.webp",
+      "480": "webp/baladi-salad-480.webp",
+      "800": "webp/baladi-salad-800.webp"
+    }
+  },
+  {
+    "slug": "pickles",
+    "category": "salads-appetizers",
+    "coversMenuItems": "مخلل",
+    "files": {
+      "240": "webp/pickles-240.webp",
+      "480": "webp/pickles-480.webp",
+      "800": "webp/pickles-800.webp"
+    }
+  },
+  {
+    "slug": "tahini",
+    "category": "salads-appetizers",
+    "coversMenuItems": "طحينة",
+    "files": {
+      "240": "webp/tahini-240.webp",
+      "480": "webp/tahini-480.webp",
+      "800": "webp/tahini-800.webp"
+    }
+  },
+  {
+    "slug": "arugula-bundle",
+    "category": "salads-appetizers",
+    "coversMenuItems": "باكيت جرجير",
+    "files": {
+      "240": "webp/arugula-bundle-240.webp",
+      "480": "webp/arugula-bundle-480.webp",
+      "800": "webp/arugula-bundle-800.webp"
+    }
+  },
+  {
+    "slug": "spiced-tomatoes",
+    "category": "salads-appetizers",
+    "coversMenuItems": "طماطم متبلة",
+    "files": {
+      "240": "webp/spiced-tomatoes-240.webp",
+      "480": "webp/spiced-tomatoes-480.webp",
+      "800": "webp/spiced-tomatoes-800.webp"
+    }
+  },
+  {
+    "slug": "basket-fries",
+    "category": "potato-cheese-packets",
+    "coversMenuItems": "باكيت بطاطس صوابع",
+    "files": {
+      "240": "webp/basket-fries-240.webp",
+      "480": "webp/basket-fries-480.webp",
+      "800": "webp/basket-fries-800.webp"
+    }
+  },
+  {
+    "slug": "basket-chips",
+    "category": "potato-cheese-packets",
+    "coversMenuItems": "باكيت بطاطس شيبسي",
+    "files": {
+      "240": "webp/basket-chips-240.webp",
+      "480": "webp/basket-chips-480.webp",
+      "800": "webp/basket-chips-800.webp"
+    }
+  },
+  {
+    "slug": "basket-fried-cheese",
+    "category": "potato-cheese-packets",
+    "coversMenuItems": "باكيت جبنة مقلية",
+    "files": {
+      "240": "webp/basket-fried-cheese-240.webp",
+      "480": "webp/basket-fried-cheese-480.webp",
+      "800": "webp/basket-fried-cheese-800.webp"
+    }
+  },
+  {
+    "slug": "halawa",
+    "category": "sweets",
+    "coversMenuItems": "حلاوة سادة",
+    "files": {
+      "240": "webp/halawa-240.webp",
+      "480": "webp/halawa-480.webp",
+      "800": "webp/halawa-800.webp"
+    }
+  },
+  {
+    "slug": "jam",
+    "category": "sweets",
+    "coversMenuItems": "مربى سادة",
+    "files": {
+      "240": "webp/jam-240.webp",
+      "480": "webp/jam-480.webp",
+      "800": "webp/jam-800.webp"
+    }
+  },
+  {
+    "slug": "halawa-cream",
+    "category": "sweets",
+    "coversMenuItems": "حلاوة بالقشطة",
+    "files": {
+      "240": "webp/halawa-cream-240.webp",
+      "480": "webp/halawa-cream-480.webp",
+      "800": "webp/halawa-cream-800.webp"
+    }
+  },
+  {
+    "slug": "jam-cream",
+    "category": "sweets",
+    "coversMenuItems": "مربى بالقشطة",
+    "files": {
+      "240": "webp/jam-cream-240.webp",
+      "480": "webp/jam-cream-480.webp",
+      "800": "webp/jam-cream-800.webp"
+    }
+  },
+  {
+    "slug": "dynamite-sweet",
+    "category": "sweets",
+    "coversMenuItems": "ساندوتش دينميت",
+    "files": {
+      "240": "webp/dynamite-sweet-240.webp",
+      "480": "webp/dynamite-sweet-480.webp",
+      "800": "webp/dynamite-sweet-800.webp"
+    }
+  },
+  {
+    "slug": "water",
+    "category": "drinks",
+    "coversMenuItems": "مياه معدنية",
+    "files": {
+      "240": "webp/water-240.webp",
+      "480": "webp/water-480.webp",
+      "800": "webp/water-800.webp"
+    }
+  },
+  {
+    "slug": "soda",
+    "category": "drinks",
+    "coversMenuItems": "بيبسي، سفن أب، ميرندا (صورة عامة)",
+    "files": {
+      "240": "webp/soda-240.webp",
+      "480": "webp/soda-480.webp",
+      "800": "webp/soda-800.webp"
+    }
+  },
+  {
+    "slug": "sting",
+    "category": "drinks",
+    "coversMenuItems": "ستنج (صورة عامة)",
+    "files": {
+      "240": "webp/sting-240.webp",
+      "480": "webp/sting-480.webp",
+      "800": "webp/sting-800.webp"
+    }
+  },
+  {
+    "slug": "energy-drink",
+    "category": "drinks",
+    "coversMenuItems": "ريد بول (صورة عامة)",
+    "files": {
+      "240": "webp/energy-drink-240.webp",
+      "480": "webp/energy-drink-480.webp",
+      "800": "webp/energy-drink-800.webp"
+    }
+  },
+  {
+    "slug": "tea",
+    "category": "drinks",
+    "coversMenuItems": "شاي",
+    "files": {
+      "240": "webp/tea-240.webp",
+      "480": "webp/tea-480.webp",
+      "800": "webp/tea-800.webp"
+    }
+  },
+  {
+    "slug": "coffee",
+    "category": "drinks",
+    "coversMenuItems": "قهوة",
+    "files": {
+      "240": "webp/coffee-240.webp",
+      "480": "webp/coffee-480.webp",
+      "800": "webp/coffee-800.webp"
+    }
+  },
+  {
+    "slug": "meal-1",
+    "category": "adam-meals",
+    "coversMenuItems": "وجبة عم آدم",
+    "files": {
+      "240": "webp/meal-1-240.webp",
+      "480": "webp/meal-1-480.webp",
+      "800": "webp/meal-1-800.webp"
+    }
+  },
+  {
+    "slug": "meal-2",
+    "category": "adam-meals",
+    "coversMenuItems": "وجبة عم آدم 2",
+    "files": {
+      "240": "webp/meal-2-240.webp",
+      "480": "webp/meal-2-480.webp",
+      "800": "webp/meal-2-800.webp"
+    }
+  },
+  {
+    "slug": "meal-3",
+    "category": "adam-meals",
+    "coversMenuItems": "وجبة عم آدم 3",
+    "files": {
+      "240": "webp/meal-3-240.webp",
+      "480": "webp/meal-3-480.webp",
+      "800": "webp/meal-3-800.webp"
+    }
+  }
+]

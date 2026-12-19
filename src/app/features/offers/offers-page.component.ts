@@ -12,7 +12,7 @@ import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { DecorComponent } from '@shared/ui/decor/decor.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
-const MEALS_CATEGORY = 'cat-adam-meals';
+const MEALS_CATEGORY = 'adam-meals';
 
 @Component({
   selector: 'app-offers-page',

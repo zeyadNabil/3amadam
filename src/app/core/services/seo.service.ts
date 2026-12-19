@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 import { APP_SETTINGS } from '@core/config/app-settings';
+import { FLYER } from '@core/data/flyer.data';
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -28,6 +29,12 @@ export class SeoService {
     if (options.path) {
       this.meta.updateTag({ property: 'og:url', content: options.path });
     }
+    const image = `${APP_SETTINGS.siteUrl}/${FLYER.ogImage}`;
+    this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:image', content: image });
   }
 
   setRestaurantJsonLd(): void {

@@ -21,6 +21,7 @@
         @for (l of pages; track l.path) {
           <li><a [routerLink]="l.path">{{ l.label }}</a></li>
         }
+        <li><a [href]="menuPdf" download>{{ ui.flyer.downloadPdf }}</a></li>
       </ul>
     </nav>
 
