@@ -20,9 +20,10 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
             src="/assets/brand/3amadamLogoMark-nobg-full.webp"
             srcset="
               /assets/brand/3amadamLogoMark-nobg-256.webp 256w,
+              /assets/brand/3amadamLogoMark-nobg-384.webp 384w,
               /assets/brand/3amadamLogoMark-nobg-full.webp 482w
             "
-            sizes="(min-width: 900px) 190px, 41vw"
+            sizes="min(40vw, 185px)"
             width="482"
             height="513"
             fetchpriority="high"
