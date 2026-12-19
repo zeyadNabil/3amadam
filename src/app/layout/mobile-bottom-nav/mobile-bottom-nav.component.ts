@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   effect,
   inject,
   viewChild,
@@ -11,7 +12,7 @@ import {
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { CartService } from '@core/services/cart.service';
 import { CartAnchorService } from '@shared/motion/cart-anchor.service';
 import { EgpCurrencyPipe } from '@shared/pipes/egp-currency.pipe';
@@ -34,7 +35,7 @@ interface BottomLink {
       [class.bnav--no-cart]="!settings.cartEnabled"
       [attr.aria-label]="ui.nav.quickNav"
     >
-      @for (link of start; track link.path) {
+      @for (link of start(); track link.path) {
         <a
           class="bnav__item"
           [routerLink]="link.path"
@@ -74,7 +75,7 @@ interface BottomLink {
         </a>
       }
 
-      @for (link of end; track link.path) {
+      @for (link of end(); track link.path) {
         <a
           class="bnav__item"
           [routerLink]="link.path"
@@ -231,12 +232,12 @@ export class MobileBottomNavComponent {
   private readonly anchors = inject(CartAnchorService);
   private readonly cartLink = viewChild<ElementRef<HTMLElement>>('cartLink');
 
-  readonly start: BottomLink[] = [
+  readonly start = computed<BottomLink[]>(() => [
     { path: '/', label: UI_TEXT.nav.home, icon: 'house', activeIcon: 'house-fill', exact: true },
     { path: '/menu', label: UI_TEXT.nav.menu, icon: 'journal-text', activeIcon: 'journal-text' },
-  ];
+  ]);
 
-  readonly end: BottomLink[] = [
+  readonly end = computed<BottomLink[]>(() => [
     { path: '/offers', label: UI_TEXT.nav.offers, icon: 'tag', activeIcon: 'tag-fill' },
     {
       path: '/contact',
@@ -244,7 +245,7 @@ export class MobileBottomNavComponent {
       icon: 'telephone',
       activeIcon: 'telephone-fill',
     },
-  ];
+  ]);
 
   constructor() {
     const destroyRef = inject(DestroyRef);

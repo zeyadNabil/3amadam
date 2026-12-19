@@ -4,7 +4,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { StorageService } from '@core/services/storage.service';
 import { ProductSheetComponent } from '@features/menu/product-sheet.component';
 import { ToastHostComponent } from '@shared/ui/toast/toast-host.component';

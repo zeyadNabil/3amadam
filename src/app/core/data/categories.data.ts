@@ -8,6 +8,7 @@ export const CATEGORIES: readonly Category[] = categoriesJson
     id: c.slug,
     slug: c.slug,
     name: c.nameAr,
+    nameEn: c.nameEn,
     order: c.order,
     image: c.image,
   }))

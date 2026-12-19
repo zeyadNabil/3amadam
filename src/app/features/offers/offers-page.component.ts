@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { Product } from '@core/models/product.model';
 import { MenuService } from '@core/services/menu.service';
 import { SeoService } from '@core/services/seo.service';
@@ -48,11 +48,11 @@ export class OffersPageComponent implements OnInit {
   );
 
   ngOnInit(): void {
-    this.seo.setPage({
+    this.seo.setPage(() => ({
       title: this.ui.offers.title,
       description: this.ui.offers.subtitle,
       path: '/offers',
-    });
+    }));
     this.seo.setRestaurantJsonLd();
   }
 

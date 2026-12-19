@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } 
 import { Router } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { Order } from '@core/models/order.model';
 import { OrderService } from '@core/services/order.service';
 import { SeoService } from '@core/services/seo.service';
@@ -31,7 +31,10 @@ export class OrderSuccessPageComponent implements OnInit {
   private readonly seo = inject(SeoService);
 
   ngOnInit(): void {
-    this.seo.setPage({ title: this.ui.orderSuccess.title, description: 'تم تأكيد الطلب' });
+    this.seo.setPage(() => ({
+      title: this.ui.orderSuccess.title,
+      description: this.ui.seo.orderSuccess,
+    }));
     this.orders.getLastOrder().subscribe((o) => this.order.set(o));
   }
 

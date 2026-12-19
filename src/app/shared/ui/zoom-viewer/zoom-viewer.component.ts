@@ -16,7 +16,8 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
+import { currentLang } from '@core/i18n/language';
 import { shareSite } from '@core/utils/share.util';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
@@ -224,7 +225,9 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
       return;
     }
     // Right to left reading: forward pages arrive from the left (dir 1), going back from the right.
-    this.dir.set(next > this.page() ? 1 : -1);
+    // (In English / LTR the whole motion is mirrored.)
+    const forward = next > this.page() ? 1 : -1;
+    this.dir.set(currentLang() === 'ar' ? forward : -forward);
     this.turned.set(true);
     this.page.set(next);
     this.hiRes.set(false);
@@ -234,6 +237,17 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
   /** «التالية» follows the reading direction (right to left). */
   nextPage(): void {
     this.goTo(this.page() + 1);
+  }
+
+  /** Arrow keys: side +1 = the left arrow, -1 = the right arrow; which one is 
+ext depends on the reading direction. */
+  private step(side: 1 | -1): void {
+    const forward = currentLang() === 'ar' ? side === 1 : side === -1;
+    if (forward) {
+      this.nextPage();
+    } else {
+      this.prevPage();
+    }
   }
 
   prevPage(): void {
@@ -259,10 +273,10 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
         this.reset();
         break;
       case 'ArrowLeft':
-        this.nextPage();
+        this.step(1);
         break;
       case 'ArrowRight':
-        this.prevPage();
+        this.step(-1);
         break;
       default:
         return;
@@ -349,7 +363,8 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
     if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy) * 1.8) {
       return;
     }
-    if (dx > 0) {
+    // RTL: swipe right = next. LTR: swipe left = next.
+    if (dx > 0 === (currentLang() === 'ar')) {
       this.nextPage();
     } else {
       this.prevPage();

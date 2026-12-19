@@ -10,6 +10,8 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { UI_TEXT } from '@core/constants/ui-text';
+
 import { MotionService } from '@shared/motion/motion.service';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
@@ -33,7 +35,7 @@ type SwiperInstance = import('swiper').Swiper;
           <button
             type="button"
             class="carousel__btn"
-            aria-label="السابق"
+            [attr.aria-label]="ui.common.previous"
             [disabled]="atStart()"
             (click)="swiper?.slidePrev()"
           >
@@ -42,7 +44,7 @@ type SwiperInstance = import('swiper').Swiper;
           <button
             type="button"
             class="carousel__btn"
-            aria-label="التالي"
+            [attr.aria-label]="ui.common.next"
             [disabled]="atEnd()"
             (click)="swiper?.slideNext()"
           >
@@ -98,6 +100,7 @@ type SwiperInstance = import('swiper').Swiper;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CarouselComponent {
+  readonly ui = UI_TEXT;
   label = input('');
   controls = input(true);
   /** Space between slides in px. */
@@ -133,7 +136,7 @@ export class CarouselComponent {
           speed: this.motion.enabled ? 450 : 0,
           freeMode: { enabled: true, sticky: true, momentumRatio: 0.6 },
           keyboard: { enabled: true, onlyInViewport: true },
-          a11y: { enabled: true, prevSlideMessage: 'السابق', nextSlideMessage: 'التالي' },
+          a11y: { enabled: true, prevSlideMessage: UI_TEXT.common.previous, nextSlideMessage: UI_TEXT.common.next },
           grabCursor: true,
           observer: true,
           observeSlideChildren: true,

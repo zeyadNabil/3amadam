@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@a
 import { RouterLink } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { FLYER } from '@core/data/flyer.data';
 import { resolveCategoryImage } from '@core/data/product-images';
 import { hasSinglePrice } from '@core/models/product.model';
@@ -79,11 +79,11 @@ export class AboutPageComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.seo.setPage({
+    this.seo.setPage(() => ({
       title: this.ui.about.title,
       description: this.ui.about.subtitle,
       path: '/about',
-    });
+    }));
     this.seo.setRestaurantJsonLd();
     void this.menu.load();
   }

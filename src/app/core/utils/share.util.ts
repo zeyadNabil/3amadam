@@ -1,3 +1,5 @@
+import { UI_TEXT } from '@core/constants/ui-text';
+
 /** Native share sheet when available, otherwise WhatsApp with the site link. Browser only. */
 export async function shareSite(title: string): Promise<void> {
   if (typeof window === 'undefined') {
@@ -6,7 +8,7 @@ export async function shareSite(title: string): Promise<void> {
   const url = window.location.origin;
   if (typeof navigator.share === 'function') {
     try {
-      await navigator.share({ title, text: 'منيو عم آدم', url });
+      await navigator.share({ title, text: UI_TEXT.seo.shareText, url });
       return;
     } catch (error) {
       if ((error as DOMException)?.name === 'AbortError') {

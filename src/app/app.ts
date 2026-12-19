@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, afterNextRender } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+import { LanguageService } from '@core/i18n/language';
 
 const SPLASH_MIN_MS = 600;
 
@@ -12,6 +14,9 @@ const SPLASH_MIN_MS = 600;
 })
 export class AppComponent {
   constructor() {
+    // Instantiated here so <html lang dir> follows the language from the very start.
+    inject(LanguageService);
+
     afterNextRender(() => {
       const splash = document.getElementById('splash');
       if (!splash) {

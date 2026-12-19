@@ -121,6 +121,52 @@
   display: none;
 }
 
+// Language switch: a compact gold-outlined pill ("English" / "عربي").
+.header__lang,
+.drawer-menu__lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-gold-600) 55%, transparent);
+  background: color-mix(in srgb, var(--color-black-800) 70%, transparent);
+  color: var(--color-gold-300);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform var(--duration-xs) var(--ease-spring),
+    border-color var(--duration-sm) var(--ease-standard);
+
+  &:hover {
+    border-color: var(--color-gold-400);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// On small screens the language switch lives in the burger menu, not in the top bar.
+@media (max-width: 991.98px) {
+  .header__lang {
+    display: none;
+  }
+}
+
+.drawer-menu__lang {
+  align-self: flex-start;
+  height: 44px;
+  padding-inline: 16px;
+  margin-inline-start: var(--space-3);
+}
+
 .header__icon-btn {
   position: relative;
   display: inline-grid;

@@ -9,6 +9,8 @@ export interface Product {
   id: string;
   categoryId: string;
   name: string;
+  /** The original Arabic name; only set on English-localized copies (used for photo matching). */
+  baseName?: string;
   description?: string;
   image?: string;
   tags?: string[];

@@ -1,6 +1,8 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
+import { currentLang } from '@core/i18n/language';
+import { localizeCategory, localizeProduct } from '@core/i18n/menu-en';
 import { Category } from '@core/models/category.model';
 import { Product } from '@core/models/product.model';
 import { MENU_REPOSITORY } from '@core/repositories/menu.repository';
@@ -13,8 +15,15 @@ export class MenuService {
   private readonly productsSignal = signal<Product[]>([]);
   private readonly loadedSignal = signal(false);
 
-  readonly categories = this.categoriesSignal.asReadonly();
-  readonly products = this.productsSignal.asReadonly();
+  /** Names, descriptions and variant labels follow the active site language. */
+  readonly categories = computed(() => {
+    const lang = currentLang();
+    return this.categoriesSignal().map((c) => localizeCategory(c, lang));
+  });
+  readonly products = computed(() => {
+    const lang = currentLang();
+    return this.productsSignal().map((p) => localizeProduct(p, lang));
+  });
   readonly loaded = this.loadedSignal.asReadonly();
 
   async load(): Promise<void> {
@@ -31,14 +40,14 @@ export class MenuService {
   }
 
   getProductsByCategory(categoryId: string): Product[] {
-    return this.productsSignal().filter((p) => p.categoryId === categoryId);
+    return this.products().filter((p) => p.categoryId === categoryId);
   }
 
   getProductById(id: string): Product | undefined {
-    return this.productsSignal().find((p) => p.id === id);
+    return this.products().find((p) => p.id === id);
   }
 
   getCategoryBySlug(slug: string): Category | undefined {
-    return this.categoriesSignal().find((c) => c.slug === slug);
+    return this.categories().find((c) => c.slug === slug);
   }
 }

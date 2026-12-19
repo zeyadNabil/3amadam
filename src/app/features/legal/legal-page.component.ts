@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { SeoService } from '@core/services/seo.service';
 import { RevealDirective } from '@shared/motion/reveal.directive';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';

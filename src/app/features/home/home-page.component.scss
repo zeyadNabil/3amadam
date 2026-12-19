@@ -25,7 +25,7 @@
     transition: transform var(--duration-sm) var(--ease-out);
   }
   &:hover app-icon {
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--inline-end-sign) * 4px));
   }
 }
 

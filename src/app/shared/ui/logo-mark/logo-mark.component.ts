@@ -10,6 +10,8 @@ import {
   signal,
 } from '@angular/core';
 
+import { UI_TEXT } from '@core/constants/ui-text';
+
 /**
  * The brand emblem "boiling": short shake bursts and rising steam wisps.
  * Pure CSS/SVG (no GIF). Pauses when the tab is hidden or the mark is off-screen.
@@ -41,7 +43,7 @@ import {
         [attr.sizes]="size() + 'px'"
         [width]="size()"
         [height]="height()"
-        [attr.alt]="alt()"
+        [attr.alt]="alt() ?? ui.brand"
         decoding="async"
         [attr.loading]="eager() ? 'eager' : 'lazy'"
         [attr.fetchpriority]="eager() ? 'high' : null"
@@ -132,11 +134,12 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogoMarkComponent {
+  readonly ui = UI_TEXT;
   size = input(48);
   animated = input(false);
   steam = input(true);
   eager = input(false);
-  alt = input('عم ادم للفول والفلافل');
+  alt = input<string | null>(null);
 
   readonly height = computed(() => Math.round((this.size() * 132) / 128));
   readonly paused = signal(false);

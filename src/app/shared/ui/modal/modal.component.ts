@@ -1,6 +1,8 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
+import { UI_TEXT } from '@core/constants/ui-text';
+
 import { IconButtonComponent } from '@shared/ui/icon-button/icon-button.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
@@ -30,7 +32,7 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
       >
         <header class="ui-modal__header">
           <h2 class="ui-modal__title">{{ title() }}</h2>
-          <app-icon-button label="إغلاق" variant="ghost" (pressed)="dismissed.emit()">
+          <app-icon-button [label]="ui.common.close" variant="ghost" (pressed)="dismissed.emit()">
             <app-icon name="x-lg" />
           </app-icon-button>
         </header>
@@ -74,6 +76,7 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalComponent {
+  readonly ui = UI_TEXT;
   title = input.required<string>();
   dismissed = output<void>();
 }

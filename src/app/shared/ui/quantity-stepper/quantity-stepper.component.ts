@@ -1,16 +1,18 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
+import { UI_TEXT } from '@core/constants/ui-text';
+
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
 @Component({
   selector: 'app-quantity-stepper',
   imports: [IconComponent],
   template: `
-    <div class="stepper" [class.stepper--compact]="compact()" role="group" [attr.aria-label]="label()">
+    <div class="stepper" [class.stepper--compact]="compact()" role="group" [attr.aria-label]="label() ?? ui.menu.quantity">
       <button
         type="button"
         class="stepper__btn"
-        aria-label="زيادة"
+        [attr.aria-label]="ui.a11y.increase"
         [disabled]="value() >= max()"
         (click)="change(1)"
       >
@@ -20,7 +22,7 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
       <button
         type="button"
         class="stepper__btn"
-        [attr.aria-label]="value() <= min() && allowRemove() ? 'حذف' : 'إنقاص'"
+        [attr.aria-label]="value() <= min() && allowRemove() ? ui.a11y.remove : ui.a11y.decrease"
         [disabled]="value() <= min() && !allowRemove()"
         (click)="change(-1)"
       >
@@ -75,10 +77,11 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuantityStepperComponent {
+  readonly ui = UI_TEXT;
   value = input(1);
   min = input(1);
   max = input(99);
-  label = input('الكمية');
+  label = input<string | null>(null);
   compact = input(false);
   allowRemove = input(false);
   valueChange = output<number>();

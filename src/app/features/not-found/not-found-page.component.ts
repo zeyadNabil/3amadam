@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 

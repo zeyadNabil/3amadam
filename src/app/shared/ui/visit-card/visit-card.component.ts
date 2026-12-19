@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
 /** Address / phone / hours card with a click-to-call button and a map placeholder. */
@@ -12,11 +12,11 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
     <div class="visit">
       <div class="visit__info">
         <span class="eyebrow">{{ ui.brand }}</span>
-        <h2>{{ title() }}</h2>
+        <h2>{{ title() ?? ui.home.locationTitle }}</h2>
         <ul class="visit__list">
           <li>
             <app-icon name="geo-alt-fill" [size]="18" />
-            <span><small>{{ ui.contact.address }}</small>{{ settings.address }}</span>
+            <span><small>{{ ui.contact.address }}</small>{{ ui.address }}</span>
           </li>
           <li>
             <app-icon name="telephone-fill" [size]="18" />
@@ -153,7 +153,7 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VisitCardComponent {
-  title = input<string>(UI_TEXT.home.locationTitle);
+  title = input<string | null>(null);
 
   readonly ui = UI_TEXT;
   readonly settings = inject(APP_SETTINGS_TOKEN);

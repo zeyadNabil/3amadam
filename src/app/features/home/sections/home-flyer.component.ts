@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { FLYER, flyerSrc, flyerSrcset } from '@core/data/flyer.data';
 import { shareSite } from '@core/utils/share.util';
 import { RevealDirective } from '@shared/motion/reveal.directive';
@@ -32,7 +32,7 @@ export class HomeFlyerComponent {
   readonly coverSrcset = flyerSrcset(FLYER.cover, [640, 960, 1330]);
 
   /** Page 1: cover, page 2: the full menu. */
-  readonly pages: ViewerPage[] = [
+  readonly pages = computed<ViewerPage[]>(() => [
     {
       src: flyerSrc(FLYER.cover, 1992),
       hiResSrc: flyerSrc(FLYER.cover, 'full'),
@@ -46,12 +46,12 @@ export class HomeFlyerComponent {
       hiResSrc: flyerSrc(FLYER.menu, 'full'),
       width: FLYER.menu.width,
       height: FLYER.menu.height,
-      label: FLYER.menu.titleAr,
+      label: UI_TEXT.flyerTitles.menu,
       tab: UI_TEXT.flyer.menuTab,
     },
-  ];
+  ]);
 
   share(): void {
-    void shareSite(FLYER.menu.titleAr);
+    void shareSite(UI_TEXT.flyerTitles.menu);
   }
 }

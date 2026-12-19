@@ -10,16 +10,16 @@
 >
   <header class="lb__bar">
     <span class="lb__count" aria-live="polite">
-      {{ index() + 1 }} / {{ pages().length }} — {{ page().title }}
+      {{ index() + 1 }} / {{ pages().length }} — {{ ui.menuPageTitles[page().id] }}
     </span>
     <div class="lb__tools">
-      <button type="button" class="lb__btn" aria-label="تكبير" (click)="zoomBy(1.5)">
+      <button type="button" class="lb__btn" [attr.aria-label]="ui.a11y.zoomIn" (click)="zoomBy(1.5)">
         <app-icon name="zoom-in" [size]="20" />
       </button>
       <button
         type="button"
         class="lb__btn"
-        aria-label="تصغير"
+        [attr.aria-label]="ui.a11y.zoomOut"
         [disabled]="scale() <= 1"
         (click)="zoomBy(1 / 1.5)"
       >
@@ -51,7 +51,7 @@
         [width]="p.width"
         [height]="p.height"
         draggable="false"
-        [alt]="p.title"
+        [alt]="ui.menuPageTitles[p.id]"
         [style.transform]="transform()"
       />
     }

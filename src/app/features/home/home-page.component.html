@@ -1,7 +1,7 @@
 <app-home-hero />
 
 <!-- 2. Trust bar -->
-<section id="trust" class="trust container" aria-label="ليه عم آدم">
+<section id="trust" class="trust container" [attr.aria-label]="ui.a11y.whyUs">
   @for (t of trust(); track t.label; let i = $index) {
     <a
       class="trust__item"

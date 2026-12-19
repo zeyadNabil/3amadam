@@ -3,7 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { CartService } from '@core/services/cart.service';
 import { OrderService } from '@core/services/order.service';
 import { SeoService } from '@core/services/seo.service';
@@ -51,7 +51,10 @@ export class CheckoutPageComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.seo.setPage({ title: this.ui.checkout.title, description: 'إتمام طلب عم آدم' });
+    this.seo.setPage(() => ({
+      title: this.ui.checkout.title,
+      description: this.ui.seo.checkout,
+    }));
     // Delivery is the default, so the address must be required from the start.
     this.setType('delivery');
   }

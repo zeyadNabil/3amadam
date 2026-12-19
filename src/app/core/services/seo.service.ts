@@ -1,20 +1,41 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 import { APP_SETTINGS } from '@core/config/app-settings';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { FLYER } from '@core/data/flyer.data';
+import { currentLang } from '@core/i18n/language';
+
+export interface PageSeo {
+  title: string;
+  description: string;
+  path?: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
 
-  setPage(options: {
-    title: string;
-    description: string;
-    path?: string;
-  }): void {
-    const brand = APP_SETTINGS.branchName;
+  /** The current page's SEO, as a function so it re-runs when the language changes. */
+  private readonly page = signal<(() => PageSeo) | null>(null);
+
+  constructor() {
+    effect(() => {
+      const build = this.page();
+      if (build) {
+        this.apply(build());
+      }
+    });
+  }
+
+  /** Pass a function that reads UI text so the title and description follow the language. */
+  setPage(options: PageSeo | (() => PageSeo)): void {
+    this.page.set(typeof options === 'function' ? options : () => options);
+  }
+
+  private apply(options: PageSeo): void {
+    const brand = UI_TEXT.brand;
     const fullTitle =
       !options.title || options.title === brand
         ? brand
@@ -25,6 +46,10 @@ export class SeoService {
     this.meta.updateTag({
       property: 'og:description',
       content: options.description,
+    });
+    this.meta.updateTag({
+      property: 'og:locale',
+      content: currentLang() === 'en' ? 'en_US' : 'ar_EG',
     });
     if (options.path) {
       this.meta.updateTag({ property: 'og:url', content: options.path });

@@ -5,12 +5,13 @@ import {
   effect,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
 
 import { NgTemplateOutlet } from '@angular/common';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { resolveProductImage } from '@core/data/product-images';
 import { Product } from '@core/models/product.model';
 import { Variant } from '@core/models/variant.model';
@@ -71,10 +72,11 @@ export class ProductSheetComponent {
   });
 
   constructor() {
+    // Reset the form only when a different product opens, not when the language changes.
+    const openedId = computed(() => this.sheet.product()?.id ?? null);
     effect(() => {
-      const p = this.sheet.product();
-      if (p) {
-        this.onOpen(p);
+      if (openedId()) {
+        untracked(() => this.onOpen(this.sheet.product()!));
       }
     });
   }
@@ -87,7 +89,7 @@ export class ProductSheetComponent {
     return p.variants.map((v) => ({
       id: v.id,
       label: v.label,
-      hint: `${v.price} ج.م`,
+      hint: `${v.price} ${this.ui.common.currency}`,
     }));
   });
 
@@ -121,7 +123,7 @@ export class ProductSheetComponent {
       quantity: this.quantity(),
       note: this.noteControl.value ?? '',
     });
-    this.toast.show('اتضاف للسلة');
+    this.toast.show(this.ui.menu.added);
     this.sheet.close();
   }
 }

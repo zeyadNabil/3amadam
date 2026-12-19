@@ -108,7 +108,7 @@
             class="orig-page"
             [appReveal]="i"
             (click)="openLightbox(i)"
-            [attr.aria-label]="page.title"
+            [attr.aria-label]="ui.menuPageTitles[page.id]"
           >
             <span class="orig-page__frame">
               <img
@@ -119,13 +119,13 @@
                 [height]="page.height"
                 [attr.loading]="page.order <= 1 ? 'eager' : 'lazy'"
                 decoding="async"
-                [alt]="page.title"
+                [alt]="ui.menuPageTitles[page.id]"
               />
               <span class="orig-page__zoom" aria-hidden="true">
                 <app-icon name="zoom-in" [size]="20" />
               </span>
             </span>
-            <span class="orig-page__label">{{ page.title }}</span>
+            <span class="orig-page__label">{{ ui.menuPageTitles[page.id] }}</span>
           </button>
         }
       </div>

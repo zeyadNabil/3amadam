@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { resolveCategoryImage } from '@core/data/product-images';
 import { hasSinglePrice } from '@core/models/product.model';
 import { MenuService } from '@core/services/menu.service';
@@ -107,11 +107,11 @@ export class HomePageComponent implements OnInit {
 
   readonly howIcons: IconName[] = ['journal-text', 'check-circle', 'bag-check'];
   ngOnInit(): void {
-    this.seo.setPage({
+    this.seo.setPage(() => ({
       title: UI_TEXT.brand,
-      description: 'اطلب فول وطعمية وسندوتشات من عم آدم — توصيل واستلام',
+      description: UI_TEXT.seo.homeDescription,
       path: '/',
-    });
+    }));
     this.seo.setRestaurantJsonLd();
     void this.menu.load();
   }

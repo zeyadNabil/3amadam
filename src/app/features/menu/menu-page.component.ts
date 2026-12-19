@@ -11,7 +11,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { STORAGE_KEYS } from '@core/constants/storage-keys';
 import { Product } from '@core/models/product.model';
 import { MenuService } from '@core/services/menu.service';
@@ -101,11 +101,11 @@ export class MenuPageComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.seo.setPage({
+    this.seo.setPage(() => ({
       title: this.ui.nav.menu,
-      description: 'منيو عم آدم الكامل',
+      description: this.ui.seo.menuDescription,
       path: '/menu',
-    });
+    }));
 
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const v = params.get('view');

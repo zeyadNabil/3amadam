@@ -18,17 +18,17 @@
     <nav class="footer__col" [attr.aria-label]="ui.nav.mainNav">
       <h2 class="footer__title">{{ ui.nav.menu }}</h2>
       <ul>
-        @for (l of pages; track l.path) {
+        @for (l of pages(); track l.path) {
           <li><a [routerLink]="l.path">{{ l.label }}</a></li>
         }
         <li><a [href]="menuPdf" download>{{ ui.flyer.downloadPdf }}</a></li>
       </ul>
     </nav>
 
-    <nav class="footer__col" aria-label="معلومات">
-      <h2 class="footer__title">معلومات</h2>
+    <nav class="footer__col" [attr.aria-label]="ui.a11y.info">
+      <h2 class="footer__title">{{ ui.a11y.info }}</h2>
       <ul>
-        @for (l of info; track l.path) {
+        @for (l of info(); track l.path) {
           <li><a [routerLink]="l.path">{{ l.label }}</a></li>
         }
       </ul>
@@ -41,7 +41,7 @@
           <app-icon name="telephone-fill" [size]="16" />
           <a [href]="'tel:' + settings.phone" dir="ltr">{{ settings.phone }}</a>
         </li>
-        <li><app-icon name="geo-alt-fill" [size]="16" /><span>{{ settings.address }}</span></li>
+        <li><app-icon name="geo-alt-fill" [size]="16" /><span>{{ ui.address }}</span></li>
         @if (settings.workingHours) {
           <li><app-icon name="clock" [size]="16" /><span>{{ settings.workingHours }}</span></li>
         }

@@ -14,13 +14,13 @@
         [height]="flyer.cover.height"
         loading="lazy"
         decoding="async"
-        [alt]="flyer.cover.titleAr"
+        [alt]="ui.flyerTitles.cover"
       />
     </button>
 
     <div class="flyer__text">
       <span class="eyebrow">{{ ui.flyer.eyebrow }}</span>
-      <h2>{{ flyer.menu.titleAr }}</h2>
+      <h2>{{ ui.flyerTitles.menu }}</h2>
       <p class="muted">{{ ui.flyer.line }}</p>
       <span class="flyer__pages">
         <app-icon name="journal-text" [size]="16" />
@@ -50,12 +50,12 @@
 
 @if (viewer.isOpen()) {
   <app-zoom-viewer
-    [src]="pages[1].src"
-    [hiResSrc]="pages[1].hiResSrc ?? null"
-    [width]="pages[1].width"
-    [height]="pages[1].height"
-    [label]="flyer.menu.titleAr"
-    [pages]="pages"
+    [src]="pages()[1].src"
+    [hiResSrc]="pages()[1].hiResSrc ?? null"
+    [width]="pages()[1].width"
+    [height]="pages()[1].height"
+    [label]="ui.flyerTitles.menu"
+    [pages]="pages()"
     [startPage]="0"
     [autoAdvanceMs]="1000"
     [downloadHref]="flyer.pdf"

@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
+import { UI_TEXT } from '@core/constants/ui-text';
+
 /**
  * Static brand image.
  * - `mark`: round emblem only (header, loader, footer, small spots). Ratio 128:132.
@@ -21,7 +23,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
         [width]="size()"
         [height]="markHeight()"
         [style.width.px]="size()"
-        alt="عم ادم للفول والفلافل"
+        [alt]="ui.brand"
         decoding="async"
         [attr.loading]="eager() ? 'eager' : 'lazy'"
       />
@@ -39,7 +41,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
         [width]="size()"
         [height]="fullHeight()"
         [style.width]="fluid() ? '100%' : 'min(' + size() + 'px, 70vw)'"
-        alt="عم ادم للفول والفلافل"
+        [alt]="ui.brand"
         decoding="async"
         [attr.loading]="eager() ? 'eager' : 'lazy'"
         [attr.fetchpriority]="eager() ? 'high' : null"
@@ -58,6 +60,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogoComponent {
+  readonly ui = UI_TEXT;
   variant = input<'mark' | 'full'>('mark');
   size = input(48);
   eager = input(false);

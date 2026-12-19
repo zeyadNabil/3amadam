@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { SeoService } from '@core/services/seo.service';
 import { RevealDirective } from '@shared/motion/reveal.directive';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
@@ -20,11 +20,11 @@ export class FaqPageComponent implements OnInit {
   private readonly seo = inject(SeoService);
 
   ngOnInit(): void {
-    this.seo.setPage({
+    this.seo.setPage(() => ({
       title: this.ui.faq.title,
       description: this.ui.faq.subtitle,
       path: '/faq',
-    });
+    }));
   }
 
   toggle(index: number): void {

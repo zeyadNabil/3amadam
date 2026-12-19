@@ -13,7 +13,7 @@ import {
   signal,
 } from '@angular/core';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { MenuPage, menuPageSrc } from '@core/data/menu-pages.data';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 

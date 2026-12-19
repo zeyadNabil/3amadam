@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/cor
 import { Router } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { CartService } from '@core/services/cart.service';
 import { SeoService } from '@core/services/seo.service';
 import { ButtonComponent } from '@shared/ui/button/button.component';
@@ -34,7 +34,7 @@ export class CartPageComponent implements OnInit {
   private readonly seo = inject(SeoService);
 
   ngOnInit(): void {
-    this.seo.setPage({ title: this.ui.cart.title, description: 'سلة طلب عم آدم' });
+    this.seo.setPage(() => ({ title: this.ui.cart.title, description: this.ui.seo.cart }));
   }
 
   checkout(): void {

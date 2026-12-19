@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
+import { currentLang } from '@core/i18n/language';
+
 export type IconName =
   | 'arrow-counterclockwise'
   | 'arrow-left'
@@ -33,6 +35,7 @@ export type IconName =
   | 'flower1'
   | 'geo-alt'
   | 'geo-alt-fill'
+  | 'globe'
   | 'gift'
   | 'grid'
   | 'grid-3x3-gap'
@@ -73,6 +76,13 @@ export type IconName =
 
 const SPRITE_URL = '/assets/icons/sprite.svg';
 
+const MIRRORED: Partial<Record<IconName, IconName>> = {
+  'arrow-left': 'arrow-right',
+  'arrow-right': 'arrow-left',
+  'chevron-left': 'chevron-right',
+  'chevron-right': 'chevron-left',
+};
+
 @Component({
   selector: 'app-icon',
   template: `
@@ -105,5 +115,13 @@ export class IconComponent {
   size = input<number | string>(20);
   label = input<string | null>(null);
 
-  readonly href = computed(() => `${SPRITE_URL}#${this.name()}`);
+  /**
+   * Directional icons are authored for the Arabic (RTL) layout, e.g. "next" is `chevron-left`.
+   * In English (LTR) they are mirrored here, so no template needs to know the language.
+   */
+  readonly href = computed(() => {
+    const name = this.name();
+    const final = currentLang() === 'en' ? (MIRRORED[name] ?? name) : name;
+    return `${SPRITE_URL}#${final}`;
+  });
 }

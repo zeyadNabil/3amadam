@@ -1,5 +1,48 @@
-export const UI_TEXT = {
+/**
+ * Arabic UI strings (the default language). `ui-text.en.ts` mirrors this shape exactly, and
+ * `ui-text.ts` exposes the active one as `UI_TEXT`. Add every new string to BOTH files.
+ */
+export const UI_TEXT_AR = {
   brand: 'عم ادم للفول والفلافل',
+  address: 'بنزينة وطنية — المنطقة الصناعية الثالثة بجوار الموتوريل — مدينة 6 أكتوبر',
+  lang: {
+    /** Label of the button that switches TO the other language. */
+    switchLabel: 'English',
+    switchAria: 'Switch to English',
+  },
+  a11y: {
+    scrollDown: 'انزل لتحت',
+    whyUs: 'ليه عم آدم',
+    info: 'معلومات',
+    increase: 'زيادة',
+    decrease: 'إنقاص',
+    remove: 'حذف',
+    zoomIn: 'تكبير',
+    zoomOut: 'تصغير',
+  },
+  seo: {
+    homeDescription: 'اطلب فول وطعمية وسندوتشات من عم آدم — توصيل واستلام',
+    menuDescription: 'منيو عم آدم الكامل',
+    siteDescription: 'عم ادم للفول والفلافل — فول، طعمية، سندوتشات وأكتر',
+    orderSuccess: 'تم تأكيد الطلب',
+    checkout: 'إتمام طلب عم آدم',
+    cart: 'سلة طلب عم آدم',
+    shareText: 'منيو عم آدم',
+  },
+  flyerTitles: {
+    menu: 'المنيو كامل في صفحة واحدة',
+    cover: 'عم آدم - فول وطعمية',
+  },
+  menuPageTitles: {
+    'menu-cover': 'غلاف المنيو',
+    'menu-1-foul-meals': 'سندوتشات الفول ووجبات عم آدم',
+    'menu-2-falafel-meat': 'سندوتشات الفلافل واللحوم والدجاج',
+    'menu-3-potato': 'سندوتشات البطاطس',
+    'menu-4-eggs-mix-discs': 'سندوتشات البيض والأوميليت، المكس، أقراص الفلافل والعجة',
+    'menu-5-rolls-pasta': 'ركن الجريل والرول وركن المكرونة',
+    'menu-6-salads-baskets': 'علب السلطات والمقبلات وباكيت البطاطس والجبنة',
+    'menu-7-boxes-sweets-drinks': 'علب البيض والأوميليت وركن الحلو والمشروبات',
+  } as Record<string, string>,
   nav: {
     home: 'الرئيسية',
     menu: 'المنيو',
@@ -242,4 +285,7 @@ export const UI_TEXT = {
       'بنستخدم بيانات التواصل عشان نكمّل الطلب ونكلمك عند الحاجة فقط.',
     ],
   },
-} as const;
+};
+
+/** Shape every language file must follow. */
+export type UiText = typeof UI_TEXT_AR;

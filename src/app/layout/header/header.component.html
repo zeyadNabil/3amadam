@@ -6,7 +6,7 @@
     </a>
 
     <nav #nav class="header__nav" [attr.aria-label]="ui.nav.mainNav" (mouseleave)="moveUnderlineToActive()">
-      @for (link of links; track link.path) {
+      @for (link of links(); track link.path) {
         <a
           [routerLink]="link.path"
           routerLinkActive="is-active"
@@ -29,6 +29,17 @@
     </nav>
 
     <div class="header__actions">
+      <button
+        type="button"
+        class="header__lang"
+        [attr.lang]="language.lang() === 'ar' ? 'en' : 'ar'"
+        [attr.aria-label]="ui.lang.switchAria"
+        (click)="language.toggle()"
+      >
+        <app-icon name="globe" [size]="16" />
+        <span>{{ ui.lang.switchLabel }}</span>
+      </button>
+
       <a routerLink="/menu" class="ui-link-btn ui-link-btn--gold ui-link-btn--sm header__order">
         {{ ui.nav.orderNow }}
       </a>
@@ -100,7 +111,7 @@
     </div>
 
     <nav class="drawer-menu__nav" [attr.aria-label]="ui.nav.mainNav">
-      @for (link of links.concat(extraLinks); track link.path; let i = $index) {
+      @for (link of allLinks(); track link.path; let i = $index) {
         <a
           [routerLink]="link.path"
           routerLinkActive="is-active"
@@ -115,6 +126,17 @@
       }
     </nav>
 
+    <button
+      type="button"
+      class="drawer-menu__lang"
+      [attr.lang]="language.lang() === 'ar' ? 'en' : 'ar'"
+      [attr.aria-label]="ui.lang.switchAria"
+      (click)="language.toggle()"
+    >
+      <app-icon name="globe" [size]="18" />
+      <span>{{ ui.lang.switchLabel }}</span>
+    </button>
+
     <div class="drawer-menu__info">
       <a class="drawer-menu__call" [href]="'tel:' + settings.phone">
         <app-icon name="telephone-fill" [size]="18" />
@@ -122,7 +144,7 @@
       </a>
       <p class="drawer-menu__addr">
         <app-icon name="geo-alt" [size]="18" />
-        <span>{{ settings.address }}</span>
+        <span>{{ ui.address }}</span>
       </p>
       <a routerLink="/menu" class="ui-link-btn ui-link-btn--gold" (click)="closeMenu()">
         {{ ui.nav.orderNow }}

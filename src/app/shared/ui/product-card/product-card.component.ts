@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { resolveCategoryImage, resolveProductImage } from '@core/data/product-images';
 import { Product, hasSinglePrice } from '@core/models/product.model';
 import { CartService } from '@core/services/cart.service';

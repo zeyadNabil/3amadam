@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { MenuService } from '@core/services/menu.service';
 import { RevealDirective } from '@shared/motion/reveal.directive';
 import { EgpCurrencyPipe } from '@shared/pipes/egp-currency.pipe';

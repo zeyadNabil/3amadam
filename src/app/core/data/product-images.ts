@@ -91,7 +91,8 @@ function matchImageSlug(product: Product): string | null {
   if (!byName) {
     return null;
   }
-  const names = [product.name, ...product.name.split(' - ')].map(normalize);
+  const arabicName = product.baseName ?? product.name;
+  const names = [arabicName, ...arabicName.split(' - ')].map(normalize);
   for (const name of names) {
     const slug = byName.get(name);
     if (slug) {

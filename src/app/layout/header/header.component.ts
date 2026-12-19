@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   effect,
   inject,
   input,
@@ -16,7 +17,8 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter } from 'rxjs';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
+import { LanguageService } from '@core/i18n/language';
 import { CartService } from '@core/services/cart.service';
 import { CartAnchorService } from '@shared/motion/cart-anchor.service';
 import { IconComponent, IconName } from '@shared/ui/icon/icon.component';
@@ -53,17 +55,21 @@ export class HeaderComponent {
   private readonly anchors = inject(CartAnchorService);
   private readonly router = inject(Router);
 
-  readonly links: NavLink[] = [
+  readonly language = inject(LanguageService);
+
+  readonly links = computed<NavLink[]>(() => [
     { path: '/', label: UI_TEXT.nav.home, icon: 'house', exact: true },
     { path: '/menu', label: UI_TEXT.nav.menu, icon: 'journal-text' },
     { path: '/offers', label: UI_TEXT.nav.offers, icon: 'tag' },
     { path: '/about', label: UI_TEXT.nav.about, icon: 'info-circle' },
     { path: '/contact', label: UI_TEXT.nav.contact, icon: 'telephone' },
-  ];
+  ]);
 
-  readonly extraLinks: NavLink[] = [
+  readonly extraLinks = computed<NavLink[]>(() => [
     { path: '/faq', label: UI_TEXT.nav.faq, icon: 'question-circle' },
-  ];
+  ]);
+
+  readonly allLinks = computed(() => [...this.links(), ...this.extraLinks()]);
 
   readonly scrolled = signal(false);
   readonly menuOpen = signal(false);
@@ -114,6 +120,12 @@ export class HeaderComponent {
         requestAnimationFrame(() => this.moveUnderlineToActive());
       });
     destroyRef.onDestroy(() => sub.unsubscribe());
+
+    // Link widths change with the language, so re-measure the active underline.
+    effect(() => {
+      this.language.lang();
+      untracked(() => requestAnimationFrame(() => this.moveUnderlineToActive()));
+    });
 
     let previousCount = this.cart.count();
     effect(() => {

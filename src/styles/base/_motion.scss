@@ -1,3 +1,11 @@
+// Which physical side the inline end is on: left in RTL (-1), right in LTR (1).
+:root {
+  --inline-end-sign: -1;
+}
+:root[dir='ltr'] {
+  --inline-end-sign: 1;
+}
+
 // Shared keyframes and motion utilities. Only transform and opacity are animated.
 
 @keyframes fade-in {
@@ -21,25 +29,25 @@
 
 @keyframes slide-in-end {
   from {
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--inline-end-sign) * 100%));
   }
 }
 
 @keyframes slide-out-end {
   to {
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--inline-end-sign) * 100%));
   }
 }
 
 @keyframes slide-in-start {
   from {
-    transform: translateX(100%);
+    transform: translateX(calc(var(--inline-end-sign) * -100%));
   }
 }
 
 @keyframes slide-out-start {
   to {
-    transform: translateX(100%);
+    transform: translateX(calc(var(--inline-end-sign) * -100%));
   }
 }
 

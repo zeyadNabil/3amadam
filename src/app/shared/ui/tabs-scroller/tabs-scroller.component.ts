@@ -10,6 +10,8 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { UI_TEXT } from '@core/constants/ui-text';
+
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
 export interface TabItem {
@@ -28,7 +30,7 @@ export interface TabItem {
       <button
         type="button"
         class="tabs-shell__nav tabs-shell__nav--prev"
-        aria-label="السابق"
+        [attr.aria-label]="ui.common.previous"
         [disabled]="!canPrev()"
         (click)="slide(-1)"
       >
@@ -76,7 +78,7 @@ export interface TabItem {
       <button
         type="button"
         class="tabs-shell__nav tabs-shell__nav--next"
-        aria-label="التالي"
+        [attr.aria-label]="ui.common.next"
         [disabled]="!canNext()"
         (click)="slide(1)"
       >
@@ -241,6 +243,7 @@ export interface TabItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsScrollerComponent {
+  readonly ui = UI_TEXT;
   tabs = input.required<TabItem[]>();
   activeId = input.required<string>();
   tabChange = output<string>();

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
-import { UI_TEXT } from '@core/constants/ui-text.ar';
+import { UI_TEXT } from '@core/constants/ui-text';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
@@ -67,7 +67,7 @@ import { FlyerViewerService } from '../flyer-viewer.service';
           </a>
         </div>
       </div>
-      <a href="#trust" class="hero__scroll" aria-label="انزل لتحت">
+      <a href="#trust" class="hero__scroll" [attr.aria-label]="ui.a11y.scrollDown">
         <app-icon name="chevron-down" [size]="22" />
       </a>
     </section>
