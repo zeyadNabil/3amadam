@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text.ar';
-import { FlyerViewerService } from '../flyer-viewer.service';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
+
+import { FlyerViewerService } from '../flyer-viewer.service';
 
 @Component({
   selector: 'app-home-hero',
@@ -32,11 +34,12 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
             [alt]="ui.brand"
           />
           <span class="hero__shimmer" aria-hidden="true"></span>
-          <svg class="hero__steam" viewBox="0 0 60 36" aria-hidden="true" focusable="false">
-            <path class="hero__wisp hero__wisp--1" d="M16 35c-4-5 4-8 0-13s4-8 0-13" />
-            <path class="hero__wisp hero__wisp--2" d="M30 35c-4-5 4-8 0-14s4-9 0-15" />
-            <path class="hero__wisp hero__wisp--3" d="M44 35c-4-5 4-8 0-13s4-8 0-13" />
-          </svg>
+          <span class="hero__smoke" aria-hidden="true">
+            <span class="hero__puff hero__puff--1"></span>
+            <span class="hero__puff hero__puff--2"></span>
+            <span class="hero__puff hero__puff--3"></span>
+            <span class="hero__puff hero__puff--4"></span>
+          </span>
         </div>
         <h1 class="hero__title shimmer-gold hero-in" style="--d: 1">{{ ui.home.heroTitle }}</h1>
         <p class="hero__line hero-in" style="--d: 2">{{ ui.home.heroLine }}</p>
@@ -54,6 +57,15 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
             {{ ui.home.viewMenu }}
           </button>
         </div>
+        <div class="hero-in" style="--d: 4">
+          <a
+            class="hero__call"
+            [href]="'tel:' + settings.phone"
+            [attr.aria-label]="ui.home.callUs + ' ' + settings.phone"
+          >
+            <app-icon name="whatsapp" [size]="28" />
+          </a>
+        </div>
       </div>
       <a href="#trust" class="hero__scroll" aria-label="انزل لتحت">
         <app-icon name="chevron-down" [size]="22" />
@@ -65,5 +77,6 @@ import { IconComponent } from '@shared/ui/icon/icon.component';
 })
 export class HomeHeroComponent {
   readonly ui = UI_TEXT;
+  readonly settings = inject(APP_SETTINGS_TOKEN);
   readonly flyer = inject(FlyerViewerService);
 }

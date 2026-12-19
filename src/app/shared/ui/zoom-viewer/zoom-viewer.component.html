@@ -57,24 +57,35 @@
     class="zv__stage"
     [class.is-dragging]="dragging()"
     [class.is-zoomed]="scale() > 1"
+    [style.--dir]="dir()"
     (pointerdown)="onPointerDown($event)"
     (pointermove)="onPointerMove($event)"
     (pointerup)="onPointerUp($event)"
     (pointercancel)="onPointerUp($event)"
     (wheel)="onWheel($event)"
   >
-    <img
-      class="zv__img"
-      [src]="currentSrc()"
-      [width]="current().width"
-      [height]="current().height"
-      [style.width.px]="fit().w"
-      [style.height.px]="fit().h"
-      [style.transform]="transform()"
-      draggable="false"
-      decoding="async"
-      [alt]="current().label"
-    />
+    <!--
+      Keyed by page: a page turn creates the new page (slides/fades in) while the old one
+      plays its leave animation on top of it, so the two pages cross over.
+    -->
+    @for (p of [page()]; track p) {
+      <div class="zv__page" [class.zv__page--in]="turned()" animate.leave="zv-page-out">
+        <img
+          class="zv__img"
+          [src]="currentSrc()"
+          [width]="current().width"
+          [height]="current().height"
+          [style.width.px]="fit().w"
+          [style.height.px]="fit().h"
+          [style.transform]="transform()"
+          draggable="false"
+          decoding="async"
+          [alt]="current().label"
+          (load)="onImageLoaded()"
+          (error)="onImageLoaded()"
+        />
+      </div>
+    }
   </div>
 
   @if (multi()) {

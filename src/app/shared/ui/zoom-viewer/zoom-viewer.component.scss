@@ -194,6 +194,50 @@
   pointer-events: none;
 }
 
+// A page layer: only it is animated on a page turn (the image keeps the zoom/pan transform).
+.zv__page {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+// Page turn: the old page slides away to the right and the new one glides in from the left
+// (right-to-left reading), with a soft blur and a little scale so it feels like turning a page.
+.zv__page--in {
+  animation: zv-page-in 720ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+
+.zv-page-out {
+  animation: zv-page-out 560ms cubic-bezier(0.4, 0, 0.8, 0.4) both;
+}
+
+@keyframes zv-page-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * -16%)) scale(0.92);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes zv-page-out {
+  from {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * 16%)) scale(1.06);
+    filter: blur(4px);
+  }
+}
+
 .is-dragging .zv__img {
   transition: none;
 }
@@ -223,6 +267,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .zv__img,
+  .zv__page--in,
+  .zv-page-out,
   .zv-enter,
   .zv-leave {
     animation: none;

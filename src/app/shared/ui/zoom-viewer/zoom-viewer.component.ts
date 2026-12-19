@@ -76,6 +76,11 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
   /** Optional extra pages. When two or more are given they replace `src` and a page switcher shows. */
   pages = input<ViewerPage[]>([]);
   startPage = input(0);
+  /**
+   * With pages: after this many ms on the first page, turn to the next one by itself.
+   * Cancelled as soon as the visitor touches, zooms, uses the keys or switches page.
+   */
+  autoAdvanceMs = input(0);
   closed = output<void>();
 
   readonly ui = UI_TEXT;
@@ -96,6 +101,10 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
 
   /** Laid-out size of the picture at 1x. */
   readonly page = signal(0);
+  /** 1 = turning forward, -1 = back; drives the direction of the page transition. */
+  readonly dir = signal(1);
+  /** False until the first page turn, so the first page does not animate in by itself. */
+  readonly turned = signal(false);
   readonly multi = computed(() => this.pages().length > 1);
   /** The page on screen: from `pages` when given, otherwise the single image inputs. */
   readonly current = computed<ViewerPage>(
@@ -129,6 +138,8 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
   private moved = false;
   private lastTap = { t: 0, x: 0, y: 0 };
   private prevOverflow = '';
+  private autoTimer: ReturnType<typeof setTimeout> | null = null;
+  private autoArmed = false;
 
   constructor() {
     afterNextRender(() => {
@@ -151,13 +162,38 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
     }
     this.prevOverflow = this.doc.body.style.overflow;
     this.doc.body.style.overflow = 'hidden';
+
+    // The wait starts once the first picture is on screen (see onImageLoaded).
+    this.autoArmed = this.multi() && this.page() === 0 && this.autoAdvanceMs() > 0;
+  }
+
+  /** First page painted: now wait `autoAdvanceMs`, then turn to the next page by itself. */
+  onImageLoaded(): void {
+    if (!this.autoArmed) {
+      return;
+    }
+    this.autoArmed = false;
+    this.autoTimer = setTimeout(() => {
+      this.autoTimer = null;
+      this.setPage(1);
+    }, this.autoAdvanceMs());
   }
 
   ngOnDestroy(): void {
     this.doc.body.style.overflow = this.prevOverflow;
+    this.cancelAuto();
+  }
+
+  private cancelAuto(): void {
+    this.autoArmed = false;
+    if (this.autoTimer) {
+      clearTimeout(this.autoTimer);
+      this.autoTimer = null;
+    }
   }
 
   zoomIn(): void {
+    this.cancelAuto();
     this.zoomAt(this.scale() * BUTTON_STEP, { x: 0, y: 0 });
   }
 
@@ -175,12 +211,21 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
     void shareSite(this.label());
   }
 
+  /** Manual page change (buttons, swipe, keys): also stops the automatic turn. */
   goTo(index: number): void {
+    this.cancelAuto();
+    this.setPage(index);
+  }
+
+  private setPage(index: number): void {
     const last = this.pages().length - 1;
     const next = Math.min(Math.max(0, index), last);
     if (!this.multi() || next === this.page()) {
       return;
     }
+    // Right to left reading: forward pages arrive from the left (dir 1), going back from the right.
+    this.dir.set(next > this.page() ? 1 : -1);
+    this.turned.set(true);
     this.page.set(next);
     this.hiRes.set(false);
     this.reset();
@@ -196,6 +241,9 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
   }
 
   onKey(event: KeyboardEvent): void {
+    if (event.key !== 'Escape') {
+      this.cancelAuto();
+    }
     switch (event.key) {
       case 'Escape':
         this.closed.emit();
@@ -224,6 +272,7 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
 
   onWheel(event: WheelEvent): void {
     event.preventDefault();
+    this.cancelAuto();
     const factor = Math.exp(-event.deltaY * (event.ctrlKey ? 0.01 : 0.0015));
     this.zoomAt(this.scale() * factor, this.toStage(event.clientX, event.clientY));
   }
@@ -232,6 +281,7 @@ export class ZoomViewerComponent implements OnInit, OnDestroy {
     if (event.pointerType === 'mouse' && event.button !== 0) {
       return;
     }
+    this.cancelAuto();
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     this.pointers.set(event.pointerId, this.toStage(event.clientX, event.clientY));
     if (this.pointers.size === 1) {

@@ -61,34 +61,77 @@
   pointer-events: none;
 }
 
-// Light steam rising from the emblem (same idea as the navbar mark, softer and larger).
-.hero__steam {
+// Soft cloudy smoke drifting up from the emblem. Kept very faint on purpose.
+.hero__smoke {
+  --smoke: rgba(255, 244, 214, 0.55);
   position: absolute;
-  inset-inline: 14%;
-  bottom: 90%;
-  width: 72%;
-  height: auto;
-  overflow: visible;
-  color: #fff3c4;
+  inset-inline: 8%;
+  bottom: 86%;
+  height: 60%;
   pointer-events: none;
-  filter: drop-shadow(0 0 6px rgba(255, 224, 150, 0.45));
 }
 
-.hero__wisp {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
+.hero__puff {
+  position: absolute;
+  bottom: 0;
+  width: 42%;
+  aspect-ratio: 1.3;
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: hero-steam 3.6s ease-out infinite;
+  // A cloud = a few overlapping soft discs, blurred.
+  background:
+    radial-gradient(circle at 28% 62%, var(--smoke) 0 30%, transparent 31%),
+    radial-gradient(circle at 52% 40%, var(--smoke) 0 36%, transparent 37%),
+    radial-gradient(circle at 74% 64%, var(--smoke) 0 28%, transparent 29%);
+  filter: blur(7px);
+  animation: hero-smoke 7s ease-out infinite;
 
+  &--1 {
+    inset-inline-start: 6%;
+  }
   &--2 {
-    animation-delay: 1.2s;
+    inset-inline-start: 34%;
+    animation-delay: 1.8s;
+    animation-duration: 8s;
   }
   &--3 {
-    animation-delay: 2.4s;
+    inset-inline-start: 52%;
+    animation-delay: 3.6s;
+  }
+  &--4 {
+    inset-inline-start: 22%;
+    animation-delay: 5.2s;
+    animation-duration: 8.5s;
+  }
+}
+
+// Gold round call button under the two hero buttons.
+.hero__call {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--gradient-gold);
+  color: var(--color-on-primary);
+  box-shadow: 0 8px 22px rgba(240, 167, 27, 0.35);
+  transition:
+    transform var(--duration-md) var(--ease-spring),
+    box-shadow var(--duration-md) var(--ease-standard);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(240, 167, 27, 0.55);
+    animation: hero-call-ring 2.6s ease-out infinite;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 12px 28px rgba(240, 167, 27, 0.5);
   }
 }
 
@@ -138,17 +181,28 @@
   }
 }
 
-@keyframes hero-steam {
+@keyframes hero-smoke {
   0% {
     opacity: 0;
-    transform: translateY(10%) scaleY(0.75);
+    transform: translate(0, 30%) scale(0.55);
   }
-  30% {
-    opacity: 0.6;
+  25% {
+    opacity: 0.22;
   }
   100% {
     opacity: 0;
-    transform: translateY(-28%) translateX(4%) scaleY(1.2);
+    transform: translate(10%, -230%) scale(1.5);
+  }
+}
+
+@keyframes hero-call-ring {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
   }
 }
 
@@ -168,9 +222,13 @@
   .hero__scroll {
     animation: none;
   }
-  .hero__wisp {
+  .hero__puff {
     animation: none;
-    opacity: 0.3;
+    opacity: 0.1;
+  }
+  .hero__call::after {
+    animation: none;
+    opacity: 0;
   }
 }
 
@@ -180,8 +238,12 @@
   .hero__scroll {
     animation: none;
   }
-  .hero__wisp {
+  .hero__puff {
     animation: none;
-    opacity: 0.3;
+    opacity: 0.1;
+  }
+  .hero__call::after {
+    animation: none;
+    opacity: 0;
   }
 }

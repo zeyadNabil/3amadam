@@ -21,6 +21,7 @@ export const UI_TEXT = {
   home: {
     cta: 'اطلب دلوقتي',
     viewMenu: 'شوف المنيو',
+    callUs: 'اتصل بينا',
     heroTitle: 'كل لقمة حكاية',
     heroLine: 'فول وطعمية وسندوتشات طازة كل يوم، بأسعار على قد الإيد.',
     featured: 'الأكثر طلباً',

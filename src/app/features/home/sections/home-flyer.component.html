@@ -27,7 +27,7 @@
         {{ ui.flyer.pagesBadge }}
       </span>
       <div class="flyer__actions">
-        <button type="button" class="ui-link-btn ui-link-btn--gold" (click)="viewer.open(1)">
+        <button type="button" class="ui-link-btn ui-link-btn--gold" (click)="viewer.open(0)">
           <app-icon name="zoom-in" [size]="18" />
           {{ ui.flyer.open }}
         </button>
@@ -56,7 +56,8 @@
     [height]="pages[1].height"
     [label]="flyer.menu.titleAr"
     [pages]="pages"
-    [startPage]="viewer.startPage()"
+    [startPage]="0"
+    [autoAdvanceMs]="1000"
     [downloadHref]="flyer.pdf"
     [shareable]="true"
     (closed)="viewer.close()"
