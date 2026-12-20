@@ -44,18 +44,18 @@ import { FlyerViewerService } from '../flyer-viewer.service';
         <h1 class="hero__title shimmer-gold hero-in" style="--d: 1">{{ ui.home.heroTitle }}</h1>
         <p class="hero__line hero-in" style="--d: 2">{{ ui.home.heroLine }}</p>
         <div class="hero__actions hero-in" style="--d: 3">
-          <a routerLink="/menu" class="ui-link-btn ui-link-btn--gold ui-link-btn--lg">
-            <app-icon name="bag" [size]="20" />
-            {{ ui.home.cta }}
-          </a>
           <button
             type="button"
-            class="ui-link-btn ui-link-btn--outline ui-link-btn--lg"
+            class="ui-link-btn ui-link-btn--gold ui-link-btn--lg"
             (click)="flyer.open(0)"
           >
             <app-icon name="journal-text" [size]="20" />
             {{ ui.home.viewMenu }}
           </button>
+          <a routerLink="/menu" class="ui-link-btn ui-link-btn--outline ui-link-btn--lg">
+            <app-icon name="bag" [size]="20" />
+            {{ ui.home.cta }}
+          </a>
         </div>
         <div class="hero-in" style="--d: 4">
           <a
