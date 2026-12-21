@@ -10,7 +10,7 @@
     <section class="section">
       <div class="story surface" appReveal>
         <div class="story__mark">
-          <app-logo-mark [size]="150" [animated]="true" [eager]="true" />
+          <app-logo-mark [size]="150" placement="large" [animated]="true" [eager]="true" />
           <blockquote class="story__quote">
             <app-icon name="quote" [size]="20" />
             <p>{{ ui.about.quote }}</p>
@@ -138,7 +138,7 @@
             <app-icon name="bag" [size]="18" />
             {{ ui.nav.orderNow }}
           </a>
-          <a [href]="menuPdf" download class="ui-link-btn ui-link-btn--outline">
+          <a [href]="menuPdf()" download class="ui-link-btn ui-link-btn--outline">
             <app-icon name="file-earmark-pdf" [size]="18" />
             {{ ui.flyer.downloadPdf }}
           </a>

@@ -102,13 +102,13 @@
       }
     } @else {
       <div class="orig-gallery">
-        @for (page of pages; track page.id; let i = $index) {
+        @for (page of pages(); track page.id; let i = $index) {
           <button
             type="button"
             class="orig-page"
             [appReveal]="i"
             (click)="openLightbox(i)"
-            [attr.aria-label]="ui.menuPageTitles[page.id]"
+            [attr.aria-label]="page.title"
           >
             <span class="orig-page__frame">
               <img
@@ -119,13 +119,13 @@
                 [height]="page.height"
                 [attr.loading]="page.order <= 1 ? 'eager' : 'lazy'"
                 decoding="async"
-                [alt]="ui.menuPageTitles[page.id]"
+                [alt]="page.title"
               />
               <span class="orig-page__zoom" aria-hidden="true">
                 <app-icon name="zoom-in" [size]="20" />
               </span>
             </span>
-            <span class="orig-page__label">{{ ui.menuPageTitles[page.id] }}</span>
+            <span class="orig-page__label">{{ page.title }}</span>
           </button>
         }
       </div>
@@ -141,7 +141,7 @@
 
 @if (lightboxOpen()) {
   <app-menu-lightbox
-    [pages]="pages"
+    [pages]="pages()"
     [(index)]="lightboxIndex"
     (closed)="closeLightbox()"
     (orderFromCards)="orderFromCards()"

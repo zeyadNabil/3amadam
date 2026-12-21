@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
+import { FULL_LOGO, brandLogo } from '@core/config/brand-logo';
 import { UI_TEXT } from '@core/constants/ui-text';
+import { currentLang } from '@core/i18n/language';
 
 /**
  * Static brand image.
- * - `mark`: round emblem only (header, loader, footer, small spots). Ratio 128:132.
+ * - `mark`: the emblem for the active language (header, loader, footer, small spots).
+ *   `size` is the Arabic emblem's width; other languages keep its height.
  * - `full`: the pot logo, only for large placements (hero, about). Ratio 640:771.
  */
 @Component({
@@ -13,16 +16,12 @@ import { UI_TEXT } from '@core/constants/ui-text';
     @if (variant() === 'mark') {
       <img
         class="logo logo--mark"
-        src="/assets/brand/3amadamLogoMark-128.webp"
-        srcset="
-          /assets/brand/3amadamLogoMark-128.webp 128w,
-          /assets/brand/3amadamLogoMark-256.webp 256w,
-          /assets/brand/3amadamLogoMark-512.webp 512w
-        "
-        [attr.sizes]="size() + 'px'"
-        [width]="size()"
-        [height]="markHeight()"
-        [style.width.px]="size()"
+        [src]="mark().src"
+        [attr.srcset]="mark().srcset"
+        [attr.sizes]="markWidth() + 'px'"
+        [width]="mark().width"
+        [height]="mark().height"
+        [style.width.px]="markWidth()"
         [alt]="ui.brand"
         decoding="async"
         [attr.loading]="eager() ? 'eager' : 'lazy'"
@@ -30,13 +29,8 @@ import { UI_TEXT } from '@core/constants/ui-text';
     } @else {
       <img
         class="logo logo--full"
-        src="/assets/brand/3amadamLogo-640.webp"
-        srcset="
-          /assets/brand/3amadamLogo-640.webp 640w,
-          /assets/brand/3amadamLogo-960.webp 960w,
-          /assets/brand/3amadamLogo-1330.webp 1330w,
-          /assets/brand/3amadamLogo-1992.webp 1992w
-        "
+        [src]="full.src"
+        [attr.srcset]="full.srcset"
         [attr.sizes]="'(max-width: 480px) 70vw, ' + size() + 'px'"
         [width]="size()"
         [height]="fullHeight()"
@@ -61,12 +55,18 @@ import { UI_TEXT } from '@core/constants/ui-text';
 })
 export class LogoComponent {
   readonly ui = UI_TEXT;
+  readonly full = FULL_LOGO;
   variant = input<'mark' | 'full'>('mark');
   size = input(48);
   eager = input(false);
   /** Fill the parent's width instead of using `size` (the parent sets the width). */
   fluid = input(false);
 
-  readonly markHeight = computed(() => Math.round((this.size() * 132) / 128));
-  readonly fullHeight = computed(() => Math.round((this.size() * 771) / 640));
+  readonly mark = computed(() => brandLogo(currentLang(), 'bar'));
+  readonly markWidth = computed(() => {
+    const ar = brandLogo('ar', 'bar');
+    const img = this.mark();
+    return Math.round(((this.size() * ar.height) / ar.width) * (img.width / img.height));
+  });
+  readonly fullHeight = computed(() => Math.round((this.size() * FULL_LOGO.height) / FULL_LOGO.width));
 }

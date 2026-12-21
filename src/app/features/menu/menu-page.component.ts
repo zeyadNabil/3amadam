@@ -26,7 +26,7 @@ import { ProductCardComponent } from '@shared/ui/product-card/product-card.compo
 import { SkeletonComponent } from '@shared/ui/skeleton/skeleton.component';
 import { TabItem, TabsScrollerComponent } from '@shared/ui/tabs-scroller/tabs-scroller.component';
 
-import { MENU_PAGE_SIZES, MENU_PAGES, menuPageSrc, menuPageSrcset } from '@core/data/menu-pages.data';
+import { MENU_PAGE_SIZES, activeMenuPages, menuPageSrc, menuPageSrcset } from '@core/data/menu-pages.data';
 import { resolveCategoryImage } from '@core/data/product-images';
 
 import { MenuLightboxComponent } from './menu-lightbox.component';
@@ -52,7 +52,7 @@ export type MenuView = 'cards' | 'original';
 export class MenuPageComponent implements OnInit {
   readonly ui = UI_TEXT;
   readonly menu = inject(MenuService);
-  readonly pages = MENU_PAGES;
+  readonly pages = computed(() => activeMenuPages());
   readonly pageSizes = MENU_PAGE_SIZES;
   readonly pageSrc = menuPageSrc;
   readonly pageSrcset = menuPageSrcset;

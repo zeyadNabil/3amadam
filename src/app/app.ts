@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { rememberSplashLogo } from '@core/config/brand-logo';
 import { LanguageService } from '@core/i18n/language';
 
 const SPLASH_MIN_MS = 600;
@@ -18,6 +19,7 @@ export class AppComponent {
     inject(LanguageService);
 
     afterNextRender(() => {
+      rememberSplashLogo();
       const splash = document.getElementById('splash');
       if (!splash) {
         return;

@@ -10,7 +10,9 @@ import {
   signal,
 } from '@angular/core';
 
+import { LogoPlacement, brandLogo } from '@core/config/brand-logo';
 import { UI_TEXT } from '@core/constants/ui-text';
+import { currentLang } from '@core/i18n/language';
 
 /**
  * The brand emblem "boiling": short shake bursts and rising steam wisps.
@@ -22,6 +24,8 @@ import { UI_TEXT } from '@core/constants/ui-text';
     '[class.is-animated]': 'animated()',
     '[class.is-paused]': 'paused()',
     '[style.--mark-size.px]': 'size()',
+    '[style.--mark-scale]': 'scale()',
+    '[style.--logo-mask]': 'mask()',
   },
   template: `
     <span class="mark-wrap">
@@ -34,20 +38,17 @@ import { UI_TEXT } from '@core/constants/ui-text';
       }
       <img
         class="lm-mark"
-        src="/assets/brand/3amadamLogoMark-128.webp"
-        srcset="
-          /assets/brand/3amadamLogoMark-128.webp 128w,
-          /assets/brand/3amadamLogoMark-256.webp 256w,
-          /assets/brand/3amadamLogoMark-512.webp 512w
-        "
-        [attr.sizes]="size() + 'px'"
-        [width]="size()"
-        [height]="height()"
+        [src]="image().src"
+        [attr.srcset]="image().srcset"
+        [attr.sizes]="imgSizes()"
+        [width]="image().width"
+        [height]="image().height"
         [attr.alt]="alt() ?? ui.brand"
         decoding="async"
         [attr.loading]="eager() ? 'eager' : 'lazy'"
         [attr.fetchpriority]="eager() ? 'high' : null"
       />
+      <ng-content />
     </span>
   `,
   styles: `
@@ -58,7 +59,7 @@ import { UI_TEXT } from '@core/constants/ui-text';
     .mark-wrap {
       position: relative;
       display: inline-block;
-      width: var(--mark-size);
+      width: calc(var(--mark-size) * var(--mark-scale, 1));
       transition: width var(--duration-md) var(--ease-standard);
     }
     .lm-mark {
@@ -135,13 +136,28 @@ import { UI_TEXT } from '@core/constants/ui-text';
 })
 export class LogoMarkComponent {
   readonly ui = UI_TEXT;
-  size = input(48);
+  /** Width in px of the Arabic emblem; `null` lets the parent set `--mark-size` in CSS. */
+  size = input<number | null>(48);
+  placement = input<LogoPlacement>('bar');
+  /** `sizes` attribute override, needed when `size` is `null`. */
+  sizes = input<string | null>(null);
   animated = input(false);
   steam = input(true);
   eager = input(false);
   alt = input<string | null>(null);
 
-  readonly height = computed(() => Math.round((this.size() * 132) / 128));
+  readonly image = computed(() => brandLogo(currentLang(), this.placement()));
+  /** Width factor that keeps every language's logo at the Arabic emblem's height. */
+  readonly scale = computed(() => {
+    const ar = brandLogo('ar', this.placement());
+    const img = this.image();
+    return (ar.height / ar.width) * (img.width / img.height);
+  });
+  readonly imgSizes = computed(() => {
+    const size = this.size();
+    return this.sizes() ?? (size === null ? null : `${Math.round(size * this.scale())}px`);
+  });
+  readonly mask = computed(() => `url("${this.image().src}")`);
   readonly paused = signal(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

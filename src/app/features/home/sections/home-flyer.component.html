@@ -7,11 +7,11 @@
       (click)="viewer.open(0)"
     >
       <img
-        [src]="coverSrc"
-        [attr.srcset]="coverSrcset"
+        [src]="coverSrc()"
+        [attr.srcset]="coverSrcset()"
         sizes="(min-width:900px) 40vw, 90vw"
-        [width]="flyer.cover.width"
-        [height]="flyer.cover.height"
+        [width]="flyer().cover.width"
+        [height]="flyer().cover.height"
         loading="lazy"
         decoding="async"
         [alt]="ui.flyerTitles.cover"
@@ -31,7 +31,7 @@
           <app-icon name="zoom-in" [size]="18" />
           {{ ui.flyer.open }}
         </button>
-        <a class="ui-link-btn ui-link-btn--outline" [href]="flyer.pdf" download>
+        <a class="ui-link-btn ui-link-btn--outline" [href]="flyer().pdf" download>
           <app-icon name="file-earmark-pdf" [size]="18" />
           {{ ui.flyer.downloadPdf }}
         </a>
@@ -58,7 +58,7 @@
     [pages]="pages()"
     [startPage]="0"
     [autoAdvanceMs]="1000"
-    [downloadHref]="flyer.pdf"
+    [downloadHref]="flyer().pdf"
     [shareable]="true"
     (closed)="viewer.close()"
   />

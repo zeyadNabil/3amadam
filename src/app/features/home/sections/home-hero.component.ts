@@ -5,12 +5,13 @@ import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text';
 import { DecorSceneComponent } from '@shared/ui/decor/decor-scene.component';
 import { IconComponent } from '@shared/ui/icon/icon.component';
+import { LogoMarkComponent } from '@shared/ui/logo-mark/logo-mark.component';
 
 import { FlyerViewerService } from '../flyer-viewer.service';
 
 @Component({
   selector: 'app-home-hero',
-  imports: [RouterLink, DecorSceneComponent, IconComponent],
+  imports: [RouterLink, DecorSceneComponent, IconComponent, LogoMarkComponent],
   template: `
     <section class="hero">
       <div class="hero__glow" aria-hidden="true"></div>
@@ -18,28 +19,22 @@ import { FlyerViewerService } from '../flyer-viewer.service';
 
       <div class="hero__content container">
         <div class="hero__logo hero-in" style="--d: 0">
-          <img
-            class="hero__logo-img"
-            src="/assets/brand/3amadamLogoMark-nobg-full.webp"
-            srcset="
-              /assets/brand/3amadamLogoMark-nobg-256.webp 256w,
-              /assets/brand/3amadamLogoMark-nobg-384.webp 384w,
-              /assets/brand/3amadamLogoMark-nobg-full.webp 482w
-            "
+          <app-logo-mark
+            class="hero__mark"
+            placement="hero"
+            [size]="null"
             sizes="min(40vw, 185px)"
-            width="482"
-            height="513"
-            fetchpriority="high"
-            decoding="async"
-            [alt]="ui.brand"
-          />
-          <span class="hero__shimmer" aria-hidden="true"></span>
-          <span class="hero__smoke" aria-hidden="true">
-            <span class="hero__puff hero__puff--1"></span>
-            <span class="hero__puff hero__puff--2"></span>
-            <span class="hero__puff hero__puff--3"></span>
-            <span class="hero__puff hero__puff--4"></span>
-          </span>
+            [steam]="false"
+            [eager]="true"
+          >
+            <span class="hero__shimmer" aria-hidden="true"></span>
+            <span class="hero__smoke" aria-hidden="true">
+              <span class="hero__puff hero__puff--1"></span>
+              <span class="hero__puff hero__puff--2"></span>
+              <span class="hero__puff hero__puff--3"></span>
+              <span class="hero__puff hero__puff--4"></span>
+            </span>
+          </app-logo-mark>
         </div>
         <h1 class="hero__title shimmer-gold hero-in" style="--d: 1">{{ ui.home.heroTitle }}</h1>
         <p class="hero__line hero-in" style="--d: 2">{{ ui.home.heroLine }}</p>

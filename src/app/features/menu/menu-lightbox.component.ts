@@ -15,6 +15,7 @@ import {
 
 import { UI_TEXT } from '@core/constants/ui-text';
 import { MenuPage, menuPageSrc } from '@core/data/menu-pages.data';
+import { currentLang } from '@core/i18n/language';
 import { IconComponent } from '@shared/ui/icon/icon.component';
 
 const MAX_SCALE = 4;
@@ -100,12 +101,20 @@ export class MenuLightboxComponent implements OnInit, OnDestroy {
       case 'Escape':
         this.closed.emit();
         break;
-      // RTL: the following page sits to the left.
+      // The following page sits on the inline-end side: left in RTL, right in LTR.
       case 'ArrowLeft':
-        this.next();
+        if (currentLang() === 'en') {
+          this.prev();
+        } else {
+          this.next();
+        }
         break;
       case 'ArrowRight':
-        this.prev();
+        if (currentLang() === 'en') {
+          this.next();
+        } else {
+          this.prev();
+        }
         break;
       case '+':
       case '=':
@@ -190,10 +199,11 @@ export class MenuLightboxComponent implements OnInit, OnDestroy {
     }
 
     if (this.scale() <= 1) {
-      // RTL: dragging the page to the right reveals the next one.
-      if (dx > SWIPE_PX) {
+      // RTL: dragging the page to the right reveals the next one; LTR: to the left.
+      const towardNext = currentLang() === 'en' ? -dx : dx;
+      if (towardNext > SWIPE_PX) {
         this.next();
-      } else if (dx < -SWIPE_PX) {
+      } else if (towardNext < -SWIPE_PX) {
         this.prev();
       }
       this.x.set(0);

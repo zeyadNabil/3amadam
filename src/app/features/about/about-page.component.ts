@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { APP_SETTINGS_TOKEN } from '@core/config/injection-tokens';
 import { UI_TEXT } from '@core/constants/ui-text';
-import { FLYER } from '@core/data/flyer.data';
+import { activeFlyer } from '@core/data/flyer.data';
 import { resolveCategoryImage } from '@core/data/product-images';
 import { hasSinglePrice } from '@core/models/product.model';
 import { MenuService } from '@core/services/menu.service';
@@ -46,7 +46,7 @@ export class AboutPageComponent implements OnInit {
   readonly ui = UI_TEXT;
   readonly settings = inject(APP_SETTINGS_TOKEN);
   readonly menu = inject(MenuService);
-  readonly menuPdf = FLYER.pdf;
+  readonly menuPdf = computed(() => activeFlyer().pdf);
   readonly valueIcons = VALUE_ICONS;
   readonly orderIcons = ORDER_ICONS;
 

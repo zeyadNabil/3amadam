@@ -10,7 +10,7 @@
 >
   <header class="lb__bar">
     <span class="lb__count" aria-live="polite">
-      {{ index() + 1 }} / {{ pages().length }} — {{ ui.menuPageTitles[page().id] }}
+      {{ index() + 1 }} / {{ pages().length }} — {{ page().title }}
     </span>
     <div class="lb__tools">
       <button type="button" class="lb__btn" [attr.aria-label]="ui.a11y.zoomIn" (click)="zoomBy(1.5)">
@@ -51,7 +51,7 @@
         [width]="p.width"
         [height]="p.height"
         draggable="false"
-        [alt]="ui.menuPageTitles[p.id]"
+        [alt]="p.title"
         [style.transform]="transform()"
       />
     }

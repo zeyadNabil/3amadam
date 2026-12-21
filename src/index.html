@@ -113,6 +113,25 @@
         <img src="assets/brand/3amadamLogoMark-256.webp" width="160" height="165" alt="" />
       </div>
     </div>
+    <script>
+      // English: swap in the English logo saved by the app (rememberSplashLogo in core/config/brand-logo.ts),
+      // keeping the emblem's 165px height.
+      try {
+        var en = localStorage.getItem('3amadam.lang.v1') === 'en' && JSON.parse(localStorage.getItem('3amadam.splash-logo.v1'));
+        if (en && en.src) {
+          var sp = document.querySelector('#splash .sp');
+          var im = sp.querySelector('img');
+          var w = Math.round((165 * en.width) / en.height);
+          im.srcset = en.srcset;
+          im.sizes = w + 'px';
+          im.src = en.src;
+          im.width = en.width;
+          im.height = en.height;
+          im.style.width = w + 'px';
+          sp.style.width = w + 'px';
+        }
+      } catch (e) {}
+    </script>
     <app-root></app-root>
   </body>
 </html>

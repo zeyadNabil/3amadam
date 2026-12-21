@@ -3,7 +3,7 @@ import { Meta, Title } from '@angular/platform-browser';
 
 import { APP_SETTINGS } from '@core/config/app-settings';
 import { UI_TEXT } from '@core/constants/ui-text';
-import { FLYER } from '@core/data/flyer.data';
+import { activeFlyer } from '@core/data/flyer.data';
 import { currentLang } from '@core/i18n/language';
 
 export interface PageSeo {
@@ -54,7 +54,7 @@ export class SeoService {
     if (options.path) {
       this.meta.updateTag({ property: 'og:url', content: options.path });
     }
-    const image = `${APP_SETTINGS.siteUrl}/${FLYER.ogImage}`;
+    const image = `${APP_SETTINGS.siteUrl}/${activeFlyer().og}`;
     this.meta.updateTag({ property: 'og:image', content: image });
     this.meta.updateTag({ property: 'og:image:width', content: '1200' });
     this.meta.updateTag({ property: 'og:image:height', content: '630' });
