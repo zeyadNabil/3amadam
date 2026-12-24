@@ -21,7 +21,7 @@ export const UI_TEXT_AR = {
     zoomOut: 'تصغير',
   },
   seo: {
-    homeDescription: 'اطلب فول وطعمية وسندوتشات من عم آدم — توصيل واستلام',
+    homeDescription: 'عم آدم (3amadam) للفول والفلافل في مدينة 6 أكتوبر — اطلب فول وطعمية وسندوتشات، توصيل واستلام',
     menuDescription: 'منيو عم آدم الكامل',
     siteDescription: 'عم ادم للفول والفلافل — فول، طعمية، سندوتشات وأكتر',
     orderSuccess: 'تم تأكيد الطلب',

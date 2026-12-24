@@ -19,7 +19,7 @@ export const UI_TEXT_EN: UiText = {
     zoomOut: 'Zoom out',
   },
   seo: {
-    homeDescription: 'Order foul, falafel and sandwiches from 3am Adam — delivery and pickup',
+    homeDescription: '3amadam (3am Adam) in 6th of October City — order foul, falafel and sandwiches, delivery and pickup',
     menuDescription: 'The full 3am Adam menu',
     siteDescription: '3am Adam for Foul & Falafel — foul, falafel, sandwiches and more',
     orderSuccess: 'Order confirmed',

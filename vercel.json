@@ -3,5 +3,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/3amadam/browser",
   "framework": null,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "3amadam.vercel.app" }],
+      "destination": "https://www.3amadam.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

@@ -1,5 +1,7 @@
 export interface AppSettings {
   branchName: string;
+  /** Latin spelling people type into Google. Added to every page title and the structured data. */
+  searchName: string;
   address: string;
   phone: string;
   deliveryFeeEgp: number;
@@ -25,6 +27,7 @@ export interface AppSettings {
 
 export const APP_SETTINGS: AppSettings = {
   branchName: 'عم ادم للفول والفلافل',
+  searchName: '3amadam',
   address:
     'بنزينة وطنية — المنطقة الصناعية الثالثة بجوار الموتوريل — مدينة 6 أكتوبر',
   phone: '01037877887',
@@ -33,7 +36,7 @@ export const APP_SETTINGS: AppSettings = {
   whatsAppOrderEnabled: true,
   whatsAppNumber: '201037877887',
   talabatUrl: 'https://www.talabat.com/egypt',
-  siteUrl: 'https://3amadam.vercel.app',
+  siteUrl: 'https://www.3amadam.com',
   cartEnabled: false,
   foodImagesEnabled: false,
 };

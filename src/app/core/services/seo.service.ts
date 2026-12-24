@@ -36,10 +36,11 @@ export class SeoService {
 
   private apply(options: PageSeo): void {
     const brand = UI_TEXT.brand;
+    const siteName = `${brand} | ${APP_SETTINGS.searchName}`;
     const fullTitle =
       !options.title || options.title === brand
-        ? brand
-        : `${options.title} | ${brand}`;
+        ? siteName
+        : `${options.title} | ${siteName}`;
     this.title.setTitle(fullTitle);
     this.meta.updateTag({ name: 'description', content: options.description });
     this.meta.updateTag({ property: 'og:title', content: fullTitle });
@@ -51,9 +52,7 @@ export class SeoService {
       property: 'og:locale',
       content: currentLang() === 'en' ? 'en_US' : 'ar_EG',
     });
-    if (options.path) {
-      this.meta.updateTag({ property: 'og:url', content: options.path });
-    }
+    this.setCanonical(options.path);
     const image = `${APP_SETTINGS.siteUrl}/${activeFlyer().og}`;
     this.meta.updateTag({ property: 'og:image', content: image });
     this.meta.updateTag({ property: 'og:image:width', content: '1200' });
@@ -62,18 +61,53 @@ export class SeoService {
     this.meta.updateTag({ name: 'twitter:image', content: image });
   }
 
+  /** Tells Google which address is the official one. Pages without a path get none. */
+  private setCanonical(path?: string): void {
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!path) {
+      link?.remove();
+      this.meta.removeTag('property="og:url"');
+      return;
+    }
+    const url = `${APP_SETTINGS.siteUrl}${path}`;
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = url;
+    this.meta.updateTag({ property: 'og:url', content: url });
+  }
+
   setRestaurantJsonLd(): void {
     const scriptId = 'restaurant-jsonld';
     if (document.getElementById(scriptId)) {
       return;
     }
+    const url = `${APP_SETTINGS.siteUrl}/`;
+    const alternateName = [APP_SETTINGS.searchName, '3am Adam', 'عم آدم'];
     const data = {
       '@context': 'https://schema.org',
-      '@type': 'Restaurant',
-      name: APP_SETTINGS.branchName,
-      telephone: `+20${APP_SETTINGS.phone.replace(/^0/, '')}`,
-      address: APP_SETTINGS.address,
-      servesCuisine: 'Egyptian',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: APP_SETTINGS.branchName,
+          alternateName,
+          url,
+        },
+        {
+          '@type': 'Restaurant',
+          name: APP_SETTINGS.branchName,
+          alternateName,
+          url,
+          logo: `${url}assets/brand/3amadamLogoMark-512.png`,
+          image: `${url}assets/flyer/og-image.jpg`,
+          menu: `${url}menu`,
+          telephone: `+20${APP_SETTINGS.phone.replace(/^0/, '')}`,
+          address: APP_SETTINGS.address,
+          servesCuisine: 'Egyptian',
+        },
+      ],
     };
     const el = document.createElement('script');
     el.id = scriptId;
