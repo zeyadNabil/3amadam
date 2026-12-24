@@ -5,6 +5,12 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "3amadam.vercel.app" }],
+      "destination": "https://www.3amadam.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "3amadam.vercel.app" }],
       "destination": "https://www.3amadam.com/:path*",
